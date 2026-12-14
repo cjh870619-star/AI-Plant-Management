@@ -321,7 +321,8 @@ V.result = () => {
     return html`${head}<section class="card err" data-testid="error-${out.kind}"><div class="em">${icon(e.ic)}</div><h1 class="h-display">${e.t}</h1><p>${e.p}</p>
       ${e.tips ? html`<ul>${e.tips.map((t) => html`<li>${icon('i-check')}${t}</li>`)}</ul>` : ''}
       <div class="acts">${e.retry ? html`<button class="btn btn-primary" data-act="identify">${T.retry}</button>` : ''}${e.repick ? html`<button class="btn btn-primary" data-act="find-start">${icon('i-camera')}${T.repick}</button>` : ''}
-      ${e.noUnknown ? '' : html`<button class="btn ${e.retry || e.repick ? 'btn-line' : 'btn-primary'}" data-act="register-unknown-photo">${T.regUnknown}</button>`}</div></section>
+      ${e.noUnknown ? '' : html`<button class="btn ${e.retry || e.repick ? 'btn-line' : 'btn-primary'}" data-act="register-unknown-photo">${T.regUnknown}</button>`}</div>
+      ${out.status ? html`<p class="muted diag" data-testid="diag">확인 정보: ${String(out.status)}${out.detail ? ` · ${out.detail}` : ''}</p>` : ''}</section>
       ${e.lens ? lensOpen() : ''}`;
   }
   const cs = out.cards;

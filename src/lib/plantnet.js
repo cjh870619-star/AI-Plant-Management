@@ -106,7 +106,10 @@ export async function identify(q, o = {}) {
   if (res.status === 429) return fail('limit', { blockedUntil: nextKst9am(now).toISOString() });
   if (res.status === 401 || res.status === 403) {
     console.warn('[plant-note] Pl@ntNet 키 또는 허용 도메인 문제', res.status);
-    return fail('unavailable');
+    // 문제 해결용 확인 정보: 상태 번호와 서버 메시지 앞부분(글자로만 표시, 최대 120자)
+    let msg = '';
+    try { const b = await res.json(); msg = typeof b?.message === 'string' ? b.message.slice(0, 120) : ''; } catch { msg = ''; }
+    return fail('unavailable', { status: res.status, detail: msg });
   }
   if (!res.ok) return fail('server', { status: res.status });
   let body;

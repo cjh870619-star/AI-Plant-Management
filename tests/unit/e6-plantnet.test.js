@@ -57,6 +57,11 @@ describe('E6 응답·오류 처리(2-6)', () => {
     const r = await identify({ images: [img()] }, base({ fetch: async () => res(s, {}) }));
     expect(r).toMatchObject({ ok: false, kind: 'unavailable' });
   });
+  it('401 → 확인 정보(상태 번호·서버 메시지 120자 이내) 함께 돌려줌', async () => {
+    const r = await identify({ images: [img()] }, base({ fetch: async () => res(401, { message: 'Invalid API key'.repeat(20) }) }));
+    expect(r).toMatchObject({ ok: false, kind: 'unavailable', status: 401 });
+    expect(r.detail.length).toBe(120);
+  });
   it.each([500, 502, 418])('%i → server', async (s) => {
     const r = await identify({ images: [img()] }, base({ fetch: async () => res(s, {}) }));
     expect(r).toMatchObject({ ok: false, kind: 'server' });
