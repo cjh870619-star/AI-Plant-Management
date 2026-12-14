@@ -1,0 +1,44 @@
+# GitHub Pages 배포(저장소 Settings → Pages → Source: GitHub Actions 로 정해 둔 뒤 main 에 올리면 실행)
+# Pl@ntNet 키: 저장소 Settings → Secrets and variables → Actions → 'PLANTNET_API_KEY' (README 4장). 빌드 단계에만 넣는다.
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+# 기본 권한은 읽기만. 배포에 필요한 쓰기 권한은 deploy 잡에만 준다(보안 S4).
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          VITE_PLANTNET_API_KEY: ${{ secrets.PLANTNET_API_KEY }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
