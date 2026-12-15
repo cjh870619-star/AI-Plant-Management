@@ -252,8 +252,10 @@ app/
 
 ## 9. 글꼴 라이선스
 
-- **Pretendard**(400~700 가변), **함렡 Hahmlet**(700)
+- **원티드 산스 Wanted Sans**(400~800 가변) — 제목·본문에 같이 씁니다.
+  - 출처: npm `wanted-sans@1.0.3`(게시자 wanteddev, github.com/wanteddev/wanted-sans)
   - 라이선스: SIL Open Font License 1.1
-  - 원문: `public/fonts/LICENSE-*.txt`
+  - 원문: `public/fonts/LICENSE-WantedSans-OFL.txt` (앱 설정 화면 '글꼴' 줄에서도 열 수 있습니다)
 - 크기를 줄이려고 부분집합을 만들었습니다. 포함 글자는 KS X 1001 한글 2,350자와 앱에 쓰인 글자입니다. 만드는 스크립트는 `scripts/build-fonts.py`입니다.
-- 도감 문구에 새 글자를 추가했다면 `python3 scripts/build-fonts.py`를 다시 실행하세요. 빠진 글자는 기기 기본 글꼴로 보입니다.
+- 도감 문구에 새 글자를 추가했다면 `python3 scripts/build-fonts.py <WantedSansVariable.ttf>`를 다시 실행하세요. 빠진 글자는 기기 기본 글꼴로 보입니다.
+  - 원본 글꼴에 없는 기호 `ⓘ` `✦`(아이폰 사진 앱 안내 문구)는 기기 기본 글꼴로 보입니다.

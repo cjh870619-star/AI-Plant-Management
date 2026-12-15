@@ -1,7 +1,8 @@
 """글꼴 부분집합 만들기(개발 도구, 한 번만 실행해 결과 woff2를 저장소에 포함).
-- Pretendard Variable(OFL-1.1): 굵기 400~700 범위만, Hahmlet(OFL-1.1): 700 고정
-- 글자: KS X 1001 한글 2,350자 + 영문·숫자·기호 + 앱 소스·도감에 실제 쓰인 모든 글자
-사용: python3 scripts/build-fonts.py <PretendardVariable.ttf> <Hahmlet[wght].ttf>
+- Wanted Sans Variable(OFL-1.1, npm wanted-sans@1.0.3 fonts/variable/WantedSansVariable.ttf): 굵기 400~800 범위만. 제목·본문 공통
+- 글자: KS X 1001 한글 2,350자 + 영문·숫자·기호 + 앱 소스·도감·이름 자료(src/**/*.js, src/**/*.json)에 실제 쓰인 모든 글자
+- 원본 글꼴에 없는 글자(ⓘ ✦ 。 ≤ 등)는 빠지며, 기기 기본 글꼴로 보임
+사용: python3 scripts/build-fonts.py <WantedSansVariable.ttf>
 필요: pip install fonttools brotli
 """
 import sys, pathlib, glob
@@ -18,7 +19,7 @@ for b1 in range(0xB0, 0xC9):
 hangul = len(chars)
 chars |= {chr(c) for c in range(0x20, 0x7F)} | {chr(c) for c in range(0xA0, 0x100)}
 chars |= set('‘’“”·—–…‥※℃°×÷±≤≥→←↑↓✓✦ⓘ①②③④⑤•∼～〜「」『』《》〈〉㎡㎝㎜％')
-for f in [*glob.glob(str(root / 'src/**/*.js'), recursive=True), str(root / 'src/data/plants.json'), str(root / 'index.html')]:
+for f in [*glob.glob(str(root / 'src/**/*.js'), recursive=True), *glob.glob(str(root / 'src/**/*.json'), recursive=True), str(root / 'index.html')]:
     if pathlib.Path(f).exists():
         chars |= set(open(f, encoding='utf-8').read())
 text = ''.join(sorted(c for c in chars if c >= ' '))
@@ -39,7 +40,6 @@ def make(src, out, axes):
         f = instancer.instantiateVariableFont(f, axes)  # 2) 굵기 범위 제한/고정
     f.flavor = 'woff2'
     f.save(out)
-    print(out, pathlib.Path(out).stat().st_size, 'B', len(avail), '글자')
+    print(out, pathlib.Path(out).stat().st_size, 'B', len(avail), '글자', '없는 글자:', ''.join(c for c in text if ord(c) not in cmap and c > '~'))
 
-make(sys.argv[1], str(root / 'src/assets/fonts/PretendardVariable-subset.woff2'), {'wght': (400, 700)})
-make(sys.argv[2], str(root / 'src/assets/fonts/Hahmlet-700-subset.woff2'), {'wght': 700})
+make(sys.argv[1], str(root / 'src/assets/fonts/WantedSansVariable-subset.woff2'), {'wght': (400, 800)})

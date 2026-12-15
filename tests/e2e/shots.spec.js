@@ -1,6 +1,7 @@
-// 화면 스크린샷(390×844, 375×667 × 밝은·어두운) + 잘림·넘침 자동 검사. 결과: shots/
+// 화면 스크린샷(390×844, 375×667 × 밝은·어두운) + 잘림·넘침 자동 검사 + 글자 대비(4.5:1) 검사. 결과: shots/, shots/contrast/
 import { test, expect } from '@playwright/test';
-import { APP, DEV, DEMO, FIX, seed, plant, rec, kstToday } from './helpers.js';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { APP, DEV, DEMO, FIX, seed, plant, rec, kstToday, measureContrast, trackExternal } from './helpers.js';
 
 const SIZES = [[390, 844], [375, 667]];
 const MODES = ['light', 'dark'];
@@ -93,11 +94,17 @@ for (const [w, h] of SIZES) {
           const errs = [];
           page.on('pageerror', (e) => errs.push(String(e)));
           page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+          const ext = trackExternal(page); // 글꼴 포함 외부 요청 0
           await setup(page);
           await page.evaluate(() => document.fonts.ready);
           await page.waitForTimeout(120);
           await page.screenshot({ path: `shots/${w}x${h}-${mode}-${name}.png` });
           expect(await layoutProblems(page)).toEqual([]);
+          const cr = await measureContrast(page);
+          mkdirSync('shots/contrast', { recursive: true });
+          writeFileSync(`shots/contrast/${w}x${h}-${mode}-${name}.json`, JSON.stringify(cr, null, 1));
+          expect(cr.fails, `대비 4.5:1 미달 (최소 ${cr.min} ${cr.minAt})`).toEqual([]);
+          expect(ext, '외부 요청 없음').toEqual([]);
           // 복구 화면은 원인 기록용 console.error 1건을 일부러 남김
           expect(name === 'R_recovery' ? errs.filter((x) => !/localeCompare/.test(x)) : errs).toEqual([]);
         });

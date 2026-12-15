@@ -15,7 +15,7 @@ test('서비스워커 저장 후 오프라인에서 열림(하위 경로 /plant-
   await expect(page.getByRole('heading', { name: '오늘 돌볼 식물' })).toBeVisible();
   await expect(page.locator('.tcard', { hasText: '몬디' })).toBeVisible();
   // 글꼴도 저장본에서(오프라인에서도 같은 모양)
-  expect(await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('700 20px Hahmlet', '식물'); })).toBe(true);
+  expect(await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('700 20px "Wanted Sans Variable"', '식물'); })).toBe(true);
   await page.getByRole('button', { name: '내 식물' }).click();
   await expect(page.locator('.tile', { hasText: '몬디' })).toBeVisible();
   await page.locator('.tile', { hasText: '몬디' }).click();

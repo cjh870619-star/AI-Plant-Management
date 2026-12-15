@@ -1,15 +1,8 @@
-/* 저장소에 포함한 OFL 글꼴 부분집합(외부 요청 없음). 라이선스: public/fonts/LICENSE-*.txt */
+/* 저장소에 포함한 OFL 글꼴 부분집합(외부 요청 없음). 제목·본문 모두 Wanted Sans. 라이선스: public/fonts/LICENSE-WantedSans-OFL.txt */
 @font-face {
-  font-family: "Pretendard Variable";
-  src: url("./assets/fonts/PretendardVariable-subset.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: Hahmlet;
-  src: url("./assets/fonts/Hahmlet-700-subset.woff2") format("woff2");
-  font-weight: 700;
+  font-family: "Wanted Sans Variable";
+  src: url("./assets/fonts/WantedSansVariable-subset.woff2") format("woff2");
+  font-weight: 400 800;
   font-style: normal;
   font-display: swap;
 }

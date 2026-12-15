@@ -447,7 +447,7 @@ V.settings = () => {
   <p class="set-label">출처·정보</p>
   <div class="card set-group">
     <div class="set-row"><div><div class="k">도감 출처 (${catalogData.catalogVersion} 판)</div>${catalogData.sourcesIndex.map((src) => html`<div class="s">${src.title} — ${src.publisher}</div>`)}</div></div>
-    <div class="set-row"><div><div class="k">글꼴</div><div class="s">Pretendard, 함렡(Hahmlet) — SIL 오픈 폰트 라이선스 1.1${st.preview ? '' : html` (<a href="./fonts/LICENSE-Pretendard-OFL.txt">Pretendard</a>, <a href="./fonts/LICENSE-Hahmlet-OFL.txt">Hahmlet</a>)`}</div></div></div>
+    <div class="set-row"><div><div class="k">글꼴</div><div class="s">원티드 산스(Wanted Sans) — SIL 오픈 폰트 라이선스 1.1${st.preview ? '' : html` (<a href="./fonts/LICENSE-WantedSans-OFL.txt">라이선스 원문</a>)`}</div></div></div>
     <div class="set-row"><div><div class="k">이 앱이 밖으로 보내는 것</div><div class="s">[이름 찾기]를 누를 때 고른 사진만 Pl@ntNet으로 보내요. 그 밖의 기록·사진은 이 기기 밖으로 나가지 않아요. 광고·분석 도구는 쓰지 않아요.</div></div></div>
     <div class="set-row"><div><div class="k">앱 버전</div><div class="s">${APP_VERSION}</div></div></div>
   </div>`;

@@ -1,4 +1,5 @@
-"""13_icon.svg → PNG 아이콘·iOS 시작 이미지(개발 도구, 결과를 저장소에 포함). 필요: pip install playwright, Chrome."""
+"""public/icons/icon.svg(13_icon.svg 모양, B안 색) → PNG 아이콘·iOS 시작 이미지(개발 도구, 결과를 저장소에 포함). 필요: pip install playwright, Chrome.
+- maskable 바탕: 아이콘 바탕과 같은 짙은 흙색 #4A3829 / 시작 화면 바탕: 앱 바탕(오트밀) #F2F1EC = manifest background_color"""
 import pathlib, asyncio
 from playwright.async_api import async_playwright
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -13,12 +14,12 @@ async def main():
             await pg.screenshot(path=str(root / f'public/icons/icon-{size}.png'))
         # maskable: 안전 영역(80%) 안에 아이콘 그림
         await pg.set_viewport_size({'width': 512, 'height': 512})
-        await pg.set_content(f'<style>html,body{{margin:0;background:#2C3E7A}}div{{width:512px;height:512px;display:grid;place-items:center}}svg{{width:410px;height:410px}}</style><div>{svg}</div>')
+        await pg.set_content(f'<style>html,body{{margin:0;background:#4A3829}}div{{width:512px;height:512px;display:grid;place-items:center}}svg{{width:410px;height:410px}}</style><div>{svg}</div>')
         await pg.screenshot(path=str(root / 'public/icons/icon-maskable-512.png'))
         # iPhone 6.1형 시작 이미지 1170×2532 (390×844 @3x)
         await pg.set_viewport_size({'width': 390, 'height': 844})
         pg2 = await b.new_page(viewport={'width': 390, 'height': 844}, device_scale_factor=3)
-        await pg2.set_content(f'<style>html,body{{margin:0;background:#2C3E7A}}div{{width:390px;height:844px;display:grid;place-items:center}}svg{{width:180px;height:180px;border-radius:40px}}</style><div>{svg}</div>')
+        await pg2.set_content(f'<style>html,body{{margin:0;background:#F2F1EC}}div{{width:390px;height:844px;display:grid;place-items:center}}svg{{width:180px;height:180px;border-radius:40px}}</style><div>{svg}</div>')
         await pg2.screenshot(path=str(root / 'public/icons/splash-1170x2532.png'))
         await b.close()
 asyncio.run(main())
