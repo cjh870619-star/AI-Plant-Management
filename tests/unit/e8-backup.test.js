@@ -118,6 +118,8 @@ describe('E8 손상·버전 검사(외부 입력)', () => {
     '기록 날짜 형식': (b) => { b.records[0].date = '12/12/2026'; return b; },
     '기록 plantId 없음': (b) => { delete b.records[0].plantId; return b; },
     '애칭 31자': (b) => { b.plants[0].nickname = '가'.repeat(31); return b; },
+    '한국 이름 41자': (b) => { b.plants[0].koName = '가'.repeat(41); return b; },
+    '한국 이름 숫자': (b) => { b.plants[0].koName = 5; return b; },
     'nameStatus 잘못': (b) => { b.plants[0].nameStatus = 'x'; return b; },
     '사진 data URL 아님': (b) => { b.photos[0].main = 'javascript:alert(1)'; return b; },
     '사진 형식 svg': (b) => { b.photos[0].main = 'data:image/svg+xml;base64,PHN2Zz4='; return b; },

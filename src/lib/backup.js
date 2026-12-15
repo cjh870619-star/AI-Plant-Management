@@ -94,7 +94,7 @@ function cleanPlant(p, catalogIds) {
   const nameStatus = p.catalogId !== null && catalogId === null && p.nameStatus === 'confirmed' ? 'unknown' : p.nameStatus;
   return {
     id: p.id, nickname: p.nickname, nameStatus, catalogId, scientificName: p.scientificName,
-    commonNameRef: optStr(p.commonNameRef, 80), photoId: p.photoId ?? null, location: optStr(p.location, 30) ?? '',
+    ...(p.koName !== undefined ? { koName: optStr(p.koName, 40) } : {}), commonNameRef: optStr(p.commonNameRef, 80), photoId: p.photoId ?? null, location: optStr(p.location, 30) ?? '',
     acquiredAt: p.acquiredAt,
     water: { override: cleanOverride(p.water.override), snoozeUntil: p.water.snoozeUntil ?? null },
     memo: optStr(p.memo, 500) ?? '',

@@ -10,12 +10,15 @@ import { processPhoto, PhotoError } from './lib/photo.js';
 import { exportBackup, serializeBackup, parseBackup, importBackup, backupFileName, reencodeBackupPhotos } from './lib/backup.js';
 import { buildIcs } from './lib/ics.js';
 import { html, raw, icon } from './ui/html.js';
+import { buildKoIndex, lookupKo } from './lib/konames.js';
+import KO_NAMES from './data/ko-names.json';
 import { T, eul, CATEGORY_KO, DIFF_KO, FILTERS, GENUS_KO } from './ui/copy.js';
 import { SPRITE } from './ui/sprite.js';
 
 const CAT = catalogData.plants;
 // 조회는 Map으로(보안 S2: __proto__·constructor 같은 id가 Object.prototype을 돌려주지 않게)
 const CAT_BY_ID = new Map(CAT.map((p) => [p.id, p]));
+const KO_IX = buildKoIndex(KO_NAMES);
 const CAT_IDS = new Set(CAT_BY_ID.keys());
 const SOURCES = new Map(catalogData.sourcesIndex.map((s) => [s.id, s]));
 const ROUTE_ID = /^[A-Za-z0-9_-]{1,64}$/;
@@ -84,7 +87,7 @@ const chipLevel = (l) => html`<span class="chip c-${l}">${l === 'high' ? icon('i
 const firstSentence = (s) => { const m = /^(.+?[.!?。])(\s|$)/.exec(s); return m ? m[1] : s; };
 const kindLine = (p) => {
   const e = entryOf(p);
-  const name = e ? e.nameKo : p.nameStatus === 'not_in_catalog' ? p.scientificName : T.U03t;
+  const name = e ? e.nameKo : p.nameStatus === 'not_in_catalog' ? (p.koName || p.scientificName) : T.U03t;
   if (name === p.nickname) return p.location || ''; // 애칭이 국명과 같으면 겹쳐 쓰지 않음
   return p.location ? `${name} — ${p.location}` : name;
 };
@@ -210,7 +213,7 @@ V.plant = (id) => {
     <div>
       <h1 class="h-display${[...p.nickname].length > 7 ? ' long' : ''}">${p.nickname}</h1>
       ${e ? html`${e.nameKo !== p.nickname ? html`<div class="ko">${e.nameKo}</div>` : ''}<div class="sci">${e.scientificName}</div>`
-        : p.nameStatus === 'not_in_catalog' ? html`<div class="sci">${p.scientificName}</div>${p.commonNameRef ? html`<div class="small muted">${T.K03ref}: ${p.commonNameRef}</div>` : ''}`
+        : p.nameStatus === 'not_in_catalog' ? html`${p.koName && p.koName !== p.nickname ? html`<div class="ko">${p.koName}</div>` : ''}<div class="sci">${p.scientificName}</div>${!p.koName && p.commonNameRef ? html`<div class="small muted">${T.K03ref}: ${p.commonNameRef}</div>` : ''}`
           : html`<div class="ko muted">${T.U03t}</div>`}
       <button class="where" data-act="sheet-edit" data-arg="${p.id}">${icon('i-pin')}${p.location || '위치 추가'}</button>
     </div>
@@ -299,14 +302,15 @@ function candCard(c, i) {
     const members = c.catalogIds.map((id) => CAT_BY_ID.get(id));
     const gko = GENUS_KO[c.genus] || members[0].nameKo;
     return html`<article class="card cand" data-cand="${i}" data-pct="${pct}">
-      <div class="top">${entryIll(members[0])}<div>${chipLevel(c.level)}${pctEl}<div class="name">${T.K02t(gko)}</div><div class="sci">${c.sci}</div></div></div>
+      <div class="top">${entryIll(members[0])}<div>${chipLevel(c.level)}${pctEl}<div class="name">${c.ko ? c.ko.name : T.K02t(gko)}</div><div class="sci">${c.sci}</div></div></div>
       <div class="note c-info">${T.Pline[c.level]} ${T.K02}</div>${merged}
       <p class="genus-warn" data-testid="genus-warn">${icon('i-alert')}<span>${T.K02warn}</span></p>
       <div class="members">${members.map((m) => html`<button data-act="reg-member" data-arg="${i}:${m.id}">${entryIll(m)}<span class="m">${m.nameKo}</span>${icon('i-next')}</button>`)}</div>
       <div class="acts" style="grid-template-columns:1fr"><button class="btn btn-line" data-act="reg-sci" data-arg="${i}">${T.K02sci}</button></div></article>`;
   }
   return html`<article class="card cand" data-cand="${i}" data-pct="${pct}">
-    <div class="top">${noPhoto()}<div>${chipLevel(c.level)}${pctEl}<div class="name sci" style="font-size:20px;color:var(--ink)">${c.sci}</div>${c.commonNames.length ? html`<div class="sci" style="font-style:normal;font-family:var(--sans)">${T.K03ref}: ${c.commonNames[0]}</div>` : ''}</div></div>
+    <div class="top">${noPhoto()}<div>${chipLevel(c.level)}${pctEl}${c.ko ? html`<div class="name">${c.ko.name}</div><div class="sci">${c.sci}</div>`
+      : html`<div class="name sci" style="font-size:20px;color:var(--ink)">${c.sci}</div><div class="small muted" data-testid="no-ko">${T.K03noKo}</div>${c.commonNames.length ? html`<div class="sci" style="font-style:normal;font-family:var(--sans)">${T.K03ref}: ${c.commonNames[0]}</div>` : ''}`}</div></div>
     <div class="note c-low">${T.Pline[c.level]} ${T.K03}</div>${merged}
     <div class="acts" style="grid-template-columns:1fr"><button class="btn btn-line" data-act="reg-sci" data-arg="${i}">${T.K03reg}</button></div></article>`;
 }
@@ -662,7 +666,7 @@ async function runIdentify() {
   });
   f.loading = false;
   if (out.ok) {
-    out.cards = buildCandidates(out.results, CAT);
+    out.cards = buildCandidates(out.results, CAT, (sci) => lookupKo(sci, KO_IX));
     if (out.remaining !== null && !mockMode()) await setSetting('lastRemaining', out.remaining);
   } else if (out.kind === 'limit' && out.blockedUntil && !mockMode()) {
     await setSetting('idBlockedUntil', out.blockedUntil);
@@ -703,7 +707,7 @@ async function register(spec, { withPhoto = true } = {}) {
   const target = f.forPlantId ? st.plants.find((p) => p.id === f.forPlantId) : st.renameTarget ? st.plants.find((p) => p.id === st.renameTarget) : null;
   if (target) {
     // 이름 모름 식물의 이름 정하기(2-8): 기록·사진·애칭 유지
-    const updated = { ...target, catalogId: e?.id || null, scientificName: e?.scientificName || spec.scientificName || null, nameStatus: e ? 'confirmed' : 'not_in_catalog', commonNameRef: spec.commonNameRef || null, idHistory: [...hist, ...(target.idHistory || [])].slice(0, 5) };
+    const updated = { ...target, catalogId: e?.id || null, scientificName: e?.scientificName || spec.scientificName || null, nameStatus: e ? 'confirmed' : 'not_in_catalog', koName: e ? null : spec.koName || null, commonNameRef: spec.commonNameRef || null, idHistory: [...hist, ...(target.idHistory || [])].slice(0, 5) };
     await st.db.savePlant(updated);
     clearFind();
     st.renameTarget = null;
@@ -724,10 +728,10 @@ async function register(spec, { withPhoto = true } = {}) {
     return;
   }
   const photoId = withPhoto && f.items[0] ? await savePhotoFrom(f.items[0]) : null;
-  const nickname = (e ? e.nameKo : spec.nameStatus === 'unknown' ? T.U02(nextUnknownNumber()) : spec.scientificName || T.U02(nextUnknownNumber())).slice(0, 30);
+  const nickname = (e ? e.nameKo : spec.nameStatus === 'unknown' ? T.U02(nextUnknownNumber()) : spec.koName || spec.scientificName || T.U02(nextUnknownNumber())).slice(0, 30);
   const plant = {
     id: uid(), nickname, nameStatus: spec.nameStatus, catalogId: e?.id || null,
-    scientificName: e ? e.scientificName : spec.scientificName || null, commonNameRef: spec.commonNameRef || null,
+    scientificName: e ? e.scientificName : spec.scientificName || null, koName: e ? null : spec.koName || null, commonNameRef: spec.commonNameRef || null,
     photoId, location: '', acquiredAt: today(), water: { override: null, snoozeUntil: null }, memo: '',
     idHistory: hist, archived: false,
   };
@@ -925,7 +929,7 @@ const A = {
     const k = T.K02confirm;
     confirmDialog(k.t, k.p, k.yes, k.no, () => register({ catalogId: id, nameStatus: 'confirmed' }, { withPhoto: true }));
   },
-  'reg-sci': (i) => regCandidate(+i, (c) => ({ scientificName: c.sci, nameStatus: 'not_in_catalog', commonNameRef: c.commonNames[0] || null })),
+  'reg-sci': (i) => regCandidate(+i, (c) => ({ scientificName: c.sci, nameStatus: 'not_in_catalog', koName: c.ko?.name || null, commonNameRef: c.commonNames[0] || null })),
   'reg-catalog': (id) => register({ catalogId: id, nameStatus: 'confirmed' }, { withPhoto: false }),
   'choose-catalog': (id) => register({ catalogId: id, nameStatus: 'confirmed' }, { withPhoto: false }),
   'register-unknown': () => register({ nameStatus: 'unknown' }, { withPhoto: false }),

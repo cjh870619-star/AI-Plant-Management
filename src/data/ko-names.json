@@ -1,0 +1,2436 @@
+{
+  "version": "2026-12-15",
+  "entries": [
+    {
+      "sci": "Pteris multifida",
+      "synonyms": [],
+      "trade": "봉의꼬리",
+      "standard": "봉의꼬리",
+      "display": "봉의꼬리",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://kna.forest.go.kr/kfsweb/cmm/fms/FileDown.do?atchFileId=FILE_000000020045552&bbsId=&dnldCntYn=Y&dwldHistYn=&fileSn=1"
+      ],
+      "note": "농사로 유통명 열에는 '프테리스, 봉의꼬리'가 함께 적혀 있음. '프테리스'는 Pteris cretica에도 쓰여 '봉의꼬리'를 채택."
+    },
+    {
+      "sci": "Ficus umbellata",
+      "synonyms": [],
+      "trade": "움벨라타 고무나무",
+      "standard": null,
+      "display": "움벨라타 고무나무",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "농사로 유통명 열이 비어 있어 같은 행의 이름 열 사용."
+    },
+    {
+      "sci": "Soleirolia soleirolii",
+      "synonyms": [
+        "Helxine soleirolii"
+      ],
+      "trade": "천사의 눈물",
+      "standard": null,
+      "display": "천사의 눈물",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Chlorophytum comosum",
+      "synonyms": [],
+      "trade": "접란",
+      "standard": null,
+      "display": "접란",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://janggunfarm.com/plants/"
+      ],
+      "note": "장군농원은 같은 학명을 '나비란'으로 표기. 두 이름 모두 쓰임."
+    },
+    {
+      "sci": "Gardenia jasminoides",
+      "synonyms": [],
+      "trade": "치자나무",
+      "standard": null,
+      "display": "치자나무",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Gynura aurantiaca",
+      "synonyms": [],
+      "trade": "기누라",
+      "standard": null,
+      "display": "기누라",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Podocarpus macrophyllus",
+      "synonyms": [
+        "Taxus macrophylla"
+      ],
+      "trade": "나한송",
+      "standard": "나한송",
+      "display": "나한송",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://kna.forest.go.kr/kfsweb/cmm/fms/FileDown.do?atchFileId=FILE_000000020045552&bbsId=&dnldCntYn=Y&dwldHistYn=&fileSn=1"
+      ],
+      "note": "농사로 이름 열 기준(유통명 열 빈칸)."
+    },
+    {
+      "sci": "Pyracantha coccinea",
+      "synonyms": [],
+      "trade": "피라칸사",
+      "standard": null,
+      "display": "피라칸사",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "농사로 이름 열 기준."
+    },
+    {
+      "sci": "Nematanthus gregarius",
+      "synonyms": [],
+      "trade": "네마탄투스",
+      "standard": null,
+      "display": "네마탄투스",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Adiantum raddianum",
+      "synonyms": [
+        "Adiantum cuneatum"
+      ],
+      "trade": "아디안텀",
+      "standard": null,
+      "display": "아디안텀",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "농사로 이름 열 기준."
+    },
+    {
+      "sci": "Dracaena sanderiana",
+      "synonyms": [
+        "Pleomele sanderiana"
+      ],
+      "trade": "개운죽",
+      "standard": null,
+      "display": "개운죽",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/60471006-2"
+      ],
+      "note": "농사로에 같은 학명으로 '개운죽'('Virens'), '드라세나 산데리아나', '금천죽', '황금죽' 행이 있음."
+    },
+    {
+      "sci": "Rumohra adiantiformis",
+      "synonyms": [],
+      "trade": "루모라고사리",
+      "standard": null,
+      "display": "루모라고사리",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Dracaena surculosa",
+      "synonyms": [
+        "Pleomele surculosa"
+      ],
+      "trade": "드라세나 수르쿨로사",
+      "standard": null,
+      "display": "드라세나 수르쿨로사",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/534384-1"
+      ]
+    },
+    {
+      "sci": "Ardisia crenata",
+      "synonyms": [],
+      "trade": "백량금",
+      "standard": "왕백량금",
+      "display": "백량금",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://kna.forest.go.kr/kfsweb/cmm/fms/FileDown.do?atchFileId=FILE_000000020045552&bbsId=&dnldCntYn=Y&dwldHistYn=&fileSn=1"
+      ],
+      "note": "주의: 국가표준식물목록에서 '백량금'은 Ardisia crispa의 국명이고 A. crenata의 국명은 '왕백량금'. 유통명 '백량금'은 농사로 기준."
+    },
+    {
+      "sci": "Duranta erecta",
+      "synonyms": [
+        "Duranta repens"
+      ],
+      "trade": "듀란타",
+      "standard": null,
+      "display": "듀란타",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:319183-2"
+      ],
+      "note": "농사로 학명 표기 'Duranta reptans'(오기로 보임) → POWO 정명 Duranta erecta."
+    },
+    {
+      "sci": "Peperomia clusiifolia",
+      "synonyms": [],
+      "trade": "페페로미아 클루시폴리아",
+      "standard": null,
+      "display": "페페로미아 클루시폴리아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Ixora chinensis",
+      "synonyms": [],
+      "trade": "익소라",
+      "standard": null,
+      "display": "익소라",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Begonia rex",
+      "synonyms": [],
+      "trade": "렉스베고니아",
+      "standard": null,
+      "display": "렉스베고니아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Acorus gramineus",
+      "synonyms": [],
+      "trade": "석창포",
+      "standard": null,
+      "display": "석창포",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Polyscias balfouriana",
+      "synonyms": [
+        "Aralia balfouriana"
+      ],
+      "trade": "둥근잎 아랄리아",
+      "standard": null,
+      "display": "둥근잎 아랄리아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:91734-1"
+      ],
+      "note": "농사로 'Marginata' 품종 행의 추천유통명은 '폴리시아스'."
+    },
+    {
+      "sci": "Rohdea japonica",
+      "synonyms": [],
+      "trade": "만년청",
+      "standard": null,
+      "display": "만년청",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Muehlenbeckia complexa",
+      "synonyms": [],
+      "trade": "트리안",
+      "standard": null,
+      "display": "트리안",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "× Fatshedera lizei",
+      "synonyms": [
+        "Fatshedera lizei"
+      ],
+      "trade": "팻츠헤데라",
+      "standard": null,
+      "display": "팻츠헤데라",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "속간 잡종. 학명 POWO 미대조."
+    },
+    {
+      "sci": "Cycas revoluta",
+      "synonyms": [],
+      "trade": "소철",
+      "standard": "소철",
+      "display": "소철",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://kna.forest.go.kr/kfsweb/cmm/fms/FileDown.do?atchFileId=FILE_000000010002181&bbsId=&dnldCntYn=Y&dwldHistYn=&fileSn=0"
+      ]
+    },
+    {
+      "sci": "Serissa japonica",
+      "synonyms": [
+        "Serissa foetida"
+      ],
+      "trade": "백정화",
+      "standard": null,
+      "display": "백정화",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:766323-1"
+      ]
+    },
+    {
+      "sci": "Bletilla striata",
+      "synonyms": [],
+      "trade": "자란",
+      "standard": null,
+      "display": "자란",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Trachelospermum asiaticum",
+      "synonyms": [],
+      "trade": "마삭줄",
+      "standard": "마삭줄",
+      "display": "마삭줄",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://kna.forest.go.kr/kfsweb/cmm/fms/FileDown.do?atchFileId=FILE_000000020045552&bbsId=&dnldCntYn=Y&dwldHistYn=&fileSn=1"
+      ]
+    },
+    {
+      "sci": "Farfugium japonicum",
+      "synonyms": [],
+      "trade": "털머위",
+      "standard": null,
+      "display": "털머위",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "농사로에 같은 학명으로 '반딧불털머위' 행도 있음."
+    },
+    {
+      "sci": "Ficus benjamina",
+      "synonyms": [],
+      "trade": "벤자민고무나무",
+      "standard": null,
+      "display": "벤자민고무나무",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Tradescantia zebrina",
+      "synonyms": [
+        "Zebrina pendula"
+      ],
+      "trade": "얼룩자주달개비",
+      "standard": null,
+      "display": "얼룩자주달개비",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77369906-1"
+      ]
+    },
+    {
+      "sci": "Asparagus setaceus",
+      "synonyms": [
+        "Asparagus plumosus"
+      ],
+      "trade": "아스파라거스 풀루모수스",
+      "standard": null,
+      "display": "아스파라거스 풀루모수스",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:531312-1"
+      ]
+    },
+    {
+      "sci": "Ardisia pusilla",
+      "synonyms": [],
+      "trade": "산호수",
+      "standard": "산호수",
+      "display": "산호수",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://kna.forest.go.kr/kfsweb/cmm/fms/FileDown.do?atchFileId=FILE_000000020045552&bbsId=&dnldCntYn=Y&dwldHistYn=&fileSn=1"
+      ]
+    },
+    {
+      "sci": "Rhapis multifida",
+      "synonyms": [],
+      "trade": "왜성종려죽",
+      "standard": null,
+      "display": "왜성종려죽",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Beaucarnea recurvata",
+      "synonyms": [
+        "Nolina recurvata",
+        "Nolina tuberculata"
+      ],
+      "trade": "덕구리난",
+      "standard": null,
+      "display": "덕구리난",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "동의어 Nolina tuberculata는 농사로 표기, POWO 미대조."
+    },
+    {
+      "sci": "Pilea cadierei",
+      "synonyms": [],
+      "trade": "수박필레아",
+      "standard": null,
+      "display": "수박필레아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Clivia miniata",
+      "synonyms": [],
+      "trade": "군자란",
+      "standard": null,
+      "display": "군자란",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Zamia pumila",
+      "synonyms": [],
+      "trade": "멕시코소철",
+      "standard": null,
+      "display": "멕시코소철",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Aphelandra squarrosa",
+      "synonyms": [],
+      "trade": "아펠란드라",
+      "standard": null,
+      "display": "아펠란드라",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Iberis sempervirens",
+      "synonyms": [],
+      "trade": "이베리스",
+      "standard": null,
+      "display": "이베리스",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Mandevilla sanderi",
+      "synonyms": [
+        "Dipladenia sanderi"
+      ],
+      "trade": "만데빌라",
+      "standard": null,
+      "display": "만데빌라",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Dracaena reflexa var. angustifolia",
+      "synonyms": [
+        "Dracaena marginata"
+      ],
+      "trade": "드라세나 마지나타",
+      "standard": null,
+      "display": "드라세나 마지나타",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/77189099-1"
+      ]
+    },
+    {
+      "sci": "Nageia nagi",
+      "synonyms": [
+        "Podocarpus nagi"
+      ],
+      "trade": "죽백나무",
+      "standard": null,
+      "display": "죽백나무",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:262544-1"
+      ]
+    },
+    {
+      "sci": "Goeppertia crocata",
+      "synonyms": [
+        "Calathea crocata"
+      ],
+      "trade": "칼라데아 크로카타",
+      "standard": null,
+      "display": "칼라데아 크로카타",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:60459270-2"
+      ]
+    },
+    {
+      "sci": "Plerandra elegantissima",
+      "synonyms": [
+        "Dizygotheca elegantissima",
+        "Schefflera elegantissima",
+        "Aralia elegantissima"
+      ],
+      "trade": "디지고데카",
+      "standard": null,
+      "display": "디지고데카",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://janggunfarm.com/plants/",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77131172-1"
+      ],
+      "note": "장군농원은 같은 학명을 '아라리아'로 표기."
+    },
+    {
+      "sci": "Curio rowleyanus",
+      "synonyms": [
+        "Senecio rowleyanus",
+        "Kleinia rowleyana"
+      ],
+      "trade": "녹영",
+      "standard": null,
+      "display": "녹영",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps",
+        "https://powo.science.kew.org/taxon/1011412-1"
+      ]
+    },
+    {
+      "sci": "Bougainvillea glabra",
+      "synonyms": [],
+      "trade": "부겐빌레아",
+      "standard": null,
+      "display": "부겐빌레아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Hypoestes phyllostachya",
+      "synonyms": [],
+      "trade": "히포에스테스",
+      "standard": null,
+      "display": "히포에스테스",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Ficus pumila",
+      "synonyms": [],
+      "trade": "푸밀라고무나무",
+      "standard": "왕모람",
+      "display": "푸밀라고무나무",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://kna.forest.go.kr/kfsweb/cmm/fms/FileDown.do?atchFileId=FILE_000000010002181&bbsId=&dnldCntYn=Y&dwldHistYn=&fileSn=0"
+      ]
+    },
+    {
+      "sci": "Peperomia argyraea",
+      "synonyms": [
+        "Peperomia argyreia",
+        "Peperomia sandersii"
+      ],
+      "trade": "수박페페로미아",
+      "standard": null,
+      "display": "수박페페로미아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/679770-1"
+      ],
+      "note": "POWO 정명 철자는 argyraea. Pl@ntNet 등에서 쓰는 철자 argyreia를 동의어로 둠."
+    },
+    {
+      "sci": "Begonia × hiemalis",
+      "synonyms": [
+        "Begonia hiemalis"
+      ],
+      "trade": "엘라티올 베고니아",
+      "standard": null,
+      "display": "엘라티올 베고니아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "원예 잡종군. 학명 POWO 미대조."
+    },
+    {
+      "sci": "Heptapleurum arboricola",
+      "synonyms": [
+        "Schefflera arboricola"
+      ],
+      "trade": "홍콩야자",
+      "standard": null,
+      "display": "홍콩야자",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://janggunfarm.com/plants/",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:90845-1"
+      ],
+      "note": "이름과 달리 야자류가 아님(두릅나무과). 농사로 이름 열은 \"쉐플레라 '홍콩'\"."
+    },
+    {
+      "sci": "Dracaena draco",
+      "synonyms": [],
+      "trade": "드라세나 드라코",
+      "standard": null,
+      "display": "드라세나 드라코",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://janggunfarm.com/plants/"
+      ],
+      "note": "장군농원 표기는 '드라코'."
+    },
+    {
+      "sci": "Codiaeum variegatum",
+      "synonyms": [],
+      "trade": "크로톤",
+      "standard": null,
+      "display": "크로톤",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://janggunfarm.com/plants/"
+      ]
+    },
+    {
+      "sci": "Peperomia caperata",
+      "synonyms": [],
+      "trade": "에메랄드리플 페페로미아",
+      "standard": null,
+      "display": "에메랄드리플 페페로미아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Nephrolepis exaltata",
+      "synonyms": [],
+      "trade": "보스톤고사리",
+      "standard": null,
+      "display": "보스톤고사리",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "농사로 행은 품종 'Bostoniensis' 기준."
+    },
+    {
+      "sci": "Gaultheria procumbens",
+      "synonyms": [],
+      "trade": "가울테리아",
+      "standard": null,
+      "display": "가울테리아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Ficus microcarpa",
+      "synonyms": [],
+      "trade": "대만고무나무",
+      "standard": null,
+      "display": "대만고무나무",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "농사로 'Ficus retusa' 행의 추천유통명이며 비고에 '대만고무나무(F. microcarpa)'로 적힘. 밑동을 굵게 키운 형태는 '인삼벤자민'으로 유통."
+    },
+    {
+      "sci": "Fittonia albivenis",
+      "synonyms": [
+        "Fittonia verschaffeltii",
+        "Fittonia argyroneura"
+      ],
+      "trade": "피토니아",
+      "standard": null,
+      "display": "피토니아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/105033-2"
+      ],
+      "note": "농사로 행 이름은 '피토니아 화이트스타', '피토니아 핑크스타'(품종)."
+    },
+    {
+      "sci": "Cordyline fruticosa",
+      "synonyms": [
+        "Cordyline terminalis"
+      ],
+      "trade": "코르딜리네",
+      "standard": null,
+      "display": "코르딜리네",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/533580-1"
+      ],
+      "note": "농사로 행 이름은 '코르딜리네 레드에지'(품종)."
+    },
+    {
+      "sci": "Ficus benghalensis",
+      "synonyms": [],
+      "trade": "벵갈고무나무",
+      "standard": null,
+      "display": "벵갈고무나무",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://janggunfarm.com/plants/"
+      ],
+      "note": "장군농원 표기는 '뱅갈고무나무'."
+    },
+    {
+      "sci": "Pittosporum tobira",
+      "synonyms": [],
+      "trade": "돈나무",
+      "standard": "돈나무",
+      "display": "돈나무",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://kna.forest.go.kr/kfsweb/cmm/fms/FileDown.do?atchFileId=FILE_000000010002181&bbsId=&dnldCntYn=Y&dwldHistYn=&fileSn=0",
+        "https://janggunfarm.com/plants/"
+      ],
+      "note": "주의: 농사로 금전수(Zamioculcas) 유통명에도 '돈나무'가 적혀 있음."
+    },
+    {
+      "sci": "Howea forsteriana",
+      "synonyms": [],
+      "trade": "켄챠야자",
+      "standard": null,
+      "display": "켄챠야자",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Dracaena reflexa",
+      "synonyms": [],
+      "trade": "송오브인디아 드라세나",
+      "standard": null,
+      "display": "송오브인디아 드라세나",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "품종 'Song of India' 행의 추천유통명. 종 전체 이름은 아님."
+    },
+    {
+      "sci": "Caladium bicolor",
+      "synonyms": [],
+      "trade": "칼라디움",
+      "standard": null,
+      "display": "칼라디움",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://janggunfarm.com/plants/"
+      ]
+    },
+    {
+      "sci": "Philodendron bipinnatifidum",
+      "synonyms": [
+        "Philodendron selloum",
+        "Thaumatophyllum bipinnatifidum"
+      ],
+      "trade": "필로덴드론 셀로움",
+      "standard": null,
+      "display": "필로덴드론 셀로움",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/77306988-1"
+      ]
+    },
+    {
+      "sci": "Philodendron xanadu",
+      "synonyms": [],
+      "trade": "필로덴드론 '제나두'",
+      "standard": null,
+      "display": "필로덴드론 '제나두'",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/326132-2"
+      ],
+      "note": "농사로 학명 표기 Philodendron 'Xanadu' → POWO 종명 Philodendron xanadu."
+    },
+    {
+      "sci": "Philodendron hederaceum",
+      "synonyms": [
+        "Philodendron oxycardium"
+      ],
+      "trade": "필로덴드론 옥시카르디움",
+      "standard": null,
+      "display": "필로덴드론 옥시카르디움",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/87797-1"
+      ],
+      "note": "POWO에서 P. oxycardium은 P. hederaceum var. oxycardium의 동의어."
+    },
+    {
+      "sci": "Impatiens hawkeri",
+      "synonyms": [],
+      "trade": "뉴기니임파첸스",
+      "standard": null,
+      "display": "뉴기니임파첸스",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/325983-2"
+      ],
+      "note": "농사로 학명 표기 Impatiens hybrid 'New Guinea'(뉴기니아 교잡군)."
+    },
+    {
+      "sci": "Viburnum odoratissimum var. awabuki",
+      "synonyms": [
+        "Viburnum awabuki"
+      ],
+      "trade": "아왜나무",
+      "standard": null,
+      "display": "아왜나무",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "학명 POWO 미대조."
+    },
+    {
+      "sci": "Pteris cretica",
+      "synonyms": [],
+      "trade": "프테리스",
+      "standard": "큰봉의꼬리",
+      "display": "프테리스",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://kna.forest.go.kr/kfsweb/cmm/fms/FileDown.do?atchFileId=FILE_000000020045552&bbsId=&dnldCntYn=Y&dwldHistYn=&fileSn=1"
+      ],
+      "note": "'프테리스'는 봉의꼬리(P. multifida) 유통명에도 함께 쓰임."
+    },
+    {
+      "sci": "Rhapis excelsa",
+      "synonyms": [],
+      "trade": "관음죽",
+      "standard": null,
+      "display": "관음죽",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Cissus antarctica",
+      "synonyms": [],
+      "trade": "시서스",
+      "standard": null,
+      "display": "시서스",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "'시서스'는 속 이름이기도 함."
+    },
+    {
+      "sci": "Aglaonema commutatum",
+      "synonyms": [],
+      "trade": "아글라오네마",
+      "standard": null,
+      "display": "아글라오네마",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "'아글라오네마'는 속 전체 통칭이기도 함."
+    },
+    {
+      "sci": "Syngonium podophyllum",
+      "synonyms": [],
+      "trade": "싱고니움",
+      "standard": null,
+      "display": "싱고니움",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Tolmiea menziesii",
+      "synonyms": [],
+      "trade": "톨미아",
+      "standard": null,
+      "display": "톨미아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Chamaedorea seifrizii",
+      "synonyms": [
+        "Chamaedorea erumpens"
+      ],
+      "trade": "세이프릿지 야자",
+      "standard": null,
+      "display": "세이프릿지 야자",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/54954-2"
+      ]
+    },
+    {
+      "sci": "Tillandsia usneoides",
+      "synonyms": [],
+      "trade": "수염 틸란드시아",
+      "standard": null,
+      "display": "수염 틸란드시아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Guzmania lingulata",
+      "synonyms": [],
+      "trade": "구즈마니아",
+      "standard": null,
+      "display": "구즈마니아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Alocasia cucullata",
+      "synonyms": [],
+      "trade": "알로카시아 쿠쿨라타",
+      "standard": null,
+      "display": "알로카시아 쿠쿨라타",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Aspidistra elatior",
+      "synonyms": [],
+      "trade": "엽란",
+      "standard": null,
+      "display": "엽란",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Osmanthus fragrans",
+      "synonyms": [],
+      "trade": "금목서",
+      "standard": null,
+      "display": "금목서",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Phalaenopsis japonica",
+      "synonyms": [
+        "Sedirea japonica",
+        "Aerides japonica"
+      ],
+      "trade": "나도풍란",
+      "standard": null,
+      "display": "나도풍란",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:657485-1"
+      ],
+      "note": "농사로 학명 표기 Aerides japonica."
+    },
+    {
+      "sci": "Ophiopogon japonicus",
+      "synonyms": [],
+      "trade": "왜란",
+      "standard": null,
+      "display": "왜란",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Araucaria heterophylla",
+      "synonyms": [
+        "Araucaria excelsa"
+      ],
+      "trade": "아라우카리아",
+      "standard": null,
+      "display": "아라우카리아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://janggunfarm.com/plants/"
+      ]
+    },
+    {
+      "sci": "Cyperus alternifolius",
+      "synonyms": [],
+      "trade": "종려방동사니",
+      "standard": null,
+      "display": "종려방동사니",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Curio radicans",
+      "synonyms": [
+        "Senecio radicans"
+      ],
+      "trade": "세네시오 라디칸스",
+      "standard": null,
+      "display": "세네시오 라디칸스",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:997618-1"
+      ]
+    },
+    {
+      "sci": "Tradescantia spathacea",
+      "synonyms": [
+        "Rhoeo discolor",
+        "Rhoeo spathacea",
+        "Tradescantia discolor"
+      ],
+      "trade": "부자란",
+      "standard": null,
+      "display": "부자란",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A173471-1"
+      ],
+      "note": "농사로 이름 열은 '자주색만년초'."
+    },
+    {
+      "sci": "Leptospermum scoparium",
+      "synonyms": [],
+      "trade": "호주매",
+      "standard": null,
+      "display": "호주매",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Calanthe discolor",
+      "synonyms": [],
+      "trade": "새우란",
+      "standard": null,
+      "display": "새우란",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Brunfelsia australis",
+      "synonyms": [],
+      "trade": "브룬펠시아",
+      "standard": null,
+      "display": "브룬펠시아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Saxifraga stolonifera",
+      "synonyms": [],
+      "trade": "바위취",
+      "standard": null,
+      "display": "바위취",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Coffea arabica",
+      "synonyms": [],
+      "trade": "커피나무",
+      "standard": null,
+      "display": "커피나무",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Platycerium bifurcatum",
+      "synonyms": [],
+      "trade": "박쥐란",
+      "standard": null,
+      "display": "박쥐란",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://janggunfarm.com/plants/"
+      ]
+    },
+    {
+      "sci": "Camellia japonica",
+      "synonyms": [],
+      "trade": "동백",
+      "standard": "동백나무",
+      "display": "동백",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://kna.forest.go.kr/kfsweb/cmm/fms/FileDown.do?atchFileId=FILE_000000010002181&bbsId=&dnldCntYn=Y&dwldHistYn=&fileSn=0"
+      ]
+    },
+    {
+      "sci": "Peperomia obtusifolia",
+      "synonyms": [],
+      "trade": "페페로미아 오브투시폴리아",
+      "standard": null,
+      "display": "페페로미아 오브투시폴리아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Ceropegia woodii",
+      "synonyms": [
+        "Ceropegia linearis subsp. woodii"
+      ],
+      "trade": "러브체인",
+      "standard": null,
+      "display": "러브체인",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/95848-1"
+      ]
+    },
+    {
+      "sci": "Caryota mitis",
+      "synonyms": [],
+      "trade": "미티스야자",
+      "standard": null,
+      "display": "미티스야자",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "농사로 이름 열은 '공작야자'."
+    },
+    {
+      "sci": "Adenium obesum",
+      "synonyms": [],
+      "trade": "아데니움",
+      "standard": null,
+      "display": "아데니움",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Heteropanax fragrans",
+      "synonyms": [],
+      "trade": "해피트리",
+      "standard": null,
+      "display": "해피트리",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://janggunfarm.com/plants/"
+      ]
+    },
+    {
+      "sci": "Rhapis humilis",
+      "synonyms": [],
+      "trade": "종려죽",
+      "standard": null,
+      "display": "종려죽",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Aechmea fasciata",
+      "synonyms": [],
+      "trade": "에크메아 파시아타",
+      "standard": null,
+      "display": "에크메아 파시아타",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Maranta leuconeura",
+      "synonyms": [],
+      "trade": "마란타 류코뉴라",
+      "standard": null,
+      "display": "마란타 류코뉴라",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Fatsia japonica",
+      "synonyms": [],
+      "trade": "팔손이나무",
+      "standard": "팔손이",
+      "display": "팔손이나무",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://kna.forest.go.kr/kfsweb/cmm/fms/FileDown.do?atchFileId=FILE_000000020045552&bbsId=&dnldCntYn=Y&dwldHistYn=&fileSn=1"
+      ],
+      "note": "농사로 유통명 열이 비어 이름 열 사용."
+    },
+    {
+      "sci": "Ardisia japonica",
+      "synonyms": [],
+      "trade": "자금우",
+      "standard": "자금우",
+      "display": "자금우",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://kna.forest.go.kr/kfsweb/cmm/fms/FileDown.do?atchFileId=FILE_000000020045552&bbsId=&dnldCntYn=Y&dwldHistYn=&fileSn=1"
+      ]
+    },
+    {
+      "sci": "Nandina domestica",
+      "synonyms": [],
+      "trade": "남천",
+      "standard": null,
+      "display": "남천",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Tradescantia sillamontana",
+      "synonyms": [],
+      "trade": "털달개비",
+      "standard": null,
+      "display": "털달개비",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Clematis florida",
+      "synonyms": [],
+      "trade": "클레마티스",
+      "standard": null,
+      "display": "클레마티스",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "'클레마티스'는 속 전체 통칭이기도 함."
+    },
+    {
+      "sci": "Hemionitis arifolia",
+      "synonyms": [],
+      "trade": "하트펀",
+      "standard": null,
+      "display": "하트펀",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "농사로 이름 열 '헤미오니티스(하트펀)'. 학명 POWO 미대조."
+    },
+    {
+      "sci": "Zephyranthes candida",
+      "synonyms": [],
+      "trade": "흰꽃나도사프란",
+      "standard": null,
+      "display": "흰꽃나도사프란",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Neoregelia carolinae",
+      "synonyms": [],
+      "trade": "네오레겔리아",
+      "standard": null,
+      "display": "네오레겔리아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Oxalis triangularis",
+      "synonyms": [],
+      "trade": "사랑초",
+      "standard": null,
+      "display": "사랑초",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://janggunfarm.com/plants/"
+      ],
+      "note": "'사랑초'는 다른 옥살리스에도 쓰일 수 있음."
+    },
+    {
+      "sci": "Asplenium nidus",
+      "synonyms": [],
+      "trade": "아스플레니움",
+      "standard": null,
+      "display": "아스플레니움",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Cyrtomium falcatum",
+      "synonyms": [],
+      "trade": "도깨비고비",
+      "standard": "도깨비쇠고비",
+      "display": "도깨비고비",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://kna.forest.go.kr/kfsweb/cmm/fms/FileDown.do?atchFileId=FILE_000000020045552&bbsId=&dnldCntYn=Y&dwldHistYn=&fileSn=1"
+      ]
+    },
+    {
+      "sci": "Ludisia discolor",
+      "synonyms": [
+        "Haemaria discolor"
+      ],
+      "trade": "해마리아",
+      "standard": null,
+      "display": "해마리아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Nerium oleander",
+      "synonyms": [
+        "Nerium indicum"
+      ],
+      "trade": "협죽도",
+      "standard": null,
+      "display": "협죽도",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:80447-1"
+      ]
+    },
+    {
+      "sci": "Ternstroemia gymnanthera",
+      "synonyms": [],
+      "trade": "후피향나무",
+      "standard": null,
+      "display": "후피향나무",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A830525-1"
+      ],
+      "note": "농사로 학명 표기 Ternstroemia japonica. POWO에서 T. japonica 자체의 지위는 확인하지 못해 동의어에 넣지 않음."
+    },
+    {
+      "sci": "Glechoma hederacea",
+      "synonyms": [],
+      "trade": "글레코마",
+      "standard": null,
+      "display": "글레코마",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "농사로 행은 무늬 품종 'Variegata'."
+    },
+    {
+      "sci": "Graptopetalum paraguayense",
+      "synonyms": [],
+      "trade": "홍용월",
+      "standard": null,
+      "display": "홍용월",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Aeonium sedifolium",
+      "synonyms": [],
+      "trade": "소인제",
+      "standard": null,
+      "display": "소인제",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Aeonium arboreum",
+      "synonyms": [],
+      "trade": "흑법사",
+      "standard": null,
+      "display": "흑법사",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ],
+      "note": "농사로 행은 품종 'Atropurpureum'. 녹색 원종에는 맞지 않을 수 있음."
+    },
+    {
+      "sci": "Graptopetalum mendozae",
+      "synonyms": [],
+      "trade": "그랍토페탈룸 멘도자",
+      "standard": null,
+      "display": "그랍토페탈룸 멘도자",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Monanthes polyphylla",
+      "synonyms": [],
+      "trade": "모난데스 폴리필라",
+      "standard": null,
+      "display": "모난데스 폴리필라",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Sinocrassula yunnanensis",
+      "synonyms": [],
+      "trade": "사마로",
+      "standard": null,
+      "display": "사마로",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Sinocrassula densirosulata",
+      "synonyms": [],
+      "trade": "입전봉",
+      "standard": null,
+      "display": "입전봉",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Echeveria tolucensis",
+      "synonyms": [],
+      "trade": "에케베리아 톨루센시스",
+      "standard": null,
+      "display": "에케베리아 톨루센시스",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ],
+      "note": "학명 POWO 미대조."
+    },
+    {
+      "sci": "Aloe mitriformis",
+      "synonyms": [],
+      "trade": "불야성",
+      "standard": null,
+      "display": "불야성",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:529668-1"
+      ]
+    },
+    {
+      "sci": "Sedum burrito",
+      "synonyms": [],
+      "trade": "청옥",
+      "standard": null,
+      "display": "청옥",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ],
+      "note": "학명 POWO 미대조."
+    },
+    {
+      "sci": "Peperomia graveolens",
+      "synonyms": [],
+      "trade": "페페로미아 그라베올렌스",
+      "standard": null,
+      "display": "페페로미아 그라베올렌스",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Crassula ovata",
+      "synonyms": [
+        "Crassula portulacea",
+        "Crassula argentea"
+      ],
+      "trade": "염자",
+      "standard": null,
+      "display": "염자",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ],
+      "note": "시중에서 '염좌'로도 적는 것으로 알려졌으나 이번 조사에서 근거를 수집하지 못해 농사로 표기 '염자'를 사용."
+    },
+    {
+      "sci": "Pachyphytum oviferum",
+      "synonyms": [],
+      "trade": "성미인",
+      "standard": null,
+      "display": "성미인",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Pachyphytum viride",
+      "synonyms": [],
+      "trade": "군작",
+      "standard": null,
+      "display": "군작",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Crassula perforata",
+      "synonyms": [],
+      "trade": "십자성",
+      "standard": null,
+      "display": "십자성",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Sedum × rubrotinctum",
+      "synonyms": [
+        "Sedum rubrotinctum"
+      ],
+      "trade": "홍옥",
+      "standard": null,
+      "display": "홍옥",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ],
+      "note": "학명 POWO 미대조."
+    },
+    {
+      "sci": "Sedum morganianum",
+      "synonyms": [],
+      "trade": "옥주염",
+      "standard": null,
+      "display": "옥주염",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Kalanchoe tomentosa",
+      "synonyms": [],
+      "trade": "월토이",
+      "standard": null,
+      "display": "월토이",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Sedum makinoi",
+      "synonyms": [],
+      "trade": "황금세덤",
+      "standard": null,
+      "display": "황금세덤",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Echeveria harmsii",
+      "synonyms": [],
+      "trade": "부용",
+      "standard": null,
+      "display": "부용",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Crassula deltoidea",
+      "synonyms": [],
+      "trade": "백로",
+      "standard": null,
+      "display": "백로",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Echeveria pulvinata",
+      "synonyms": [],
+      "trade": "금황성",
+      "standard": null,
+      "display": "금황성",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Echeveria purpusorum",
+      "synonyms": [],
+      "trade": "대화금",
+      "standard": null,
+      "display": "대화금",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Crassula mesembryanthemoides",
+      "synonyms": [],
+      "trade": "은전",
+      "standard": null,
+      "display": "은전",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Cotyledon tomentosa",
+      "synonyms": [],
+      "trade": "웅동자",
+      "standard": null,
+      "display": "웅동자",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Kalanchoe thyrsiflora",
+      "synonyms": [],
+      "trade": "당인",
+      "standard": null,
+      "display": "당인",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ],
+      "note": "농사로 학명 표기 'Kalanchoe thyrsifolia'(오기로 보임) → Kalanchoe thyrsiflora. POWO 미대조."
+    },
+    {
+      "sci": "Echeveria derenbergii",
+      "synonyms": [],
+      "trade": "정야",
+      "standard": null,
+      "display": "정야",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Sedum pachyphyllum",
+      "synonyms": [],
+      "trade": "을녀심",
+      "standard": null,
+      "display": "을녀심",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Orostachys japonica",
+      "synonyms": [],
+      "trade": "바위솔",
+      "standard": "바위솔",
+      "display": "바위솔",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_02_Lst.ps",
+        "https://kna.forest.go.kr/kfsweb/cmm/fms/FileDown.do?atchFileId=FILE_000000020045552&bbsId=&dnldCntYn=Y&dwldHistYn=&fileSn=1"
+      ]
+    },
+    {
+      "sci": "Ocimum basilicum",
+      "synonyms": [],
+      "trade": "바질",
+      "standard": null,
+      "display": "바질",
+      "src": [
+        "https://ko.wikipedia.org/wiki/바질",
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ],
+      "note": "농사로 허브정원 표에는 '스위트바질(Ocimum basilicum)'."
+    },
+    {
+      "sci": "Melissa officinalis",
+      "synonyms": [],
+      "trade": "레몬밤",
+      "standard": null,
+      "display": "레몬밤",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ]
+    },
+    {
+      "sci": "Mentha spicata",
+      "synonyms": [],
+      "trade": "스피어민트",
+      "standard": null,
+      "display": "스피어민트",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169",
+        "https://agri.jeju.go.kr/files/board/%ED%99%94%ED%9B%BC%EB%A5%98(%ED%97%88%EB%B8%8C).pdf"
+      ]
+    },
+    {
+      "sci": "Mentha × piperita",
+      "synonyms": [
+        "Mentha piperita"
+      ],
+      "trade": "페퍼민트",
+      "standard": null,
+      "display": "페퍼민트",
+      "src": [
+        "https://agri.jeju.go.kr/files/board/%ED%99%94%ED%9B%BC%EB%A5%98(%ED%97%88%EB%B8%8C).pdf",
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ]
+    },
+    {
+      "sci": "Lavandula angustifolia",
+      "synonyms": [
+        "Lavandula officinalis",
+        "Lavandula vera"
+      ],
+      "trade": "라벤더",
+      "standard": null,
+      "display": "라벤더",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169",
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=219084&menuId=PS03172&sSeCode=335001&totalSearchYn=Y",
+        "http://www.qia.go.kr/listHosqiaPopWebAction.do?pager.maxPageItems=10&pager.offset=2360"
+      ],
+      "note": "'라벤더'는 속 전체 통칭이기도 함(잉글리시 라벤더)."
+    },
+    {
+      "sci": "Lavandula stoechas",
+      "synonyms": [],
+      "trade": "프렌치 라벤더",
+      "standard": null,
+      "display": "프렌치 라벤더",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ]
+    },
+    {
+      "sci": "Lavandula dentata",
+      "synonyms": [],
+      "trade": "라벤더 덴타타",
+      "standard": null,
+      "display": "라벤더 덴타타",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ]
+    },
+    {
+      "sci": "Thymus vulgaris",
+      "synonyms": [],
+      "trade": "타임",
+      "standard": null,
+      "display": "타임",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ]
+    },
+    {
+      "sci": "Thymus × citriodorus",
+      "synonyms": [
+        "Thymus citriodorus"
+      ],
+      "trade": "레몬타임",
+      "standard": null,
+      "display": "레몬타임",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ]
+    },
+    {
+      "sci": "Petroselinum crispum",
+      "synonyms": [],
+      "trade": "파슬리",
+      "standard": null,
+      "display": "파슬리",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ]
+    },
+    {
+      "sci": "Coriandrum sativum",
+      "synonyms": [],
+      "trade": "고수",
+      "standard": null,
+      "display": "고수",
+      "src": [
+        "https://ko.wikipedia.org/wiki/고수_(식물)",
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ],
+      "note": "허브 유통에서는 '코리안더'(농사로 허브정원 표)."
+    },
+    {
+      "sci": "Anethum graveolens",
+      "synonyms": [],
+      "trade": "딜",
+      "standard": null,
+      "display": "딜",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ]
+    },
+    {
+      "sci": "Foeniculum vulgare",
+      "synonyms": [],
+      "trade": "펜넬",
+      "standard": null,
+      "display": "펜넬",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ]
+    },
+    {
+      "sci": "Allium schoenoprasum",
+      "synonyms": [],
+      "trade": "차이브",
+      "standard": null,
+      "display": "차이브",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ]
+    },
+    {
+      "sci": "Origanum vulgare",
+      "synonyms": [],
+      "trade": "오레가노",
+      "standard": null,
+      "display": "오레가노",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ]
+    },
+    {
+      "sci": "Origanum majorana",
+      "synonyms": [],
+      "trade": "스위트 오레가노",
+      "standard": null,
+      "display": "스위트 오레가노",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ]
+    },
+    {
+      "sci": "Aloysia citrodora",
+      "synonyms": [
+        "Aloysia triphylla",
+        "Lippia citrodora"
+      ],
+      "trade": "레몬버베나",
+      "standard": null,
+      "display": "레몬버베나",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:1015994-1"
+      ]
+    },
+    {
+      "sci": "Laurus nobilis",
+      "synonyms": [],
+      "trade": "월계수",
+      "standard": null,
+      "display": "월계수",
+      "src": [
+        "http://www.qia.go.kr/listHosqiaPopWebAction.do?pager.maxPageItems=10&pager.offset=2360",
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ],
+      "note": "농사로 허브정원 표에는 '베이'."
+    },
+    {
+      "sci": "Chamaemelum nobile",
+      "synonyms": [
+        "Anthemis nobilis"
+      ],
+      "trade": "로만 캐모마일",
+      "standard": null,
+      "display": "로만 캐모마일",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ]
+    },
+    {
+      "sci": "Borago officinalis",
+      "synonyms": [],
+      "trade": "보리지",
+      "standard": null,
+      "display": "보리지",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ]
+    },
+    {
+      "sci": "Monarda didyma",
+      "synonyms": [],
+      "trade": "베르가못",
+      "standard": null,
+      "display": "베르가못",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ],
+      "note": "농사로 표에서 '베르가못'이 Monarda fistulosa에도 쓰임."
+    },
+    {
+      "sci": "Pelargonium graveolens",
+      "synonyms": [],
+      "trade": "장미제라늄",
+      "standard": null,
+      "display": "장미제라늄",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ],
+      "note": "구문초(농사로: Pelargonium 'Rosium')와 혼동 주의."
+    },
+    {
+      "sci": "Myrtus communis",
+      "synonyms": [],
+      "trade": "머틀",
+      "standard": null,
+      "display": "머틀",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ]
+    },
+    {
+      "sci": "Salvia elegans",
+      "synonyms": [],
+      "trade": "파인애플 세이지",
+      "standard": null,
+      "display": "파인애플 세이지",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ]
+    },
+    {
+      "sci": "Achillea millefolium",
+      "synonyms": [],
+      "trade": "야로우",
+      "standard": null,
+      "display": "야로우",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ]
+    },
+    {
+      "sci": "Symphytum officinale",
+      "synonyms": [],
+      "trade": "컴프리",
+      "standard": null,
+      "display": "컴프리",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS03169"
+      ]
+    },
+    {
+      "sci": "Salvia officinalis",
+      "synonyms": [],
+      "trade": "세이지",
+      "standard": null,
+      "display": "세이지",
+      "src": [
+        "https://ko.wikipedia.org/wiki/세이지"
+      ]
+    },
+    {
+      "sci": "Allium tuberosum",
+      "synonyms": [],
+      "trade": "부추",
+      "standard": null,
+      "display": "부추",
+      "src": [
+        "https://ko.wikipedia.org/wiki/부추"
+      ]
+    },
+    {
+      "sci": "Perilla frutescens",
+      "synonyms": [],
+      "trade": "들깨",
+      "standard": null,
+      "display": "들깨",
+      "src": [
+        "https://ko.wikipedia.org/wiki/들깨"
+      ],
+      "note": "잎은 '깻잎'으로 부름."
+    },
+    {
+      "sci": "Solanum lycopersicum",
+      "synonyms": [
+        "Lycopersicon esculentum"
+      ],
+      "trade": "토마토",
+      "standard": null,
+      "display": "토마토",
+      "src": [
+        "https://ko.wikipedia.org/wiki/토마토"
+      ],
+      "note": "방울토마토도 같은 종."
+    },
+    {
+      "sci": "Lactuca sativa",
+      "synonyms": [],
+      "trade": "상추",
+      "standard": null,
+      "display": "상추",
+      "src": [
+        "https://ko.wikipedia.org/wiki/상추"
+      ]
+    },
+    {
+      "sci": "Capsicum annuum",
+      "synonyms": [],
+      "trade": "고추",
+      "standard": null,
+      "display": "고추",
+      "src": [
+        "https://ko.wikipedia.org/wiki/고추"
+      ]
+    },
+    {
+      "sci": "Fragaria × ananassa",
+      "synonyms": [
+        "Fragaria ananassa"
+      ],
+      "trade": "딸기",
+      "standard": null,
+      "display": "딸기",
+      "src": [
+        "https://ko.wikipedia.org/wiki/딸기"
+      ]
+    },
+    {
+      "sci": "Citrus × limon",
+      "synonyms": [
+        "Citrus limon"
+      ],
+      "trade": "레몬",
+      "standard": null,
+      "display": "레몬",
+      "src": [
+        "https://ko.wikipedia.org/wiki/레몬"
+      ],
+      "note": "위키백과는 학명을 'Citrus aurantium × medica'로 적음. 정명 Citrus × limon은 POWO 미대조."
+    },
+    {
+      "sci": "Vaccinium corymbosum",
+      "synonyms": [],
+      "trade": "블루베리",
+      "standard": null,
+      "display": "블루베리",
+      "src": [
+        "https://ko.wikipedia.org/wiki/블루베리"
+      ],
+      "note": "'블루베리'는 여러 Vaccinium 종의 통칭."
+    },
+    {
+      "sci": "Citrus japonica",
+      "synonyms": [
+        "Fortunella japonica"
+      ],
+      "trade": "금귤",
+      "standard": null,
+      "display": "금귤",
+      "src": [
+        "https://ko.wikipedia.org/wiki/금귤"
+      ]
+    },
+    {
+      "sci": "Ficus carica",
+      "synonyms": [],
+      "trade": null,
+      "standard": "무화과나무",
+      "display": "무화과나무",
+      "src": [
+        "https://kna.forest.go.kr/kfsweb/cmm/fms/FileDown.do?atchFileId=FILE_000000010002181&bbsId=&dnldCntYn=Y&dwldHistYn=&fileSn=0"
+      ]
+    },
+    {
+      "sci": "Allium cepa",
+      "synonyms": [],
+      "trade": "양파",
+      "standard": null,
+      "display": "양파",
+      "src": [
+        "https://janggunfarm.com/plants/"
+      ],
+      "note": "장군농원 표기 '양파모종'."
+    },
+    {
+      "sci": "Tulipa gesneriana",
+      "synonyms": [],
+      "trade": "튤립",
+      "standard": null,
+      "display": "튤립",
+      "src": [
+        "https://www.qia.go.kr:8443/listHosqiaPopWebAction.do?pager.maxPageItems=10&pager.offset=4320",
+        "https://ko.wikipedia.org/wiki/튤립"
+      ],
+      "note": "검역본부 표기 '튜울립(튤립)'."
+    },
+    {
+      "sci": "Hyacinthus orientalis",
+      "synonyms": [],
+      "trade": "히아신스",
+      "standard": null,
+      "display": "히아신스",
+      "src": [
+        "https://ko.wikipedia.org/wiki/히아신스"
+      ]
+    },
+    {
+      "sci": "Freesia refracta",
+      "synonyms": [],
+      "trade": "프리지어",
+      "standard": null,
+      "display": "프리지어",
+      "src": [
+        "https://ko.wikipedia.org/wiki/프리지어"
+      ],
+      "note": "위키백과 본문 표기는 '프리지아'. 원예종 다수는 교잡종."
+    },
+    {
+      "sci": "Dianthus caryophyllus",
+      "synonyms": [],
+      "trade": "카네이션",
+      "standard": null,
+      "display": "카네이션",
+      "src": [
+        "https://ko.wikipedia.org/wiki/카네이션"
+      ]
+    },
+    {
+      "sci": "Petunia × atkinsiana",
+      "synonyms": [
+        "Petunia × hybrida",
+        "Petunia hybrida"
+      ],
+      "trade": "피튜니아",
+      "standard": null,
+      "display": "피튜니아",
+      "src": [
+        "https://ko.wikipedia.org/wiki/페튜니아"
+      ],
+      "note": "'페튜니아'로도 적음. 정명 Petunia × atkinsiana는 POWO 미대조."
+    },
+    {
+      "sci": "Viola tricolor",
+      "synonyms": [],
+      "trade": "삼색제비꽃",
+      "standard": null,
+      "display": "삼색제비꽃",
+      "src": [
+        "https://ko.wikipedia.org/wiki/팬지"
+      ],
+      "note": "'팬지'로도 부름. 원예 팬지(Viola × wittrockiana)는 별도 이름 근거를 찾지 못해 넣지 않음."
+    },
+    {
+      "sci": "Hibiscus rosa-sinensis",
+      "synonyms": [],
+      "trade": "하와이무궁화",
+      "standard": null,
+      "display": "하와이무궁화",
+      "src": [
+        "https://ko.wikipedia.org/wiki/하와이무궁화"
+      ],
+      "note": "위키백과 표제는 '부상화'."
+    },
+    {
+      "sci": "Tagetes patula",
+      "synonyms": [],
+      "trade": "프렌치메리골드",
+      "standard": null,
+      "display": "프렌치메리골드",
+      "src": [
+        "https://ko.wikipedia.org/wiki/만수국"
+      ],
+      "note": "'만수국'으로도 부름."
+    },
+    {
+      "sci": "Bellis perennis",
+      "synonyms": [],
+      "trade": "데이지",
+      "standard": null,
+      "display": "데이지",
+      "src": [
+        "https://ko.wikipedia.org/wiki/데이지_(식물)"
+      ],
+      "note": "'데이지'는 여러 국화과 식물에 두루 쓰임."
+    },
+    {
+      "sci": "Chrysanthemum × morifolium",
+      "synonyms": [
+        "Chrysanthemum morifolium"
+      ],
+      "trade": "국화",
+      "standard": null,
+      "display": "국화",
+      "src": [
+        "https://janggunfarm.com/plants/"
+      ]
+    },
+    {
+      "sci": "Euphorbia milii",
+      "synonyms": [],
+      "trade": "꽃기린",
+      "standard": null,
+      "display": "꽃기린",
+      "src": [
+        "https://ko.wikipedia.org/wiki/꽃기린"
+      ]
+    },
+    {
+      "sci": "Aloe vera",
+      "synonyms": [
+        "Aloe barbadensis"
+      ],
+      "trade": "알로에 베라",
+      "standard": null,
+      "display": "알로에 베라",
+      "src": [
+        "https://ko.wikipedia.org/wiki/알로에_베라"
+      ]
+    },
+    {
+      "sci": "Sinningia speciosa",
+      "synonyms": [],
+      "trade": "글록시니아",
+      "standard": null,
+      "display": "글록시니아",
+      "src": [
+        "https://ko.wikipedia.org/wiki/글록시니아"
+      ]
+    },
+    {
+      "sci": "Lycoris squamigera",
+      "synonyms": [],
+      "trade": "상사화",
+      "standard": null,
+      "display": "상사화",
+      "src": [
+        "https://janggunfarm.com/plants/"
+      ]
+    },
+    {
+      "sci": "Plumbago auriculata",
+      "synonyms": [
+        "Plumbago capensis"
+      ],
+      "trade": "플럼바고",
+      "standard": null,
+      "display": "플럼바고",
+      "src": [
+        "https://janggunfarm.com/plants/"
+      ]
+    },
+    {
+      "sci": "Radermachera sinica",
+      "synonyms": [],
+      "trade": "녹보수",
+      "standard": null,
+      "display": "녹보수",
+      "src": [
+        "https://janggunfarm.com/plants/"
+      ]
+    },
+    {
+      "sci": "Strelitzia nicolai",
+      "synonyms": [],
+      "trade": "여인초",
+      "standard": null,
+      "display": "여인초",
+      "src": [
+        "https://janggunfarm.com/plants/"
+      ],
+      "note": "모호: 국내 '여인초' 유통명은 Strelitzia nicolai 기준(장군농원)이나 Ravenala madagascariensis를 여인초로 소개하는 곳도 있음."
+    },
+    {
+      "sci": "Strelitzia reginae",
+      "synonyms": [],
+      "trade": "극락조화",
+      "standard": null,
+      "display": "극락조화",
+      "src": [
+        "https://www.yeomiji.or.kr/information/story/story_view.jsp?no=42&reqPageNo=4&stype=null&sval=",
+        "https://hgarden.net/portfolio/bird-of-paradise/"
+      ],
+      "note": "'극락조'로도 부름. 여인초(S. nicolai)와 혼동 주의."
+    },
+    {
+      "sci": "Olea europaea",
+      "synonyms": [],
+      "trade": "올리브나무",
+      "standard": null,
+      "display": "올리브나무",
+      "src": [
+        "https://janggunfarm.com/plants/"
+      ]
+    },
+    {
+      "sci": "Murraya paniculata",
+      "synonyms": [],
+      "trade": "오렌지자스민",
+      "standard": null,
+      "display": "오렌지자스민",
+      "src": [
+        "https://janggunfarm.com/plants/"
+      ]
+    },
+    {
+      "sci": "Clusia rosea",
+      "synonyms": [],
+      "trade": "크루시아",
+      "standard": null,
+      "display": "크루시아",
+      "src": [
+        "https://janggunfarm.com/plants/"
+      ]
+    },
+    {
+      "sci": "Brachychiton rupestris",
+      "synonyms": [],
+      "trade": "보틀트리",
+      "standard": null,
+      "display": "보틀트리",
+      "src": [
+        "https://janggunfarm.com/plants/"
+      ]
+    },
+    {
+      "sci": "Dendropanax trifidus",
+      "synonyms": [
+        "Dendropanax morbiferus"
+      ],
+      "trade": "황칠나무",
+      "standard": null,
+      "display": "황칠나무",
+      "src": [
+        "https://janggunfarm.com/plants/",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A90313-1"
+      ]
+    },
+    {
+      "sci": "Hoya kerrii",
+      "synonyms": [],
+      "trade": "하트호야",
+      "standard": null,
+      "display": "하트호야",
+      "src": [
+        "https://janggunfarm.com/plants/"
+      ]
+    },
+    {
+      "sci": "Goeppertia orbifolia",
+      "synonyms": [
+        "Calathea orbifolia"
+      ],
+      "trade": "칼라데아 오르비폴리아",
+      "standard": null,
+      "display": "칼라데아 오르비폴리아",
+      "src": [
+        "https://plant-odd.com/product/%EC%B9%BC%EB%9D%BC%EB%8D%B0%EC%95%84-%EC%98%A4%EB%A5%B4%EB%B9%84%ED%8F%B4%EB%A6%AC%EC%95%84-calathea-orbifolia/129/",
+        "https://floralens-app.com/ko/encyclopedia/calathea-orbifolia"
+      ]
+    },
+    {
+      "sci": "Stromanthe thalia",
+      "synonyms": [
+        "Stromanthe sanguinea"
+      ],
+      "trade": "스트로만테",
+      "standard": null,
+      "display": "스트로만테",
+      "src": [
+        "https://lamiltro.com/product/%EC%8A%A4%ED%8A%B8%EB%A1%9C%EB%A7%8C%ED%85%8C-%EB%A9%80%ED%8B%B0%EC%BB%AC%EB%9F%AC-%EC%B9%BC%EB%9D%BC%EB%8D%B0%EC%95%84-%EB%A9%80%ED%8B%B0%EC%BB%AC%EB%9F%AC-%ED%8A%B8%EB%A6%AC%EC%98%A4%EC%8A%A4%ED%83%80/132/",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1211666-2"
+      ],
+      "note": "시중에서 '칼라데아 멀티컬러', '트리오스타' 등 품종명으로도 유통."
+    },
+    {
+      "sci": "Ctenanthe burle-marxii",
+      "synonyms": [],
+      "trade": "크테난테 버럴막시아이",
+      "standard": null,
+      "display": "크테난테 버럴막시아이",
+      "src": [
+        "https://brunch.co.kr/@5ducks/49",
+        "https://janggunfarm.com/plants/"
+      ],
+      "note": "국내에서 흔한 것은 품종 '아마그리스'(장군농원). 학명 POWO 미대조."
+    },
+    {
+      "sci": "Tillandsia ionantha",
+      "synonyms": [],
+      "trade": "이오난사",
+      "standard": null,
+      "display": "이오난사",
+      "src": [
+        "https://www.xplant.co.kr/item/1617843900",
+        "https://item.gmarket.co.kr/Item?goodsCode=3199824808"
+      ]
+    },
+    {
+      "sci": "Dischidia ovata",
+      "synonyms": [],
+      "trade": "디시디아 멜론",
+      "standard": null,
+      "display": "디시디아 멜론",
+      "src": [
+        "https://sikmul-haengsung.co.kr/product/%EC%8B%9D%EB%AC%BC%ED%96%89%EC%84%B1-%EB%94%94%EC%8B%9C%EB%94%94%EC%95%84-%EB%A9%9C%EB%A1%A0-%ED%88%AC%EB%AA%85%ED%99%94%EB%B6%84-%ED%82%A4%EC%9A%B0%EA%B8%B0%EC%89%AC%EC%9A%B4-%EB%8A%98%EC%96%B4%EC%A7%80%EB%8A%94-%ED%96%89%EC%9E%89%ED%94%8C%EB%9E%9C%ED%8A%B8-%EA%B3%B5%EC%A4%91%EC%8B%9D%EB%AC%BC/111/"
+      ]
+    },
+    {
+      "sci": "Rhaphidophora tetrasperma",
+      "synonyms": [],
+      "trade": "히메몬스테라",
+      "standard": null,
+      "display": "히메몬스테라",
+      "src": [
+        "https://sikmul-haengsung.co.kr/product/%EC%8B%9D%EB%AC%BC%ED%96%89%EC%84%B1-%ED%9E%88%EB%A9%94-%EB%AA%AC%EC%8A%A4%ED%85%8C%EB%9D%BC-%EB%9D%BC%ED%94%BC%EB%8F%84%ED%8F%AC%EB%9D%BC-%EB%8D%A9%EA%B5%B4%ED%98%95-%ED%96%89%EC%9E%89-%ED%88%AC%EB%AA%85%ED%99%94%EB%B6%84-%ED%96%89%EC%9E%89%ED%94%8C%EB%9E%9C%ED%8A%B8-%EA%B3%B5%EC%A4%91-%EA%B1%B8%EC%9D%B4%EC%8B%9D%EB%AC%BC/510/category/88/display/1/",
+        "https://www.xplant.co.kr/item/1626851045"
+      ],
+      "note": "몬스테라속이 아님."
+    },
+    {
+      "sci": "Scindapsus pictus",
+      "synonyms": [],
+      "trade": "스킨답서스 픽투스",
+      "standard": null,
+      "display": "스킨답서스 픽투스",
+      "src": [
+        "https://botanical.house/%ed%94%8c%eb%9e%9c%ed%85%8c%eb%a6%ac%ec%96%b4-%ec%8b%9d%eb%ac%bc-%ec%b6%94%ec%b2%9c-%ec%97%b4%eb%8c%80-%eb%8d%a9%ea%b5%b4%ec%8b%9d%eb%ac%bc/",
+        "https://lamiltro.com/product/%EC%8A%A4%ED%82%A8%EB%8B%B5%EC%84%9C%EC%8A%A4-%ED%94%BD%ED%88%AC%EC%8A%A4-%EC%97%91%EC%A1%B0%ED%8B%B0%EC%B9%B4/119/"
+      ]
+    },
+    {
+      "sci": "Monstera adansonii",
+      "synonyms": [],
+      "trade": "몬스테라 아단소니",
+      "standard": null,
+      "display": "몬스테라 아단소니",
+      "src": [
+        "https://botanical.house/%ed%94%8c%eb%9e%9c%ed%85%8c%eb%a6%ac%ec%96%b4-%ec%8b%9d%eb%ac%bc-%ec%b6%94%ec%b2%9c-%ec%97%b4%eb%8c%80-%eb%8d%a9%ea%b5%b4%ec%8b%9d%eb%ac%bc/"
+      ]
+    },
+    {
+      "sci": "Rhipsalis baccifera",
+      "synonyms": [],
+      "trade": "립살리스",
+      "standard": null,
+      "display": "립살리스",
+      "src": [
+        "http://www.hoji.kr/product/a36"
+      ],
+      "note": "'립살리스'는 속 전체 통칭이기도 함."
+    }
+  ]
+}

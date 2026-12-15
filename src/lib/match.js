@@ -61,7 +61,7 @@ export const levelOf = (score) => (score >= LEVEL.high ? 'high' : score >= LEVEL
  * 정리된 API 결과([{sci, genus, family, score, commonNames}]) → 후보 카드
  * kind: species(종·동의어·speciesKey) | genus(같은 무리) | none(도감에 없음)
  */
-export function buildCandidates(results, catalog) {
+export function buildCandidates(results, catalog, koLookup = () => null) {
   const sorted = [...results].sort((a, b) => b.score - a.score);
   let shown = sorted.filter((r) => r.score >= LEVEL.hide);
   if (!shown.length) shown = sorted.slice(0, LEVEL.fallback);
@@ -78,6 +78,7 @@ export function buildCandidates(results, catalog) {
     const card = {
       kind, matchKind: m.kind, catalogIds: m.ids, sci: r.sci, genus: genusName, family: r.family,
       score: r.score, level: levelOf(r.score), commonNames: r.commonNames || [], mergedCount: 1,
+      ko: kind === 'species' ? null : koLookup(r.sci),
     };
     byKey.set(key, card);
     cards.push(card);
