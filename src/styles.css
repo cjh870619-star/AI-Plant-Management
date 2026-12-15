@@ -10,7 +10,7 @@
   --danger:#9A3324; --danger-soft:#F5E0DA;
   --scrim:rgba(30,28,22,.40);
   /* 식물 그림 자체(화분·잎 색)는 실제 사진으로 바뀔 예정이라 그대로 둠. 그림틀 바탕(--a-*)만 B안 톤으로 */
-  --pot:#3A4B85; --pot-rim:#4F62A0; --g1:#2F6B3C; --g2:#4E8A4C; --g3:#7FB06A;
+  --pot:#A8613F; --pot-rim:#C07A55; --g1:#2F6B3C; --g2:#4E8A4C; --g3:#7FB06A;
   --a-monstera:#E3E8DA; --a-stucky:#ECE9DA; --a-orchid:#F0E5E0; --a-pothos:#DFE8D8; --a-unknown:#E8E6DE; --a-philo:#E6EAD7;
   --shadow-1:0 10px 30px -18px rgba(40,35,25,.28);
   --shadow-2:0 18px 40px -18px rgba(30,28,22,.45);
@@ -31,7 +31,7 @@
   --stone:#C8C6BC; --stone-soft:#2E2E29;
   --danger:#F0A291; --danger-soft:#3F211B;
   --scrim:rgba(0,0,0,.6);
-  --pot:#5A6CB0; --pot-rim:#7183C6; --g1:#4F8E57; --g2:#6CA765; --g3:#9CCB84;
+  --pot:#B86E4A; --pot-rim:#D08A63; --g1:#4F8E57; --g2:#6CA765; --g3:#9CCB84;
   --a-monstera:#283024; --a-stucky:#2D2B22; --a-orchid:#332828; --a-pothos:#232E25; --a-unknown:#2B2A24; --a-philo:#2A2F22;
   --shadow-1:0 1px 0 rgba(0,0,0,.3), 0 8px 20px -12px rgba(0,0,0,.7);
   --shadow-2:0 20px 44px -16px rgba(0,0,0,.8);
