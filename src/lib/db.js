@@ -101,10 +101,11 @@ function wrap(d, now) {
         return r;
       });
     },
-    deleteRecord(id, plant = null) {
+    deleteRecord(id, plant = null, photoId = null) {
       const t = iso();
-      return tx(plant ? ['records', 'plants', 'settings'] : ['records', 'settings'], (s) => {
+      return tx(['records', 'settings', ...(plant ? ['plants'] : []), ...(photoId ? ['photos'] : [])], (s) => {
         s.records.delete(id);
+        if (photoId) s.photos.delete(photoId);
         if (plant) s.plants.put({ ...plant, updatedAt: t });
         s.settings.put({ key: 'lastChangeAt', value: t });
       });

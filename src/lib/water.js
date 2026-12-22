@@ -46,6 +46,39 @@ export function computeWater({ plant, records, entry, today }) {
   };
 }
 
+const DRY_CHECK_DAYS = 120; // 이보다 오래된 주기는 근거로 쓰지 않음 [가정]
+/**
+ * '아직 젖어 있어요'가 되풀이되면 확인 주기를 늘리자고 제안할 날수. 제안이 없으면 null.
+ * - 근거: 이번 계절에 물을 준 뒤 다시 줄 때까지(한 번의 주기) 젖어 있다고 누른 기록.
+ *   지난 주기에 두 날 이상, 또는 최근 두 주기에 모두 한 번 이상이면 제안.
+ * - 마른 날은 실제로 물 준 날과 '마지막으로 젖어 있던 날 + 2일' 가운데 이른 쪽(여행 등으로 늦게 준 날을 주기로 잘못 보지 않게).
+ *   두 주기면 짧은 쪽을 씀. 줄이자는 제안은 하지 않음(과습 예방).
+ */
+export function suggestInterval({ plant, records, entry, today }) {
+  const season = seasonOf(today);
+  const waters = [...new Set((records || []).filter((r) => r.type === 'water' && r.date <= today).map((r) => r.date))].sort();
+  const wets = [...new Set((records || []).filter((r) => r.type === 'check_wet').map((r) => r.date))].sort();
+  const cycles = [];
+  for (let i = waters.length - 1; i > 0 && cycles.length < 2; i -= 1) {
+    const [from, to] = [waters[i - 1], waters[i]];
+    if (seasonOf(from) !== season || diffDays(today, from) > DRY_CHECK_DAYS) break;
+    const wet = wets.filter((d) => d > from && d <= to);
+    cycles.push({ wet: wet.length, days: wet.length ? Math.min(diffDays(to, from), diffDays(wet.at(-1), from) + SNOOZE_DAYS) : 0 });
+  }
+  const [last, prev] = cycles;
+  if (!last?.wet) return null;
+  const both = !!prev?.wet;
+  if (!both && last.wet < 2) return null;
+  const days = Math.min(60, both ? Math.min(last.days, prev.days) : last.days);
+  const now = intervalFor(plant, entry, season).days;
+  return days > now ? { days, now, season, basis: both ? 'two_cycles' : 'one_cycle' } : null;
+}
+/** 이번 계절 주기만 바꾼 override. '모든 계절 같은 주기'였다면 다른 계절은 그 값을 그대로 둠 */
+export function withSeasonInterval(override, season, days) {
+  const base = override?.mode === 'all' ? Object.fromEntries(SEASONS.map((s) => [s, override.days])) : Object.fromEntries(SEASONS.map((s) => [s, override?.[s] ?? null]));
+  return { mode: 'season', ...base, [season]: days };
+}
+
 const collator = new Intl.Collator('ko');
 /** 도감 조회(Map 또는 일반 객체). 자기 속성만 봄 → __proto__·constructor 같은 id는 null(보안 S2) */
 export function lookupEntry(catalogById, id) {

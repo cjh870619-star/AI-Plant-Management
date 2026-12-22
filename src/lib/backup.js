@@ -3,7 +3,7 @@ import { kstIsoString, kstParts, isYmd } from './dates.js';
 
 export const FORMAT = 'plant-note-backup';
 export const FORMAT_VERSION = 1;
-const MAX_FILE_CHARS = 200 * 1024 * 1024;
+export const MAX_FILE_CHARS = 200 * 1024 * 1024;
 
 export function bufToDataUrl(buf, mime) {
   const b = new Uint8Array(buf);
@@ -111,7 +111,8 @@ function cleanRecord(r) {
   must(['water', 'fertilizer', 'repot', 'check_wet', 'note'].includes(r.type), 'type');
   must(isYmd(r.date), 'date');
   must(ISO.test(r.createdAt), 'createdAt');
-  return { id: r.id, plantId: r.plantId, type: r.type, date: r.date, note: optStr(r.note, 300) ?? '', createdAt: r.createdAt };
+  must(r.photoId === null || r.photoId === undefined || ID.test(r.photoId), 'record photoId');
+  return { id: r.id, plantId: r.plantId, type: r.type, date: r.date, note: optStr(r.note, 300) ?? '', ...(r.photoId ? { photoId: r.photoId } : {}), createdAt: r.createdAt };
 }
 /** 바이트 앞부분(매직 넘버)으로 본 이미지 형식. 모르면 null */
 export function sniffImage(buf) {
@@ -136,7 +137,7 @@ function cleanPhoto(p) {
 
 /**
  * 가져온 사진을 모두 다시 인코딩(보안 S1: EXIF·위치 정보·주석 세그먼트 제거).
- * reencode(Blob) → {main: Blob, thumb: Blob}(앱에서는 photo.js processPhoto). 실패한 사진은 빼고, 그 사진을 쓰던 식물은 photoId를 비움.
+ * reencode(Blob) → {main: Blob, thumb: Blob}(앱에서는 photo.js processPhoto). 실패한 사진은 빼고, 그 사진을 쓰던 식물·기록은 photoId를 비움.
  */
 export async function reencodeBackupPhotos(data, reencode) {
   const photos = [];
@@ -150,7 +151,8 @@ export async function reencodeBackupPhotos(data, reencode) {
     }
   }
   const plants = data.plants.map((p) => (p.photoId && dropped.has(p.photoId) ? { ...p, photoId: null } : p));
-  return { ...data, plants, photos };
+  const records = data.records.map((r) => (r.photoId && dropped.has(r.photoId) ? { ...r, photoId: null } : r));
+  return { ...data, plants, records, photos };
 }
 const uniq = (arr) => new Set(arr.map((x) => x.id)).size === arr.length;
 
