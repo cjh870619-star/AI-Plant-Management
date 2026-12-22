@@ -3,11 +3,11 @@ import catalogData from './data/plants.json';
 import { PLANTNET_API_KEY, PLANTNET_LANG, APP_VERSION } from './config.js';
 import { openDb, requestPersist, storageEstimate } from './lib/db.js';
 import { todayKst, kstDateOf, addDays, diffDays, fmtMonthDay, fmtMonthDayDow, fmtFull, fmtTime, isYmd } from './lib/dates.js';
-import { computeWater, todayList, applyWatered, applyStillWet, seasonOf, SEASON_KO, intervalFor, TEMP_INTERVAL, SNOOZE_DAYS } from './lib/water.js';
+import { computeWater, todayList, applyWatered, applyStillWet, seasonOf, SEASON_KO, intervalFor, TEMP_INTERVAL, SNOOZE_DAYS, suggestInterval, withSeasonInterval } from './lib/water.js';
 import { buildCandidates, norm } from './lib/match.js';
 import { identify, MAX_PHOTOS, ORGANS } from './lib/plantnet.js';
 import { processPhoto, PhotoError } from './lib/photo.js';
-import { exportBackup, serializeBackup, parseBackup, importBackup, backupFileName, reencodeBackupPhotos } from './lib/backup.js';
+import { exportBackup, serializeBackup, parseBackup, importBackup, backupFileName, reencodeBackupPhotos, MAX_FILE_CHARS } from './lib/backup.js';
 import { buildIcs } from './lib/ics.js';
 import { html, raw, icon } from './ui/html.js';
 import { buildKoIndex, lookupKo } from './lib/konames.js';
@@ -30,7 +30,7 @@ const RECENT_RECORDS = 5; // 상세에서 처음 보이는 기록 수
 
 const st = {
   db: null, preview: false,
-  plants: [], records: {}, photoUrls: new Map(), settings: {},
+  plants: [], records: {}, photoUrls: new Map(), photoIds: new Set(), settings: {},
   find: { items: [], organs: [], sel: 0, loading: false, outcome: null, forPlantId: null },
   catQ: '', catF: 'all',
   renameTarget: null, // 도감에서 이름을 정하는 중인 식물. 도감을 벗어나면 비움(onHashChange)
@@ -47,13 +47,17 @@ async function loadAll() {
   for (const r of records) (st.records[r.plantId] ||= []).push(r);
   for (const list of Object.values(st.records)) list.sort((a, b) => (b.date + b.createdAt).localeCompare(a.date + a.createdAt));
   await syncPhotos(photoIds);
+  await loadPhotos(plants.map((p) => p.photoId));
   st.settings = Object.fromEntries(settings.map((s) => [s.key, s.value]));
 }
-/** 사진은 새로 생긴 것만 읽는다(한 번 저장한 사진은 id가 같으면 내용도 같음). 동작마다 원본을 모두 다시 읽지 않게 */
+/** 지워진 사진의 주소를 치운다 */
 async function syncPhotos(ids) {
-  const keep = new Set(ids);
-  for (const [id, u] of st.photoUrls) if (!keep.has(id)) { URL.revokeObjectURL(u.thumb); URL.revokeObjectURL(u.main); st.photoUrls.delete(id); }
-  await Promise.all(ids.filter((id) => !st.photoUrls.has(id)).map(async (id) => {
+  st.photoIds = new Set(ids);
+  for (const [id, u] of st.photoUrls) if (!st.photoIds.has(id)) { URL.revokeObjectURL(u.thumb); URL.revokeObjectURL(u.main); st.photoUrls.delete(id); }
+}
+/** 사진은 아직 읽지 않은 것만 읽는다(id가 같으면 내용도 같음). 대표 사진은 처음에, 성장 사진은 그 식물을 열 때 */
+async function loadPhotos(ids) {
+  await Promise.all([...new Set(ids)].filter((id) => st.photoIds.has(id) && !st.photoUrls.has(id)).map(async (id) => {
     const p = await st.db.get('photos', id);
     if (!p || st.photoUrls.has(id)) return;
     st.photoUrls.set(id, {
@@ -115,12 +119,46 @@ const lensClosed = (style = '') => html`<details class="lens" style="${style}"><
 // 머리말은 화면 위에 고정. onScroll: 큰 제목이 지나간 뒤에만 가운데에 보이는 이름
 const nav = (backLabel, title = '', right = '', onScroll = '') => html`<div class="nav"><button class="back" data-act="back">${icon('i-back')}${backLabel}</button>${title ? html`<span class="title">${title}</span>` : html`<span class="title late" aria-hidden="true">${onScroll}</span>`}<span class="right">${right}</span></div>`;
 
+/** 되풀이해서 젖어 있던 식물의 주기 제안. '그대로 두기'를 고른 제안보다 길어질 때만 다시 보임 */
+function suggestionOf(p) {
+  const s = suggestInterval({ plant: p, records: st.records[p.id] || [], entry: entryOf(p), today: today() });
+  const kept = st.settings.cycleKept?.[p.id];
+  return s && !(kept?.season === s.season && s.days <= kept.days) ? s : null;
+}
+const suggestCard = (p, s, withName = false) => html`<div class="card suggest" data-testid="suggest">
+    ${withName ? html`<button class="nm" data-act="open-plant" data-arg="${p.id}">${p.nickname}${icon('i-next')}</button>` : ''}
+    <div class="t">${T.C09t(s.days)}</div><p>${T.C09[s.basis](s.now)}</p>
+    <div class="acts"><button class="btn btn-primary" data-act="take-suggest" data-arg="${p.id}">${T.C09yes(s.days)}</button><button class="btn btn-line" data-act="keep-cycle" data-arg="${p.id}">${T.C09no}</button></div></div>`;
+
+const recPhoto = (r) => (r.photoId && st.photoIds.has(r.photoId) ? r.photoId : null);
+/** 사진이 있는 기록, 오래된 것부터 */
+const growthOf = (plantId) => (st.records[plantId] || []).filter(recPhoto).reverse();
+const recName = (r) => (r.type === 'note' && recPhoto(r) && !r.note ? T.GR06 : T.REC[r.type]);
+const recImg = (r, size = 'thumb') => { const u = st.photoUrls.get(r.photoId); return u ? html`<img src="${u[size]}" alt="${fmtMonthDay(r.date)} ${T.GR06}">` : ''; };
+/** 연도가 섞이면 연도까지 */
+const growthDate = (r) => (r.date.slice(0, 4) === today().slice(0, 4) ? fmtMonthDay(r.date) : fmtFull(r.date));
+function growthSection(p) {
+  const g = growthOf(p.id);
+  const first = g[0];
+  const last = g.at(-1);
+  const shot = (r, label) => html`<button class="shot" data-act="view-photo" data-arg="${r.id}" aria-label="${label} ${growthDate(r)} 사진 크게 보기"><span class="pic">${recImg(r, 'main')}</span><span class="cap"><b>${label}</b> ${growthDate(r)}</span></button>`;
+  const days = g.length > 1 ? diffDays(last.date, first.date) : 0;
+  return html`<h2 class="section-h">${T.GR01}</h2>
+  <div class="card growth" data-testid="growth">
+    ${g.length > 1 ? html`<div class="pair">${shot(first, '처음')}${shot(last, '최근')}</div>${days > 0 ? html`<p class="days">${T.GR04(days)}</p>` : ''}`
+      : g.length ? html`<div class="pair one">${shot(first, '처음')}<p>${T.GR03}</p></div>` : html`<p>${T.GR02}</p>`}
+    ${g.length > 2 ? html`<div class="strip" aria-label="성장 사진 ${g.length}장">${g.map((r) => html`<button data-act="view-photo" data-arg="${r.id}" aria-label="${growthDate(r)} 사진 크게 보기">${recImg(r)}<span>${fmtMonthDay(r.date)}</span></button>`)}</div>` : ''}
+    <button class="btn btn-soft btn-block" data-act="add-growth" data-arg="${p.id}">${icon('i-camera')}${T.GR05}</button>
+  </div>`;
+}
+
 // ---------------------------------------------------------------- 화면
 const V = {};
 
 V.today = () => {
   const list = dueList();
   const plants = activePlants();
+  const sug = plants.map((p) => ({ p, s: suggestionOf(p) })).find((x) => x.s); // 한 번에 하나만
   const cards = list.map(({ plant: p, water: w }) => {
     const e = entryOf(p);
     return html`<article class="card tcard" data-plant="${p.id}">
@@ -164,7 +202,7 @@ V.today = () => {
   </header>
   ${plants.length ? '' : finder}
   ${plants.length ? html`<div class="list-h"><h2>${T.W02}</h2>${list.length ? html`<button class="link" data-act="water-all">${T.W02all}</button>` : ''}</div>` : ''}
-  ${cards}${empty}${upcoming}${plants.length ? finder : ''}${band}`;
+  ${cards}${empty}${sug ? suggestCard(sug.p, sug.s, true) : ''}${upcoming}${plants.length ? finder : ''}${band}`;
 };
 
 V.plants = () => {
@@ -215,6 +253,9 @@ V.plant = (id) => {
   const season = seasonOf(today());
   const cyc = intervalFor(p, e, season);
   const recs = st.records[p.id] || [];
+  const sug = suggestionOf(p);
+  const need = recs.map(recPhoto).filter((x) => x && !st.photoUrls.has(x));
+  if (need.length) loadPhotos(need).then(() => { if (route().name === 'plant' && route().arg === p.id) renderKeep(); });
   const shown = st.allRecs === p.id ? recs : recs.slice(0, RECENT_RECORDS);
   const recIcon = { water: 'i-drop', check_wet: 'i-wet', fertilizer: 'i-fert', repot: 'i-pot', note: 'i-note' };
   return html`
@@ -244,10 +285,12 @@ V.plant = (id) => {
     <div><div class="t">${cyc.source === 'temp' ? T.U04t(cyc.days) : T.C01(cyc.days)}</div><div class="s">${cyc.source === 'user' ? T.C02s : cyc.source === 'temp' ? T.U04 : T.C01s(SEASON_KO[season])}</div></div>
     <button class="btn btn-soft" data-act="sheet-cycle" data-arg="${p.id}">바꾸기</button>
   </div>
+  ${sug ? suggestCard(p, sug) : ''}
   ${p.memo ? html`<p class="memo-box">${p.memo}</p>` : ''}
+  ${growthSection(p)}
   <h2 class="section-h">기록</h2>
   <div class="card timeline">
-    ${recs.length ? shown.map((r) => html`<div class="tl"><span class="dot">${icon(recIcon[r.type])}</span><div><div class="what">${T.REC[r.type]}</div>${r.note ? html`<div class="memo">${r.note}</div>` : ''}</div><span class="d">${fmtMonthDay(r.date)}<button class="rec-del" data-act="del-record" data-arg="${r.id}" aria-label="${fmtMonthDay(r.date)} ${T.REC[r.type]} 기록 지우기">${icon('i-close')}</button></span></div>`)
+    ${recs.length ? shown.map((r) => html`<div class="tl">${recPhoto(r) ? html`<button class="dot pic" data-act="view-photo" data-arg="${r.id}" aria-label="${fmtMonthDay(r.date)} 사진 크게 보기">${recImg(r)}</button>` : html`<span class="dot">${icon(recIcon[r.type])}</span>`}<div><div class="what">${recName(r)}</div>${r.note ? html`<div class="memo">${r.note}</div>` : ''}</div><span class="d">${fmtMonthDay(r.date)}<button class="rec-del" data-act="del-record" data-arg="${r.id}" aria-label="${fmtMonthDay(r.date)} ${T.REC[r.type]} 기록 지우기">${icon('i-close')}</button></span></div>`)
       : html`<div class="tl"><span class="dot">${icon('i-note')}</span><div><div class="what">아직 기록이 없어요</div><div class="memo">물을 주면 여기에 쌓여요</div></div><span></span></div>`}
     ${recs.length > RECENT_RECORDS ? html`<button class="more" data-act="more-records" data-arg="${p.id}" aria-expanded="${st.allRecs === p.id}">${st.allRecs === p.id ? T.H02 : T.H01(recs.length - RECENT_RECORDS)}</button>` : ''}
   </div>
@@ -427,7 +470,7 @@ function dockDex(id) {
 
 V.settings = () => {
   const s = st.settings;
-  const nPhotos = st.photoUrls.size;
+  const nPhotos = st.photoIds.size;
   const recCount = Object.values(st.records).reduce((a, b) => a + b.length, 0);
   const last = s.lastBackupAt ? `${fmtMonthDay(kstDateOf(s.lastBackupAt))} (${diffDays(today(), kstDateOf(s.lastBackupAt))}일 전)` : '아직 없어요';
   const withPhotos = s.backupPhotos !== false;
@@ -495,6 +538,8 @@ function render() {
     showRecovery(e);
   }
 }
+/** 보던 자리를 지키며 다시 그리기 */
+function renderKeep() { const y = scrollY; render(); scrollTo(0, y); }
 function renderRoute() {
   const r = route();
   // 해시의 id 검사(보안 S2): 허용 문자가 아니면 '찾을 수 없어요'로
@@ -540,7 +585,7 @@ function syncDockPadding() {
 async function refreshUsage() {
   const est = await storageEstimate();
   let mb = 0;
-  for (const id of st.photoUrls.keys()) {
+  for (const id of st.photoIds) {
     const p = await st.db.get('photos', id);
     if (p) mb += (p.main.byteLength + p.thumb.byteLength) * 1.37;
   }
@@ -549,7 +594,7 @@ async function refreshUsage() {
   const pct = est?.quota ? Math.min(100, Math.max(2, (est.usage / est.quota) * 100)) : 2;
   if (text !== st.usageText || photoMb !== st.photoMb || pct !== st.usagePct) {
     st.usageText = text; st.photoMb = photoMb; st.usagePct = pct;
-    if (route().name === 'settings') { const y = scrollY; render(); scrollTo(0, y); }
+    if (route().name === 'settings') renderKeep();
   }
 }
 
@@ -635,7 +680,23 @@ function sheetRecord(plantId) {
     <div class="field"><label class="lb" for="recDate">날짜</label><input class="box" type="date" id="recDate" value="${r.date}" max="${today()}"></div>
     <p class="warnline" id="recWarn">${T.W11}</p>
     <div class="field"><label for="recMemo">${T.W10memo} <span class="muted" style="font-weight:500">(선택)</span></label><textarea id="recMemo" maxlength="300" placeholder="${T.W10ph}">${r.note}</textarea></div>
+    <div class="field"><span class="lb">사진 <span class="muted" style="font-weight:500">(선택)</span></span>
+      ${r.photo ? html`<div class="recpic"><img src="${r.photo.url}" alt="붙인 사진"><button class="btn btn-line" data-act="rec-photo">바꾸기</button><button class="btn btn-line" data-act="rec-photo-off">빼기</button></div>`
+        : html`<button class="btn btn-line btn-block" data-act="rec-photo">${icon('i-camera')}사진 붙이기</button>`}</div>
     <div class="acts"><button class="btn btn-primary btn-block" data-act="save-record">저장</button></div>`);
+}
+/** 사진 크게 보기. 앞뒤 사진으로 넘길 수 있음 */
+async function viewPhoto(recId) {
+  const r = Object.values(st.records).flat().find((x) => x.id === recId);
+  if (!r || !recPhoto(r)) return;
+  await loadPhotos([r.photoId]);
+  const g = growthOf(r.plantId);
+  const i = g.findIndex((x) => x.id === recId);
+  const step = (d, label) => html`<button class="btn btn-line" data-act="view-photo" data-arg="${g[i + d]?.id || ''}" ${g[i + d] ? '' : 'disabled'}>${label}</button>`;
+  openSheet(html`<div class="grab"></div><h2>${growthDate(r)}</h2><p class="sub">${st.plants.find((p) => p.id === r.plantId)?.nickname}${g.length > 1 ? `, ${g.length}장 가운데 ${i + 1}번째` : ''}</p>
+    <div class="bigpic">${recImg(r, 'main')}</div>${r.note ? html`<p class="bignote">${r.note}</p>` : ''}
+    ${g.length > 1 ? html`<div class="step2">${step(-1, '이전 사진')}${step(1, '다음 사진')}</div>` : ''}
+    <div class="acts"><button class="btn btn-soft btn-block" data-act="close-overlay">닫기</button></div>`);
 }
 function sheetCycle(plantId) {
   const p = st.plants.find((x) => x.id === plantId);
@@ -672,13 +733,14 @@ function openPicker(mode, forPlantId = null) {
   st.pendingFor = forPlantId; // 사진을 고르지 않고 나갔던 앞 식물이 남지 않게 매번 새로 정함
   const inp = picker();
   inp.value = '';
-  inp.multiple = mode !== 'replace-photo';
+  inp.multiple = mode !== 'replace-photo' && mode !== 'record';
   inp.click();
 }
 async function onPicked(files) {
   const mode = st.pickMode;
   if (!files.length) return;
   if (mode === 'replace-photo') return replacePhoto(files[0]);
+  if (mode === 'record') return attachRecPhoto(files[0]);
   const f = st.find;
   if (mode === 'new') {
     for (const it of f.items) URL.revokeObjectURL(it.url);
@@ -707,6 +769,30 @@ async function onPicked(files) {
   if (bad) toast(`${T.E.unreadable.t}. ${T.E.unreadable.p}`);
   st.find.sel = mode === 'new' ? 0 : st.find.items.length - 1;
   if (route().name === 'find' && !route().arg) render(); else go('#/find');
+}
+
+function setRecPhoto(photo) {
+  if (st.rec?.photo) URL.revokeObjectURL(st.rec.photo.url);
+  if (st.rec) st.rec.photo = photo;
+}
+/** 적던 값을 잃지 않게 시트의 입력을 st.rec로 옮김 */
+function keepRecInputs() {
+  if (!$('#recMemo') || !st.rec) return;
+  st.rec.note = $('#recMemo').value;
+  st.rec.date = $('#recDate').value;
+}
+async function attachRecPhoto(file) {
+  const rec = st.rec;
+  if (!rec) return;
+  try {
+    const out = await processPhoto(file, { growth: true });
+    if (st.rec !== rec) return; // 그사이 시트를 새로 열었음
+    keepRecInputs();
+    setRecPhoto({ ...out, url: URL.createObjectURL(out.main) });
+    sheetRecord(rec.plantId);
+  } catch {
+    toast(`${T.E.unreadable.t}. ${T.E.unreadable.p}`);
+  }
 }
 
 async function runIdentify() {
@@ -906,6 +992,11 @@ async function doExport() {
   const b = await exportBackup(st.db, { includePhotos: st.settings.backupPhotos !== false, appVersion: APP_VERSION, catalogVersion: catalogData.catalogVersion });
   const name = backupFileName();
   const blob = new Blob([serializeBackup(b)], { type: 'application/json' });
+  if (blob.size >= MAX_FILE_CHARS) { // 다시 불러올 수 없는 크기의 파일은 만들지 않음
+    await st.db.setSetting('lastBackupAt', prevBackupAt);
+    openDialog(html`<h2>사진이 많아 한 파일에 담을 수 없어요</h2><p>‘${T.B04t}’를 끄고 다시 만들어 주세요. 식물과 기록은 모두 담겨요.</p><div class="acts"><button class="btn btn-primary" data-act="close-overlay">확인</button></div>`);
+    return;
+  }
   const file = typeof File === 'function' ? new File([blob], name, { type: 'application/json' }) : null;
   let shared = false;
   let canceled = false;
@@ -931,7 +1022,7 @@ async function onImportFile(file) {
 }
 /** 합치기로 대표 사진이 바뀌면 옛 사진이 어디에도 쓰이지 않은 채 남아 공간을 차지하므로 지움 */
 async function dropUnusedPhotos() {
-  const used = new Set((await st.db.getAll('plants')).map((p) => p.photoId));
+  const used = new Set([...await st.db.getAll('plants'), ...await st.db.getAll('records')].map((x) => x.photoId));
   for (const id of await st.db.keys('photos')) if (!used.has(id)) await st.db.delete('photos', id);
 }
 async function finishImport(parsed, mode) {
@@ -1048,8 +1139,33 @@ const A = {
     $('#toast').classList.remove('on');
     if (fn) await fn();
   },
-  'sheet-record': (id) => { st.rec = null; sheetRecord(id); },
-  'rec-type': (k) => { st.rec.type = k; st.rec.note = $('#recMemo').value; st.rec.date = $('#recDate').value; sheetRecord(st.rec.plantId); },
+  'sheet-record': (id) => { setRecPhoto(null); st.rec = null; sheetRecord(id); },
+  'rec-type': (k) => { st.rec.type = k; keepRecInputs(); sheetRecord(st.rec.plantId); },
+  'rec-photo': () => openPicker('record'),
+  'rec-photo-off': () => { keepRecInputs(); setRecPhoto(null); sheetRecord(st.rec.plantId); },
+  'add-growth': (id) => {
+    setRecPhoto(null);
+    st.rec = { plantId: id, type: 'note', date: today(), note: '' };
+    sheetRecord(id);
+    openPicker('record');
+  },
+  'view-photo': (id) => viewPhoto(id),
+  'take-suggest': async (id) => {
+    const before = st.plants.find((p) => p.id === id);
+    const s = before && suggestionOf(before);
+    if (!s) return;
+    await st.db.savePlant({ ...before, water: { ...before.water, override: withSeasonInterval(before.water?.override, s.season, s.days) } });
+    await loadAll();
+    renderKeep();
+    toast(T.C08(s.days), async () => { await st.db.savePlant(before); await loadAll(); renderKeep(); });
+  },
+  'keep-cycle': async (id) => {
+    const s = suggestionOf(st.plants.find((p) => p.id === id));
+    if (!s) return;
+    await setSetting('cycleKept', { ...st.settings.cycleKept, [id]: { season: s.season, days: s.days } });
+    renderKeep();
+    toast(T.C09kept);
+  },
   'save-record': async () => {
     const date = $('#recDate').value;
     const note = $('#recMemo').value.slice(0, 300);
@@ -1057,22 +1173,31 @@ const A = {
     const p = st.plants.find((x) => x.id === st.rec.plantId);
     // 같은 날 물 기록은 하나만: 이미 있으면 메모만 더함
     const same = st.rec.type === 'water' ? wateredOn(p.id, date) : null;
-    const rec = same ? { ...same, note: note || same.note } : { id: uid(), plantId: p.id, type: st.rec.type, date, note };
+    let photoId = null;
+    if (st.rec.photo) {
+      photoId = await savePhotoFrom(st.rec.photo);
+      if (!photoId) return; // 저장 공간 부족: 시트를 그대로 두고 안내만
+    }
+    const rec = same && !(photoId && same.photoId) ? { ...same, note: note || same.note, ...(photoId ? { photoId } : {}) }
+      : { id: uid(), plantId: p.id, type: same ? 'note' : st.rec.type, date, note, ...(photoId ? { photoId } : {}) };
     await st.db.addRecord(rec, st.rec.type === 'water' ? { ...p, water: { ...p.water, snoozeUntil: null } } : null);
+    setRecPhoto(null);
+    st.rec = null;
     closeOverlays();
     await loadAll();
-    render();
-    toast(T.W10done);
+    await loadPhotos([photoId]);
+    renderKeep();
+    toast(photoId ? T.GR07 : T.W10done);
   },
-  'del-record': (id) => confirmDialog('이 기록을 지울까요?', '물 확인 날짜가 다시 계산돼요.', '지우기', '취소', async () => {
+  'del-record': (id) => confirmDialog('이 기록을 지울까요?', Object.values(st.records).flat().some((r) => r.id === id && recPhoto(r)) ? '붙인 사진도 함께 지워져요. 되돌릴 수 없어요.' : '물 확인 날짜가 다시 계산돼요.', '지우기', '취소', async () => {
     // '아직 젖어 있어요'를 지우면 그 기록이 미룬 날짜도 취소
     const rec = Object.values(st.records).flat().find((x) => x.id === id);
     const p = rec?.type === 'check_wet' ? st.plants.find((x) => x.id === rec.plantId) : null;
     const undoSnooze = p?.water?.snoozeUntil && p.water.snoozeUntil === addDays(rec.date, SNOOZE_DAYS);
-    await st.db.deleteRecord(id, undoSnooze ? { ...p, water: { ...p.water, snoozeUntil: null } } : null);
+    await st.db.deleteRecord(id, undoSnooze ? { ...p, water: { ...p.water, snoozeUntil: null } } : null, rec?.photoId || null);
     closeOverlays();
     await loadAll();
-    render();
+    renderKeep();
     toast('기록을 지웠어요');
   }, { danger: true }),
   'sheet-cycle': (id) => { st.cycle = null; sheetCycle(id); },
@@ -1120,7 +1245,7 @@ const A = {
       const recs = st.records[id] || [];
       await st.db.tx(['plants', 'records', 'photos', 'settings'], (s) => {
         s.plants.delete(id);
-        for (const r of recs) s.records.delete(r.id);
+        for (const r of recs) { s.records.delete(r.id); if (r.photoId) s.photos.delete(r.photoId); }
         if (p.photoId) s.photos.delete(p.photoId);
         s.settings.put({ key: 'lastChangeAt', value: new Date().toISOString() });
       });

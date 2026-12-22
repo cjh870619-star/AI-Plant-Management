@@ -96,3 +96,41 @@ html.scrolled .nav { box-shadow: 0 1px 0 var(--line); }
 .empty .btn { margin-top: 16px; }
 .empty p, .opt .s, .res-head p { text-wrap: balance; }
 .care-row .v, .tcard .hint span, .keep span { text-wrap: pretty; }
+
+/* 물 주기 맞춤 제안 */
+.suggest { margin: 12px 16px 0; padding: 16px; }
+.suggest .nm { display: flex; align-items: center; gap: 2px; min-height: 32px; margin-top: -6px; font-size: 15px; font-weight: 700; color: var(--indigo-text); }
+.suggest .nm .ic { width: 18px; height: 18px; }
+.suggest .t { font-size: 17px; font-weight: 700; line-height: 1.4; }
+.suggest p { margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.suggest .acts { display: flex; gap: 8px; margin-top: 12px; }
+.suggest .acts .btn { flex: 1; }
+
+/* 자라는 모습 */
+.growth { margin: 0 16px; padding: 16px; }
+.growth > p { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.growth .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.growth .pair.one { align-items: center; }
+.growth .pair.one p { font-size: 15px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.growth .shot { display: block; width: 100%; text-align: left; }
+.growth .pic { display: block; aspect-ratio: 3 / 4; border-radius: var(--r-m); overflow: hidden; background: var(--sunken); }
+.growth .pic img, .growth .strip img, .tl .dot.pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.growth .cap { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+.growth .cap b { color: var(--ink); }
+.growth .days { margin-top: 10px; font-weight: 700; color: var(--ink); }
+.growth .strip { display: flex; gap: 8px; margin: 14px -16px 0; padding: 0 16px 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.growth .strip button { flex: none; width: 60px; }
+.growth .strip img { height: 76px; border-radius: 10px; background: var(--sunken); }
+.growth .strip span { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-2); text-align: center; white-space: nowrap; }
+.growth .btn-block { margin-top: 14px; }
+.tl .dot.pic { width: 34px; height: 44px; border-radius: 8px; overflow: hidden; }
+.recpic { display: flex; align-items: center; gap: 8px; }
+.recpic img { width: 72px; height: 92px; object-fit: cover; border-radius: 12px; }
+.recpic .btn { flex: 1; }
+.bigpic { margin-top: 14px; border-radius: var(--r-m); overflow: hidden; background: var(--sunken); }
+.bigpic img { display: block; width: 100%; max-height: 52vh; object-fit: contain; }
+.bignote { margin-top: 10px; font-size: 16px; line-height: 1.5; }
+.step2 { display: flex; gap: 8px; margin-top: 14px; }
+.step2 .btn { flex: 1; }
+.step2 .btn:disabled { opacity: .4; }
+.step2 + .acts { margin-top: 8px; }

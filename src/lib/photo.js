@@ -2,6 +2,7 @@
 export const PHOTO = {
   identify: { short: 1280, quality: 0.9 },
   main: { short: 1280, longMax: 2048, quality: 0.85 },
+  growth: { longMax: 1280, quality: 0.8 }, // 성장 사진: 여러 장 쌓이므로 작게
   thumb: { long: 320, quality: 0.7 },
 };
 
@@ -11,6 +12,7 @@ function scale(w, h, k) {
 }
 export const sizeForIdentify = (w, h) => scale(w, h, PHOTO.identify.short / Math.min(w, h));
 export const sizeForMain = (w, h) => scale(w, h, Math.min(PHOTO.main.short / Math.min(w, h), PHOTO.main.longMax / Math.max(w, h)));
+export const sizeForGrowth = (w, h) => scale(w, h, PHOTO.growth.longMax / Math.max(w, h));
 export const sizeForThumb = (w, h) => scale(w, h, PHOTO.thumb.long / Math.max(w, h));
 
 /** JPEG 마커 목록(검사용). JPEG가 아니면 []. */
@@ -72,14 +74,14 @@ function encode(src, { w, h }, quality) {
  * 고른 사진 1장 → { identify, main, thumb } (모두 EXIF 없는 JPEG Blob)
  * 실패(HEIC 해독 불가 등) → PhotoError
  */
-export async function processPhoto(file) {
+export async function processPhoto(file, { growth = false } = {}) {
   const src = await decode(file);
   const w = src.width || src.naturalWidth;
   const h = src.height || src.naturalHeight;
   if (!w || !h) throw new PhotoError();
   const [identify, main, thumb] = await Promise.all([
-    encode(src, sizeForIdentify(w, h), PHOTO.identify.quality),
-    encode(src, sizeForMain(w, h), PHOTO.main.quality),
+    growth ? null : encode(src, sizeForIdentify(w, h), PHOTO.identify.quality),
+    growth ? encode(src, sizeForGrowth(w, h), PHOTO.growth.quality) : encode(src, sizeForMain(w, h), PHOTO.main.quality),
     encode(src, sizeForThumb(w, h), PHOTO.thumb.quality),
   ]);
   src.close?.();
