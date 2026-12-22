@@ -29,7 +29,7 @@ test('미리보기 파일: 요청은 파일 자신과 data:/blob: 뿐, 시연 �
   const [ch] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: '이름 찾기' }).last().click()]);
   await ch.setFiles([PHOTO]);
   await page.locator('.id-btn').click();
-  await expect(page.getByRole('heading', { name: '이 식물일까요?' })).toBeVisible({ timeout: 10000 });
+  await expect(page.getByRole('heading', { name: '이름 후보' })).toBeVisible({ timeout: 10000 });
   await expect(page.locator('.cand').nth(0)).toContainText('스킨답서스');
   await page.locator('.cand').nth(0).getByRole('button', { name: '이걸로 등록' }).click();
   await expect(page.getByRole('heading', { level: 1, name: '스킨답서스' })).toBeVisible();

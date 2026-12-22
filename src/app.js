@@ -13,7 +13,7 @@ import { html, raw, icon } from './ui/html.js';
 import { buildKoIndex, lookupKo } from './lib/konames.js';
 import KO_NAMES from './data/ko-names.json';
 import { T, eul, CATEGORY_KO, DIFF_KO, FILTERS, GENUS_KO } from './ui/copy.js';
-import { SPRITE } from './ui/sprite.js';
+import { SPRITE, artKeyFor } from './ui/sprite.js';
 
 const CAT = catalogData.plants;
 // 조회는 Map으로(보안 S2: __proto__·constructor 같은 id가 Object.prototype을 돌려주지 않게)
@@ -25,6 +25,8 @@ const ROUTE_ID = /^[A-Za-z0-9_-]{1,64}$/;
 const ORGAN_KO = { auto: '자동', flower: '꽃', leaf: '잎', fruit: '열매' };
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`);
 const $ = (sel) => document.querySelector(sel);
+const IS_ANDROID = /Android/i.test(navigator.userAgent);
+const RECENT_RECORDS = 5; // 상세에서 처음 보이는 기록 수
 
 const st = {
   db: null, preview: false,
@@ -32,7 +34,7 @@ const st = {
   find: { items: [], organs: [], sel: 0, loading: false, outcome: null, forPlantId: null },
   catQ: '', catF: 'all', renameTarget: null,
   toastTimer: null, undo: null, sheet: null, dialog: null, cycle: null, rec: null,
-  navDepth: 0,
+  navDepth: 0, allRecs: null,
 };
 
 // ---------------------------------------------------------------- 데이터
@@ -65,15 +67,8 @@ function mockMode() {
 }
 
 // ---------------------------------------------------------------- 공통 조각
-const ILL = { 'monstera-deliciosa': ['monstera', '--a-monstera'], 'epipremnum-aureum': ['pothos', '--a-pothos'], 'dracaena-trifasciata': ['stucky', '--a-stucky'], 'dracaena-angolensis': ['stucky', '--a-stucky'], 'phalaenopsis-amabilis': ['orchid', '--a-orchid'] };
-function illFor(entry) {
-  if (!entry) return ['unknown', '--a-unknown'];
-  if (ILL[entry.id]) return ILL[entry.id];
-  if (['succulent', 'cactus'].includes(entry.category)) return ['stucky', '--a-stucky'];
-  if (['flowering', 'orchid'].includes(entry.category)) return ['orchid', '--a-orchid'];
-  if (entry.category === 'herb') return ['unknown', '--a-philo'];
-  return ['philo', '--a-philo'];
-}
+const toneFor = (e) => (['succulent', 'cactus'].includes(e.category) ? '--a-stucky' : ['flowering', 'orchid'].includes(e.category) ? '--a-orchid' : '--a-philo');
+const illFor = (entry) => (entry ? [artKeyFor(entry.id), toneFor(entry)] : ['unknown', '--a-unknown']);
 const ill = (key, bg, cls = '') => html`<div class="arch ${cls}" style="--bg:var(${bg})"><svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#ill-${key}"/></svg></div>`;
 const entryIll = (entry, cls = '') => { const [k, bg] = illFor(entry); return ill(k, bg, cls); };
 const noPhoto = (cls = '') => html`<div class="arch none ${cls}"><span>${T.K03none}</span></div>`;
@@ -98,7 +93,7 @@ function dueChip(w) {
 }
 function lensBody() {
   return html`<div class="body">
-    <h3>${T.L03h}</h3><ol>${T.L03.map((s) => html`<li>${s}</li>`)}</ol>
+    <h3>${IS_ANDROID ? T.L03a.h : T.L03h}</h3><ol>${(IS_ANDROID ? T.L03a.steps : T.L03).map((s) => html`<li>${s}</li>`)}</ol>
     <h3>${T.L04h}</h3><ol>${T.L04.map((s) => html`<li>${s}</li>`)}</ol>
     <p class="warn">${T.L05}</p>
     <p>${T.L06} ${T.L07}</p>
@@ -106,7 +101,8 @@ function lensBody() {
 }
 const lensOpen = () => html`<div class="lens"><div class="lh">${icon('i-phone')}${T.L01}</div>${lensBody()}</div>`;
 const lensClosed = (style = '') => html`<details class="lens" style="${style}"><summary>${icon('i-phone')}${T.L02}</summary>${lensBody()}</details>`;
-const nav = (backLabel, title = '', right = '') => html`<div class="nav"><button class="back" data-act="back">${icon('i-back')}${backLabel}</button>${title ? html`<span class="title">${title}</span>` : html`<span></span>`}${right || html`<span style="width:70px"></span>`}</div>`;
+// 머리말은 화면 위에 고정. onScroll: 큰 제목이 지나간 뒤에만 가운데에 보이는 이름
+const nav = (backLabel, title = '', right = '', onScroll = '') => html`<div class="nav"><button class="back" data-act="back">${icon('i-back')}${backLabel}</button>${title ? html`<span class="title">${title}</span>` : html`<span class="title late" aria-hidden="true">${onScroll}</span>`}<span class="right">${right}</span></div>`;
 
 // ---------------------------------------------------------------- 화면
 const V = {};
@@ -127,34 +123,37 @@ V.today = () => {
         <div class="hint">${icon('i-drop')}<span>${e && w.code ? T.W04[w.code] : T.W04temp}</span></div>
       </div>
       <div class="acts">
-        <button class="btn btn-primary" data-act="water" data-arg="${p.id}">${icon('i-check')}물 줬어요</button>
+        <button class="btn btn-sprout" data-act="water" data-arg="${p.id}">${icon('i-check')}물 줬어요</button>
         <button class="btn btn-line" data-act="wet" data-arg="${p.id}">아직 젖어 있어요</button>
       </div>
     </article>`;
   });
   let empty = '';
+  let upcoming = '';
+  if (plants.length) {
+    const next = plants.map((p) => ({ p, w: waterOf(p) })).filter((x) => !x.w.isDue).sort((a, b) => a.w.due.localeCompare(b.w.due)).slice(0, 3);
+    if (next.length) upcoming = html`<div class="list-h"><h2>${T.W08h}</h2></div><div class="card nexts" data-testid="upcoming">${next.map(({ p, w }) => html`<button class="nx" data-act="open-plant" data-arg="${p.id}">${plantPic(p)}<span class="n">${p.nickname}</span><span class="d">${fmtMonthDay(w.due)}</span>${icon('i-next')}</button>`)}</div>`;
+  }
   if (!list.length) {
-    if (!plants.length) empty = html`<div class="empty"><div class="h-display">${T.N02t}</div><p>${T.N02}</p></div>`;
-    else {
-      const next = plants.map((p) => ({ p, w: waterOf(p) })).sort((a, b) => a.w.due.localeCompare(b.w.due))[0];
-      empty = html`<div class="empty"><div class="h-display">${T.W08t}</div><p>${next ? T.W08(next.p.nickname, fmtMonthDay(next.w.due)) : ''}</p></div>`;
-    }
+    if (!plants.length) empty = html`<div class="empty"><div class="h-display">${T.N02t}</div><p>${T.N02}</p><button class="btn btn-soft" data-act="go" data-arg="#/catalog">${icon('i-book')}${T.N02btn}</button></div>`;
+    else empty = html`<div class="all-done">${icon('i-check')}<span>${T.W08t}</span></div>`;
   }
   const s = st.settings;
   const band = s.lastBackupAt && Date.now() - Date.parse(s.lastBackupAt) > 30 * 86400000 && (s.lastChangeAt || '') > s.lastBackupAt
     ? html`<div class="band" role="note">${icon('i-info')}<div><p><b>${T.B01b}</b> ${T.B01}</p><button class="btn btn-primary" data-act="go" data-arg="#/settings">${T.B01btn}</button></div></div>` : '';
+  // 식물이 있으면 돌볼 식물이 먼저, 이름 찾기는 그 아래 한 줄로(하단 탭에도 있음). 처음 쓰는 사람에게는 맨 위에 크게
+  const finder = html`<button class="finder ${plants.length ? 'slim' : ''}" data-act="find-start">
+    <span><span class="t">${T.F01t}</span><span class="s" style="display:block">${T.F01s}</span></span>
+    <span class="cam">${icon('i-camera')}</span>
+  </button>`;
   return html`
   <header class="today-head">
     <div><div class="date">${fmtMonthDayDow(today())}</div><h1 class="h-display">${T.W01}</h1></div>
     ${list.length ? html`<div class="count-ring" aria-label="오늘 확인할 식물 ${list.length}개">${list.length}<small>개</small></div>` : ''}
   </header>
-  <button class="finder" data-act="find-start">
-    <span class="deco"></span><span class="deco b"></span>
-    <span><span class="t">${T.F01t}</span><span class="s" style="display:block">${T.F01s}</span></span>
-    <span class="cam">${icon('i-camera')}</span>
-  </button>
-  <div class="list-h"><h2>${T.W02}</h2>${list.length ? html`<button class="link" data-act="water-all">${T.W02all}</button>` : ''}</div>
-  ${cards}${empty}${band}`;
+  ${plants.length ? '' : finder}
+  ${plants.length ? html`<div class="list-h"><h2>${T.W02}</h2>${list.length ? html`<button class="link" data-act="water-all">${T.W02all}</button>` : ''}</div>` : ''}
+  ${cards}${empty}${upcoming}${plants.length ? finder : ''}${band}`;
 };
 
 V.plants = () => {
@@ -162,7 +161,7 @@ V.plants = () => {
   return html`
   <header class="page-h"><h1 class="h-display">내 식물</h1>
     <div class="tools"><button class="icon-btn" data-act="go" data-arg="#/add" aria-label="식물 추가">${icon('i-plus')}</button><button class="icon-btn" data-act="go" data-arg="#/settings" aria-label="설정·백업">${icon('i-gear')}</button></div></header>
-  <p class="page-sub">${plants.length ? `${plants.length}개의 식물을 돌보고 있어요` : T.N02t}</p>
+  <p class="page-sub">${plants.length ? `${plants.length}개의 식물을 돌보고 있어요` : T.N02sub}</p>
   <div class="grid">
     ${plants.map((p) => {
       const w = waterOf(p);
@@ -205,9 +204,10 @@ V.plant = (id) => {
   const season = seasonOf(today());
   const cyc = intervalFor(p, e, season);
   const recs = st.records[p.id] || [];
+  const shown = st.allRecs === p.id ? recs : recs.slice(0, RECENT_RECORDS);
   const recIcon = { water: 'i-drop', check_wet: 'i-wet', fertilizer: 'i-fert', repot: 'i-pot', note: 'i-note' };
   return html`
-  ${nav('뒤로', '', html`<button class="icon-btn" aria-label="기록 추가" data-act="sheet-record" data-arg="${p.id}">${icon('i-plus')}</button>`)}
+  ${nav('뒤로', '', html`<button class="icon-btn" aria-label="기록 추가" data-act="sheet-record" data-arg="${p.id}">${icon('i-plus')}</button>`, p.nickname)}
   <section class="hero">
     ${plantPic(p, '', true)}
     <div>
@@ -218,10 +218,12 @@ V.plant = (id) => {
       <button class="where" data-act="sheet-edit" data-arg="${p.id}">${icon('i-pin')}${p.location || '위치 추가'}</button>
     </div>
   </section>
-  <div class="card waterbar">
+  ${!w.base ? html`<div class="card lastwater" data-testid="last-water"><div class="lbl" id="lwLabel">${T.W12t}</div>
+    <div class="seg" role="group" aria-labelledby="lwLabel">${T.W12opts.map(([n, label]) => html`<button data-act="last-water" data-arg="${p.id}:${n}" aria-label="${label} 물 줬어요">${label}</button>`)}<button data-act="sheet-record" data-arg="${p.id}">${T.W12pick}</button></div></div>`
+    : html`<div class="card waterbar">
     <div><div class="lbl">${T.W09l}</div><div class="val">${w.overdueDays > 0 ? T.W09due(w.overdueDays) : w.isDue ? T.W09today : fmtMonthDay(w.due)}</div></div>
     <button class="btn btn-primary" data-act="water" data-arg="${p.id}">${icon('i-check')}물 줬어요</button>
-  </div>
+  </div>`}
   ${e ? html`<div class="card care" aria-label="관리법 요약" data-testid="care-summary">${careRows(e, season)}</div>`
     : p.nameStatus === 'unknown' ? html`<div class="unknown-banner"><div class="t">${T.U03t}</div><p>${T.U03}</p>
       <div class="acts"><button class="btn btn-primary" data-act="find-for" data-arg="${p.id}">${icon('i-camera')}${T.U03btn}</button></div>
@@ -234,8 +236,9 @@ V.plant = (id) => {
   ${p.memo ? html`<p class="memo-box">${p.memo}</p>` : ''}
   <h2 class="section-h">기록</h2>
   <div class="card timeline">
-    ${recs.length ? recs.map((r) => html`<div class="tl"><span class="dot">${icon(recIcon[r.type])}</span><div><div class="what">${T.REC[r.type]}</div>${r.note ? html`<div class="memo">${r.note}</div>` : ''}</div><span class="d">${fmtMonthDay(r.date)}<button class="rec-del" data-act="del-record" data-arg="${r.id}" aria-label="${fmtMonthDay(r.date)} ${T.REC[r.type]} 기록 지우기">${icon('i-close')}</button></span></div>`)
+    ${recs.length ? shown.map((r) => html`<div class="tl"><span class="dot">${icon(recIcon[r.type])}</span><div><div class="what">${T.REC[r.type]}</div>${r.note ? html`<div class="memo">${r.note}</div>` : ''}</div><span class="d">${fmtMonthDay(r.date)}<button class="rec-del" data-act="del-record" data-arg="${r.id}" aria-label="${fmtMonthDay(r.date)} ${T.REC[r.type]} 기록 지우기">${icon('i-close')}</button></span></div>`)
       : html`<div class="tl"><span class="dot">${icon('i-note')}</span><div><div class="what">아직 기록이 없어요</div><div class="memo">물을 주면 여기에 쌓여요</div></div><span></span></div>`}
+    ${recs.length > RECENT_RECORDS ? html`<button class="more" data-act="more-records" data-arg="${p.id}" aria-expanded="${st.allRecs === p.id}">${st.allRecs === p.id ? T.H02 : T.H01(recs.length - RECENT_RECORDS)}</button>` : ''}
   </div>
   <div class="row-btns"><button class="btn btn-line" data-act="sheet-record" data-arg="${p.id}">${icon('i-plus')}기록 추가</button>${e ? html`<button class="btn btn-soft" data-act="go" data-arg="#/catalog/${e.id}">관리법 전체 보기</button>` : ''}</div>
   <div class="row-btns"><button class="btn btn-line" data-act="sheet-edit" data-arg="${p.id}">${icon('i-note')}정보 바꾸기</button></div>
@@ -341,7 +344,7 @@ V.result = () => {
 };
 
 V.add = () => html`
-  ${nav('내 식물', '식물 추가')}
+  ${nav('내 식물', '', '', T.G02t)}
   <div class="pad" style="padding-top:8px"><h1 class="h-display" style="font-size:28px">${T.G02t}</h1><p class="muted" style="margin-top:6px;font-size:16px;line-height:1.5">${T.G02}</p></div>
   <button class="card opt main" data-act="find-start"><span class="oi">${icon('i-camera')}</span><span><span class="t" style="display:block">사진으로 이름 찾기</span><span class="s" style="display:block">사진을 고르면 이름 후보를 보여 드려요</span></span>${icon('i-next')}</button>
   <button class="card opt" data-act="go" data-arg="#/catalog"><span class="oi">${icon('i-book')}</span><span><span class="t" style="display:block">도감에서 고르기</span><span class="s" style="display:block">이름을 알면 검색해서 바로 등록해요</span></span>${icon('i-next')}</button>
@@ -362,7 +365,7 @@ function catalogMatches() {
 const catalogItems = () => {
   const items = catalogMatches();
   if (!items.length) return html`<p class="page-sub" style="padding:20px 4px">찾는 식물이 도감에 없어요. 다른 이름이나 학명으로 찾아보세요.</p>`;
-  return items.map((e) => html`<button class="cat" data-act="go" data-arg="#/catalog/${e.id}">${entryIll(e)}<div><div class="n">${e.nameKo}</div>${e.aliasesKo?.length ? html`<div class="al">${e.aliasesKo.slice(0, 2).join(', ')}</div>` : ''}<div class="sci">${e.scientificName}</div><div class="chips"><span class="chip c-info">${CATEGORY_KO[e.category]}</span><span class="chip c-low">키우기 ${DIFF_KO[e.difficulty]}</span>${e.toxicity.pets === 'toxic' ? html`<span class="chip c-danger">반려동물 주의</span>` : ''}</div></div>${icon('i-next')}</button>`);
+  return items.map((e) => html`<button class="cat" data-act="go" data-arg="#/catalog/${e.id}">${entryIll(e)}<div><div class="n">${e.nameKo}</div>${e.aliasesKo?.length ? html`<div class="al">${e.aliasesKo.slice(0, 2).join(', ')}</div>` : ''}<div class="sci">${e.scientificName}</div><div class="chips"><span class="chip c-info">${CATEGORY_KO[e.category].replace(/ ?식물$/, '')}</span><span class="chip c-low">키우기 ${DIFF_KO[e.difficulty]}</span>${e.toxicity.pets === 'toxic' ? html`<span class="chip c-danger">반려동물 주의</span>` : ''}</div></div>${icon('i-next')}</button>`);
 };
 V.catalog = () => html`
   <header class="page-h"><h1 class="h-display">도감</h1></header>
@@ -384,7 +387,7 @@ V.dex = (id) => {
   // 독성 없음은 중립색·정보 아이콘, 있음·모름은 주의색(QA 하)
   const toxSafe = tox.pets === 'non_toxic';
   return html`
-  ${nav('뒤로')}
+  ${nav('뒤로', '', '', e.nameKo)}
   <div class="dex-hero" style="background:var(${bg})"><svg viewBox="0 0 120 160" style="--bg:var(${bg})" aria-hidden="true"><use href="#ill-${k}"/></svg></div>
   <div class="dex-title"><h1 class="h-display">${e.nameKo}</h1><div class="sci">${e.scientificName}</div><div class="small muted">${T.G05}${e.familyKo ? ` · ${e.familyKo}` : ''}</div><p>${e.summary}</p>
     <div class="chip-row"><span class="chip c-info">${CATEGORY_KO[e.category]}</span><span class="chip c-low">키우기 ${DIFF_KO[e.difficulty]}</span>${owned ? html`<span class="chip c-high">${icon('i-check')}${T.G07own(owned.nickname)}</span>` : ''}</div>
@@ -517,6 +520,7 @@ function renderRoute() {
   requestAnimationFrame(syncDockPadding);
   if (r.name === 'settings') refreshUsage();
 }
+const markScrolled = () => document.documentElement.classList.toggle('scrolled', scrollY > 90);
 function syncDockPadding() {
   const d = $('#dock').classList.contains('on') ? $('#dock') : $('#ctaDock').classList.contains('on') ? $('#ctaDock') : null;
   document.documentElement.style.setProperty('--dockh', `${d ? d.offsetHeight : 0}px`);
@@ -537,10 +541,40 @@ async function refreshUsage() {
   }
 }
 
-function go(hash, { replace = false } = {}) {
+/** 화면 이동. 열려 있던 시트의 뒤로 가기 자리를 치운 뒤 옮기고, 새 화면이 그려지면 끝난다 */
+async function go(hash, { replace = false } = {}) {
+  await popping;
   if (location.hash === hash) { render(); return; }
   st.navDepth += 1;
+  const drawn = new Promise((res) => { addEventListener('hashchange', () => res(), { once: true }); setTimeout(res, 1000); });
   if (replace) location.replace(hash); else location.hash = hash;
+  await drawn;
+}
+
+// 시트·대화상자가 열리면 방문 기록에 한 칸을 더해, 휴대폰 뒤로 가기가 화면을 떠나지 않고 시트만 닫게 한다
+let ovPushed = false;
+let popping = null;
+let popped = null;
+async function holdBack() {
+  await popping;
+  if (ovPushed || !$('#scrim').classList.contains('on')) return;
+  ovPushed = true;
+  history.pushState({ overlay: true }, '');
+}
+function releaseBack() {
+  if (!ovPushed) return;
+  ovPushed = false;
+  popping = new Promise((res) => {
+    popped = () => { popping = null; popped = null; res(); };
+    setTimeout(() => popped?.(), 1000); // popstate가 오지 않는 브라우저 대비
+  });
+  history.back();
+}
+function onPopState() {
+  if (popped) { popped(); return; }
+  if (!ovPushed) return;
+  ovPushed = false;
+  hideOverlays();
 }
 
 // ---------------------------------------------------------------- 알림·시트·대화상자
@@ -556,14 +590,20 @@ function openSheet(content) {
   $('#sheet').innerHTML = String(content);
   $('#sheet').classList.add('on');
   $('#scrim').classList.add('on');
+  holdBack();
 }
 function openDialog(content) {
   $('#dialog').innerHTML = String(content);
   $('#dialog').classList.add('on');
   $('#scrim').classList.add('on');
+  holdBack();
   $('#dialog').querySelector('button')?.focus();
 }
 function closeOverlays() {
+  hideOverlays();
+  releaseBack();
+}
+function hideOverlays() {
   for (const id of ['#sheet', '#dialog', '#scrim']) $(id).classList.remove('on');
   st.sheet = null;
   st.dialog = null;
@@ -712,7 +752,7 @@ async function register(spec, { withPhoto = true } = {}) {
     clearFind();
     st.renameTarget = null;
     await loadAll();
-    go(`#/plant/${updated.id}`, { replace: true });
+    await go(`#/plant/${updated.id}`, { replace: true });
     toast(T.U06);
     const o = updated.water?.override;
     if (e && o) {
@@ -740,7 +780,7 @@ async function register(spec, { withPhoto = true } = {}) {
   if (first) requestPersist();
   if (withPhoto) clearFind();
   await loadAll();
-  go(`#/plant/${plant.id}`, { replace: route().name === 'find' });
+  await go(`#/plant/${plant.id}`, { replace: route().name === 'find' });
   toast(T.F09(eul(nickname)));
   if (activePlants().length === 3 && !st.settings.lastBackupAt && !st.settings.backupPromptShown) {
     await setSetting('backupPromptShown', true);
@@ -779,6 +819,20 @@ async function water(id) {
   render();
   const w = waterOf(st.plants.find((p) => p.id === id));
   toast(T.W05(fmtMonthDay(w.due)), async () => {
+    await st.db.deleteRecord(act.record.id, before);
+    await loadAll();
+    render();
+  });
+}
+/** 새로 등록한 식물의 '마지막으로 물 준 날'(며칠 전) */
+async function lastWatered(id, daysAgo) {
+  const before = st.plants.find((p) => p.id === id);
+  const act = applyWatered(before, addDays(today(), -daysAgo), uid);
+  await st.db.addRecord(act.record, act.plant);
+  await loadAll();
+  render();
+  const w = waterOf(st.plants.find((p) => p.id === id));
+  toast(T.W05(fmtMonthDay(w.isDue ? today() : w.due)), async () => {
     await st.db.deleteRecord(act.record.id, before);
     await loadAll();
     render();
@@ -946,6 +1000,8 @@ const A = {
   },
   filter: (k) => { st.catF = k; $('#catList').innerHTML = String(catalogItems()); for (const b of document.querySelectorAll('.filters button')) { const on = b.dataset.arg === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); } },
   water: (id) => water(id),
+  'last-water': (arg) => { const [id, n] = arg.split(':'); return lastWatered(id, +n); },
+  'more-records': (id) => { st.allRecs = st.allRecs === id ? null : id; render(); },
   'water-all': () => waterAll(),
   wet: (id) => stillWet(id),
   undo: async () => {
@@ -1111,7 +1167,9 @@ export async function start({ preview = false } = {}) {
   for (const t of ['pointerup', 'pointercancel', 'pointerleave', 'scroll']) document.addEventListener(t, () => clearTimeout(pressTimer), true);
   document.addEventListener('contextmenu', (e) => { const card = e.target.closest('.cand'); if (card) { e.preventDefault(); card.classList.add('show-pct'); } });
 
-  addEventListener('hashchange', () => { closeOverlays(); render(); scrollTo(0, 0); });
+  addEventListener('popstate', onPopState);
+  addEventListener('hashchange', () => { hideOverlays(); st.allRecs = null; render(); scrollTo(0, 0); });
+  addEventListener('scroll', markScrolled, { passive: true });
   addEventListener('resize', syncDockPadding);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
   // 저장소 열기·읽기가 실패해도 복구 화면(백업·설정)으로(보안 S2)

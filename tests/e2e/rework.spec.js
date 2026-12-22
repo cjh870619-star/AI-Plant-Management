@@ -110,7 +110,7 @@ test.describe('보안 S1 — 백업에서 온 사진도 EXIF 없이 저장·전�
     await page.getByRole('button', { name: '이름 찾기' }).first().click();
     await expect(page.locator('.id-btn')).toBeVisible();
     await page.locator('.id-btn').click();
-    await expect(page.getByRole('heading', { name: '이 식물일까요?' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '이름 후보' })).toBeVisible();
     expect(sent.length).toBe(1);
     expect(new URL(sent[0].url).pathname).toBe('/v2/identify/all');
     const body = sent[0].body.toString('latin1');

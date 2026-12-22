@@ -1,4 +1,11 @@
 // 아이콘·일러스트 SVG 묶음 — 13_mockup.html(디자인팀)에서 그대로 옮김
+import { PLANT_ART } from './plant-art.js';
+
+// 처음부터 있던 그림 4종은 이 파일에, 나머지는 plant-art.js에 도감 id 그대로 있음
+const FIRST_ART = { 'monstera-deliciosa': 'monstera', 'epipremnum-aureum': 'pothos', 'dracaena-angolensis': 'stucky', 'phalaenopsis-amabilis': 'orchid' };
+/** 도감 id → 그림 이름(#ill-…). 그림이 없는 새 항목은 일반 잎 그림 */
+export const artKeyFor = (id) => (Object.hasOwn(FIRST_ART, id) ? FIRST_ART[id] : Object.hasOwn(PLANT_ART, id) ? id : 'philo');
+
 export const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></symbol>
@@ -111,5 +118,6 @@ export const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-
       <g fill="var(--g1)" opacity=".35"><circle cx="47" cy="72" r="3"/><circle cx="75" cy="74" r="3"/><circle cx="60" cy="84" r="3"/></g>
       <use href="#pot-tall"/>
     </symbol>
+    ${Object.entries(PLANT_ART).map(([id, body]) => `<symbol id="ill-${id}" viewBox="0 0 120 160">${body}</symbol>`).join('')}
   </defs>
 </svg>`;

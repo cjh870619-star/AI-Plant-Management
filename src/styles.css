@@ -61,10 +61,12 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible,textarea:focus
 /* ---------- 공통 ---------- */
 .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .pad{padding:0 20px}
-.nav{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 8px}
+.nav{height:48px;display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(44px,1fr);align-items:center;padding:0 12px 0 8px}
+.nav .back{justify-self:start}
+.nav .right{justify-self:end}
 .nav .back{display:flex;align-items:center;gap:2px;height:44px;padding:0 8px;color:var(--indigo-text);font-size:17px;font-weight:500}
 .nav .back .ic{width:24px;height:24px}
-.nav .title{font-weight:700;font-size:17px}
+.nav .title{font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .icon-btn{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:var(--ink)}
 .icon-btn .ic{width:24px;height:24px}
 .h-display{font-family:var(--display);font-weight:700;letter-spacing:var(--h-ls);line-height:1.18}
@@ -113,8 +115,6 @@ button.link{padding:12px 4px;margin:-12px -4px;min-height:44px}
 .finder .s{font-size:14px;opacity:.92;margin-top:3px;line-height:1.4}
 .finder .cam{width:52px;height:52px;border-radius:26px;background:var(--sprout);color:var(--on-sprout);display:grid;place-items:center;flex:none;margin-left:auto}
 .finder .cam .ic{width:26px;height:26px}
-.finder .deco{position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--on-indigo) 18%,transparent);pointer-events:none}
-.finder .deco.b{right:-60px;top:-10px;width:170px;height:170px}
 .list-h{display:flex;align-items:baseline;justify-content:space-between;margin:22px 20px 10px}
 .list-h h2{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:var(--h-ls)}
 .list-h .link{font-size:15px}
@@ -282,13 +282,13 @@ button.link{padding:12px 4px;margin:-12px -4px;min-height:44px}
 .filters button{flex:none;height:44px;min-width:48px;padding:0 14px;border-radius:var(--r-pill);font-size:15px;font-weight:600;white-space:nowrap;box-shadow:inset 0 0 0 1.5px var(--line)}
 .filters button.on{background:var(--ink);color:var(--paper);box-shadow:none}
 .cat-list{padding:6px 16px}
-.cat{display:grid;grid-template-columns:54px 1fr 20px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.cat{display:grid;grid-template-columns:54px minmax(0,1fr) 20px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
 .cat .arch{width:54px;height:72px;border-radius:14px}
 .cat .n{font-size:17px;font-weight:700}
 .cat .al{font-size:14px;color:var(--ink-2);margin-top:1px}
 .cat .sci{font-size:14px;color:var(--ink-2)}
 .cat .ic{color:var(--ink-3)}
-.cat .chips{display:flex;gap:6px;margin-top:6px}
+.cat .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .cat .chip{height:24px;font-size:13px;padding:0 8px}
 
 /* ---------- S8 도감 상세 ---------- */
