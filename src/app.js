@@ -13,7 +13,7 @@ import { html, raw, icon } from './ui/html.js';
 import { buildKoIndex, lookupKo } from './lib/konames.js';
 import KO_NAMES from './data/ko-names.json';
 import { T, eul, CATEGORY_KO, DIFF_KO, FILTERS, GENUS_KO } from './ui/copy.js';
-import { SPRITE } from './ui/sprite.js';
+import { SPRITE, artKeyFor } from './ui/sprite.js';
 
 const CAT = catalogData.plants;
 // 조회는 Map으로(보안 S2: __proto__·constructor 같은 id가 Object.prototype을 돌려주지 않게)
@@ -67,15 +67,8 @@ function mockMode() {
 }
 
 // ---------------------------------------------------------------- 공통 조각
-const ILL = { 'monstera-deliciosa': ['monstera', '--a-monstera'], 'epipremnum-aureum': ['pothos', '--a-pothos'], 'dracaena-trifasciata': ['stucky', '--a-stucky'], 'dracaena-angolensis': ['stucky', '--a-stucky'], 'phalaenopsis-amabilis': ['orchid', '--a-orchid'] };
-function illFor(entry) {
-  if (!entry) return ['unknown', '--a-unknown'];
-  if (ILL[entry.id]) return ILL[entry.id];
-  if (['succulent', 'cactus'].includes(entry.category)) return ['stucky', '--a-stucky'];
-  if (['flowering', 'orchid'].includes(entry.category)) return ['orchid', '--a-orchid'];
-  if (entry.category === 'herb') return ['unknown', '--a-philo'];
-  return ['philo', '--a-philo'];
-}
+const toneFor = (e) => (['succulent', 'cactus'].includes(e.category) ? '--a-stucky' : ['flowering', 'orchid'].includes(e.category) ? '--a-orchid' : '--a-philo');
+const illFor = (entry) => (entry ? [artKeyFor(entry.id), toneFor(entry)] : ['unknown', '--a-unknown']);
 const ill = (key, bg, cls = '') => html`<div class="arch ${cls}" style="--bg:var(${bg})"><svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#ill-${key}"/></svg></div>`;
 const entryIll = (entry, cls = '') => { const [k, bg] = illFor(entry); return ill(k, bg, cls); };
 const noPhoto = (cls = '') => html`<div class="arch none ${cls}"><span>${T.K03none}</span></div>`;
