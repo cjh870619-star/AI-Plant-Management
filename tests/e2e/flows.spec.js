@@ -15,7 +15,7 @@ test.describe('흐름 ① 사진으로 이름 찾기 → 후보 → 등록 (시�
     await expect(page.locator('.photo-main img')).toBeVisible();
     await expect(page.getByText('[이름 찾기]를 누르면 사진이 Pl@ntNet')).toBeVisible();
     await c.tap(page.locator('.id-btn'), '[이름 찾기]');
-    await expect(page.getByRole('heading', { name: '이 식물일까요?' })).toBeVisible({ timeout: 10000 });
+    await expect(page.getByRole('heading', { name: '이름 후보' })).toBeVisible({ timeout: 10000 });
     const cards = page.locator('.cand');
     await expect(cards).toHaveCount(3);
     await expect(cards.nth(0)).toContainText('가능성 높음');
@@ -44,7 +44,7 @@ test.describe('흐름 ① 사진으로 이름 찾기 → 후보 → 등록 (시�
   test('오늘 화면 버튼에서 시작해도 3단계', async ({ page }) => {
     await seed(page, { settings: DEMO });
     const c = tapCounter(page);
-    await c.pick(page.locator('.finder'), [PHOTO], 'S1 [이름 모르는 식물이 있나요?] + 사진');
+    await c.pick(page.locator('.finder'), [PHOTO], 'S1 [사진으로 이름 찾기] + 사진');
     await c.tap(page.locator('.id-btn'), '[이름 찾기]');
     await c.tap(page.locator('.cand').nth(0).getByRole('button', { name: '이걸로 등록' }), '[이걸로 등록]');
     await expect(page.getByTestId('care-summary')).toBeVisible();
@@ -57,7 +57,7 @@ test.describe('흐름 ① 사진으로 이름 찾기 → 후보 → 등록 (시�
     await c.pick(page.getByRole('button', { name: '이름 찾기' }).last(), [PHOTO], '사진');
     await c.tap(page.locator('.id-btn'), '[이름 찾기]');
     const card = page.locator('.cand').nth(1);
-    await expect(card.getByTestId('genus-warn')).toHaveText('같은 무리라도 물 주는 법이 크게 달라요. 잎 모양을 도감 사진·특징과 비교해 골라 주세요.');
+    await expect(card.getByTestId('genus-warn')).toHaveText('같은 무리라도 물 주는 법이 크게 달라요. 잎 모양을 도감에 적힌 특징과 비교해 골라 주세요.');
     const warnBox = await card.getByTestId('genus-warn').boundingBox();
     const listBox = await card.locator('.members').boundingBox();
     expect(warnBox.y + warnBox.height).toBeLessThanOrEqual(listBox.y); // 목록 바로 위
@@ -74,7 +74,7 @@ test.describe('흐름 ① 사진으로 이름 찾기 → 후보 → 등록 (시�
     await page.locator('.id-btn').click();
     await page.locator('.cand').nth(1).getByRole('button', { name: '산세베리아' }).click();
     await page.getByRole('button', { name: '다시 볼게요' }).click();
-    await expect(page.getByRole('heading', { name: '이 식물일까요?' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '이름 후보' })).toBeVisible();
     expect(await readStore(page, 'plants')).toEqual([]);
   });
 
@@ -108,7 +108,7 @@ test.describe('흐름 ① 사진으로 이름 찾기 → 후보 → 등록 (시�
     await page.getByRole('button', { name: '내 식물' }).click();
     const c = tapCounter(page);
     await c.tap(page.getByRole('button', { name: '식물 추가' }).first(), '[+]');
-    await expect(page.getByRole('heading', { name: '어떻게 추가할까요?' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '식물 추가' })).toBeVisible();
     await c.tap(page.getByRole('button', { name: /이름 모르고 먼저 등록/ }), '[이름 모르고 먼저 등록]');
     await expect(page.getByRole('heading', { level: 1, name: '이름 모를 식물 1' })).toBeVisible();
     await expect(page.getByText('임시 주기예요. 흙을 만져 보고 말랐을 때만 주세요.')).toBeVisible();
@@ -156,7 +156,7 @@ test.describe('흐름 ② 오늘 물 줄 식물 확인 → 물 준 기록', () =
     await expect(page.locator('.tcard')).toHaveCount(1);
     await page.getByRole('button', { name: '모두 물 줬어요' }).click();
     await expect(page.locator('#toast')).toContainText('1개 식물에 물 준 날을 기록했어요');
-    await expect(page.getByText('오늘 확인할 식물을 모두 돌봤어요')).toBeVisible();
+    await expect(page.getByText('오늘 물 확인 완료')).toBeVisible();
   });
 });
 
@@ -318,7 +318,7 @@ test.describe('기록·주기·백업·캘린더', () => {
     await seed(page);
     await page.goto(APP + '#/settings');
     await page.getByRole('button', { name: '이틀마다' }).click();
-    const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /아이폰 캘린더에 일정 추가/ }).click()]);
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /휴대폰 캘린더에 일정 추가/ }).click()]);
     expect(dl.suggestedFilename()).toBe('plant-note-reminder.ics');
     const text = (await import('node:fs')).readFileSync(await dl.path(), 'utf8');
     expect(text.startsWith('BEGIN:VCALENDAR\r\n')).toBe(true);

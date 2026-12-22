@@ -12,7 +12,7 @@ async function findWith(page, results) {
   const [ch] = await Promise.all([page.waitForEvent('filechooser'), page.locator('.finder').click()]);
   await ch.setFiles([PHOTO]);
   await page.locator('.id-btn').click();
-  await expect(page.getByRole('heading', { name: '이 식물일까요?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '이름 후보' })).toBeVisible();
 }
 
 test('도감 밖 종: 한국 이름이 제목, 학명은 아래 작게 / 표에 없는 종: 학명 + 한국 이름 없음', async ({ page }) => {
