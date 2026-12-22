@@ -3,7 +3,7 @@ import catalogData from './data/plants.json';
 import { PLANTNET_API_KEY, PLANTNET_LANG, APP_VERSION } from './config.js';
 import { openDb, requestPersist, storageEstimate } from './lib/db.js';
 import { todayKst, kstDateOf, addDays, diffDays, fmtMonthDay, fmtMonthDayDow, fmtFull, fmtTime, isYmd } from './lib/dates.js';
-import { computeWater, todayList, applyWatered, applyStillWet, seasonOf, SEASON_KO, intervalFor, TEMP_INTERVAL } from './lib/water.js';
+import { computeWater, todayList, applyWatered, applyStillWet, seasonOf, SEASON_KO, intervalFor, TEMP_INTERVAL, SNOOZE_DAYS } from './lib/water.js';
 import { buildCandidates, norm } from './lib/match.js';
 import { identify, MAX_PHOTOS, ORGANS } from './lib/plantnet.js';
 import { processPhoto, PhotoError } from './lib/photo.js';
@@ -32,24 +32,35 @@ const st = {
   db: null, preview: false,
   plants: [], records: {}, photoUrls: new Map(), settings: {},
   find: { items: [], organs: [], sel: 0, loading: false, outcome: null, forPlantId: null },
-  catQ: '', catF: 'all', renameTarget: null,
+  catQ: '', catF: 'all',
+  renameTarget: null, // 도감에서 이름을 정하는 중인 식물. 도감을 벗어나면 비움(onHashChange)
+  carryPhoto: false, // 이름 찾기 결과에서 도감으로 넘어온 경우, 찍은 사진을 새 식물에 붙임
   toastTimer: null, undo: null, sheet: null, dialog: null, cycle: null, rec: null,
   navDepth: 0, allRecs: null,
 };
 
 // ---------------------------------------------------------------- 데이터
 async function loadAll() {
-  const [plants, records, photos, settings] = await Promise.all([st.db.getAll('plants'), st.db.getAll('records'), st.db.getAll('photos'), st.db.getAll('settings')]);
+  const [plants, records, photoIds, settings] = await Promise.all([st.db.getAll('plants'), st.db.getAll('records'), st.db.keys('photos'), st.db.getAll('settings')]);
   st.plants = plants;
   st.records = Object.create(null); // 식물 id가 '__proto__'여도 안전하게
   for (const r of records) (st.records[r.plantId] ||= []).push(r);
   for (const list of Object.values(st.records)) list.sort((a, b) => (b.date + b.createdAt).localeCompare(a.date + a.createdAt));
-  for (const { thumb, main } of st.photoUrls.values()) { URL.revokeObjectURL(thumb); URL.revokeObjectURL(main); }
-  st.photoUrls = new Map(photos.map((p) => [p.id, {
-    thumb: URL.createObjectURL(new Blob([p.thumb], { type: 'image/jpeg' })),
-    main: URL.createObjectURL(new Blob([p.main], { type: p.mime })),
-  }]));
+  await syncPhotos(photoIds);
   st.settings = Object.fromEntries(settings.map((s) => [s.key, s.value]));
+}
+/** 사진은 새로 생긴 것만 읽는다(한 번 저장한 사진은 id가 같으면 내용도 같음). 동작마다 원본을 모두 다시 읽지 않게 */
+async function syncPhotos(ids) {
+  const keep = new Set(ids);
+  for (const [id, u] of st.photoUrls) if (!keep.has(id)) { URL.revokeObjectURL(u.thumb); URL.revokeObjectURL(u.main); st.photoUrls.delete(id); }
+  await Promise.all(ids.filter((id) => !st.photoUrls.has(id)).map(async (id) => {
+    const p = await st.db.get('photos', id);
+    if (!p || st.photoUrls.has(id)) return;
+    st.photoUrls.set(id, {
+      thumb: URL.createObjectURL(new Blob([p.thumb], { type: 'image/jpeg' })),
+      main: URL.createObjectURL(new Blob([p.main], { type: p.mime })),
+    });
+  }));
 }
 const today = () => todayKst();
 const entryOf = (p) => (p?.catalogId ? CAT_BY_ID.get(p.catalogId) || null : null);
@@ -370,6 +381,7 @@ const catalogItems = () => {
 V.catalog = () => html`
   <header class="page-h"><h1 class="h-display">도감</h1></header>
   <p class="page-sub">${st.renameTarget ? '이름을 정할 식물을 골라 주세요' : `흔한 실내식물·꽃 ${CAT.length}종`}</p>
+  ${st.renameTarget ? html`<button class="btn btn-line btn-block" style="margin-bottom:12px" data-act="find-for" data-arg="${st.renameTarget}">${icon('i-camera')}도감에 없으면 사진으로 찾기</button>` : ''}
   <label class="search">${icon('i-search')}<input type="search" id="catSearch" value="${st.catQ}" placeholder="${T.G03}" aria-label="도감 검색" autocomplete="off"></label>
   <div class="filters" role="tablist">${FILTERS.map(([k, label]) => html`<button role="tab" aria-selected="${st.catF === k}" class="${st.catF === k ? 'on' : ''}" data-act="filter" data-arg="${k}">${label}</button>`)}</div>
   <div class="cat-list" id="catList">${catalogItems()}</div>
@@ -648,14 +660,16 @@ function sheetEdit(plantId) {
     <div class="field"><label class="lb" for="edMemo">메모</label><textarea id="edMemo" maxlength="500">${p.memo || ''}</textarea></div>
     <p class="warnline" id="edWarn"></p>
     <div class="acts"><button class="btn btn-primary btn-block" data-act="save-edit">저장</button>
+      <button class="btn btn-line btn-block" data-act="rename-plant" data-arg="${p.id}">${icon('i-search')}식물 이름 다시 정하기</button>
       <button class="btn btn-line btn-block" data-act="change-photo">${icon('i-camera')}대표 사진 바꾸기</button>
       <button class="btn btn-line btn-block danger-text" data-act="delete-plant">이 식물 지우기</button></div>`);
 }
 
 // ---------------------------------------------------------------- 사진 고르기·이름 찾기
 const picker = () => $('#picker');
-function openPicker(mode) {
+function openPicker(mode, forPlantId = null) {
   st.pickMode = mode;
+  st.pendingFor = forPlantId; // 사진을 고르지 않고 나갔던 앞 식물이 남지 않게 매번 새로 정함
   const inp = picker();
   inp.value = '';
   inp.multiple = mode !== 'replace-photo';
@@ -744,10 +758,16 @@ async function register(spec, { withPhoto = true } = {}) {
   const now = new Date().toISOString();
   const hist = f.outcome?.ok && f.outcome.results[0] ? [{ at: now, topScientificName: f.outcome.results[0].sci, score: f.outcome.results[0].score, engineVersion: f.outcome.version || '' }] : [];
   const e = spec.catalogId ? CAT_BY_ID.get(spec.catalogId) || null : null;
-  const target = f.forPlantId ? st.plants.find((p) => p.id === f.forPlantId) : st.renameTarget ? st.plants.find((p) => p.id === st.renameTarget) : null;
+  // 이름 찾기 화면에서는 그 사진의 식물, 도감에서는 이름을 정하던 식물. 다른 화면에서 온 등록은 늘 새 식물
+  const targetId = route().name === 'find' ? f.forPlantId : st.renameTarget;
+  const target = targetId ? st.plants.find((p) => p.id === targetId) : null;
   if (target) {
-    // 이름 모름 식물의 이름 정하기(2-8): 기록·사진·애칭 유지
-    const updated = { ...target, catalogId: e?.id || null, scientificName: e?.scientificName || spec.scientificName || null, nameStatus: e ? 'confirmed' : 'not_in_catalog', koName: e ? null : spec.koName || null, commonNameRef: spec.commonNameRef || null, idHistory: [...hist, ...(target.idHistory || [])].slice(0, 5) };
+    // 이름 정하기(2-8): 기록·사진·애칭 유지. 단, 애칭이 옛 식물 이름 그대로면 새 이름으로, 사진이 없던 식물이면 찍은 사진을 붙임
+    const oldName = entryOf(target)?.nameKo || target.koName;
+    const newName = e ? e.nameKo : spec.koName || spec.scientificName;
+    const nickname = oldName && target.nickname === oldName && newName ? newName.slice(0, 30) : target.nickname;
+    const photoId = target.photoId || (f.forPlantId === target.id && f.items[0] ? await savePhotoFrom(f.items[0]) : null);
+    const updated = { ...target, nickname, photoId, catalogId: e?.id || null, scientificName: e?.scientificName || spec.scientificName || null, nameStatus: e ? 'confirmed' : 'not_in_catalog', koName: e ? null : spec.koName || null, commonNameRef: spec.commonNameRef || null, idHistory: [...hist, ...(target.idHistory || [])].slice(0, 5) };
     await st.db.savePlant(updated);
     clearFind();
     st.renameTarget = null;
@@ -811,8 +831,10 @@ async function replacePhoto(file) {
 }
 
 // ---------------------------------------------------------------- 물 기록
+const wateredOn = (id, date) => (st.records[id] || []).find((r) => r.type === 'water' && r.date === date);
 async function water(id) {
   const before = st.plants.find((p) => p.id === id);
+  if (wateredOn(id, today())) { toast('오늘 물 준 기록이 이미 있어요'); return; }
   const act = applyWatered(before, today(), uid);
   await st.db.addRecord(act.record, act.plant);
   await loadAll();
@@ -880,18 +902,21 @@ function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 async function doExport() {
+  const prevBackupAt = await st.db.getSetting('lastBackupAt', null);
   const b = await exportBackup(st.db, { includePhotos: st.settings.backupPhotos !== false, appVersion: APP_VERSION, catalogVersion: catalogData.catalogVersion });
   const name = backupFileName();
   const blob = new Blob([serializeBackup(b)], { type: 'application/json' });
   const file = typeof File === 'function' ? new File([blob], name, { type: 'application/json' }) : null;
   let shared = false;
+  let canceled = false;
   if (file && navigator.canShare?.({ files: [file] }) && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
-    try { await navigator.share({ files: [file] }); shared = true; } catch (e) { if (e?.name === 'AbortError') shared = true; }
+    try { await navigator.share({ files: [file] }); shared = true; } catch (e) { canceled = e?.name === 'AbortError'; }
   }
-  if (!shared) download(blob, name);
+  if (canceled) await st.db.setSetting('lastBackupAt', prevBackupAt); // 저장하지 않고 닫음: 백업한 날을 되돌림
+  else if (!shared) download(blob, name);
   await loadAll();
   render();
-  toast(T.B05);
+  toast(canceled ? '백업 파일을 저장하지 않고 닫았어요' : T.B05);
 }
 async function onImportFile(file) {
   if (!file) return;
@@ -904,12 +929,19 @@ async function onImportFile(file) {
   st.dialog = { parsed };
   openDialog(html`<h2>${T.B06t}</h2><p>${T.B06(parsed.counts)}</p><div class="acts col"><button class="btn btn-primary" data-act="import-merge">${T.B06merge}</button><button class="btn btn-line" data-act="import-replace">${T.B06replace}</button><button class="btn btn-line" data-act="close-overlay">취소</button></div>`);
 }
+/** 합치기로 대표 사진이 바뀌면 옛 사진이 어디에도 쓰이지 않은 채 남아 공간을 차지하므로 지움 */
+async function dropUnusedPhotos() {
+  const used = new Set((await st.db.getAll('plants')).map((p) => p.photoId));
+  for (const id of await st.db.keys('photos')) if (!used.has(id)) await st.db.delete('photos', id);
+}
 async function finishImport(parsed, mode) {
   try {
     // 가져온 사진은 모두 다시 인코딩해서 저장(보안 S1). 읽을 수 없는 사진은 빼고 식물만 가져옴
     const data = await reencodeBackupPhotos(parsed.data, processPhoto);
     const c = await importBackup(st.db, data, mode);
     closeOverlays();
+    await dropUnusedPhotos();
+    await syncPhotos([]); // 같은 id의 사진이 바뀌었을 수 있어 모두 다시 읽음
     await loadAll();
     render();
     toast(T.B08(c));
@@ -938,7 +970,6 @@ const A = {
     go(arg);
   },
   tab: (arg) => {
-    st.renameTarget = arg === 'catalog' ? st.renameTarget : null;
     if (arg === 'find') { openPicker('new'); return; }
     go({ today: '#/today', plants: '#/plants', catalog: '#/catalog' }[arg]);
   },
@@ -966,8 +997,7 @@ const A = {
       st.find = { items: [{ ...out, url: URL.createObjectURL(out.main) }], organs: ['auto'], sel: 0, loading: false, outcome: null, forPlantId: id };
       go('#/find');
     } else {
-      st.pendingFor = id;
-      openPicker('new');
+      openPicker('new', id);
     }
   },
   'add-photo': () => openPicker('add'),
@@ -984,7 +1014,7 @@ const A = {
     confirmDialog(k.t, k.p, k.yes, k.no, () => register({ catalogId: id, nameStatus: 'confirmed' }, { withPhoto: true }));
   },
   'reg-sci': (i) => regCandidate(+i, (c) => ({ scientificName: c.sci, nameStatus: 'not_in_catalog', koName: c.ko?.name || null, commonNameRef: c.commonNames[0] || null })),
-  'reg-catalog': (id) => register({ catalogId: id, nameStatus: 'confirmed' }, { withPhoto: false }),
+  'reg-catalog': (id) => register({ catalogId: id, nameStatus: 'confirmed' }, { withPhoto: st.carryPhoto }),
   'choose-catalog': (id) => register({ catalogId: id, nameStatus: 'confirmed' }, { withPhoto: false }),
   'register-unknown': () => register({ nameStatus: 'unknown' }, { withPhoto: false }),
   'register-unknown-photo': () => {
@@ -995,8 +1025,16 @@ const A = {
     const r = route();
     if (r.name === 'plant') st.renameTarget = r.arg;
     else if (st.find.forPlantId) st.renameTarget = st.find.forPlantId;
+    else st.carryPhoto = r.name === 'find' && st.find.items.length > 0;
     go('#/catalog');
     setTimeout(() => $('#catSearch')?.focus(), 50);
+  },
+  'rename-plant': (id) => {
+    closeOverlays();
+    st.renameTarget = id;
+    st.catQ = '';
+    st.catF = 'all';
+    go('#/catalog');
   },
   filter: (k) => { st.catF = k; $('#catList').innerHTML = String(catalogItems()); for (const b of document.querySelectorAll('.filters button')) { const on = b.dataset.arg === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); } },
   water: (id) => water(id),
@@ -1017,14 +1055,21 @@ const A = {
     const note = $('#recMemo').value.slice(0, 300);
     if (!isYmd(date) || date > today()) { $('#recWarn').classList.add('on'); return; }
     const p = st.plants.find((x) => x.id === st.rec.plantId);
-    await st.db.addRecord({ id: uid(), plantId: p.id, type: st.rec.type, date, note }, st.rec.type === 'water' ? { ...p, water: { ...p.water, snoozeUntil: null } } : null);
+    // 같은 날 물 기록은 하나만: 이미 있으면 메모만 더함
+    const same = st.rec.type === 'water' ? wateredOn(p.id, date) : null;
+    const rec = same ? { ...same, note: note || same.note } : { id: uid(), plantId: p.id, type: st.rec.type, date, note };
+    await st.db.addRecord(rec, st.rec.type === 'water' ? { ...p, water: { ...p.water, snoozeUntil: null } } : null);
     closeOverlays();
     await loadAll();
     render();
     toast(T.W10done);
   },
   'del-record': (id) => confirmDialog('이 기록을 지울까요?', '물 확인 날짜가 다시 계산돼요.', '지우기', '취소', async () => {
-    await st.db.deleteRecord(id);
+    // '아직 젖어 있어요'를 지우면 그 기록이 미룬 날짜도 취소
+    const rec = Object.values(st.records).flat().find((x) => x.id === id);
+    const p = rec?.type === 'check_wet' ? st.plants.find((x) => x.id === rec.plantId) : null;
+    const undoSnooze = p?.water?.snoozeUntil && p.water.snoozeUntil === addDays(rec.date, SNOOZE_DAYS);
+    await st.db.deleteRecord(id, undoSnooze ? { ...p, water: { ...p.water, snoozeUntil: null } } : null);
     closeOverlays();
     await loadAll();
     render();
@@ -1168,7 +1213,13 @@ export async function start({ preview = false } = {}) {
   document.addEventListener('contextmenu', (e) => { const card = e.target.closest('.cand'); if (card) { e.preventDefault(); card.classList.add('show-pct'); } });
 
   addEventListener('popstate', onPopState);
-  addEventListener('hashchange', () => { hideOverlays(); st.allRecs = null; render(); scrollTo(0, 0); });
+  addEventListener('hashchange', () => { 
+    hideOverlays();
+    st.allRecs = null;
+    if (route().name !== 'catalog') { st.renameTarget = null; st.carryPhoto = false; } // 도감을 벗어나면 이름 정하기를 그만둔 것
+    render();
+    scrollTo(0, 0);
+  });
   addEventListener('scroll', markScrolled, { passive: true });
   addEventListener('resize', syncDockPadding);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });

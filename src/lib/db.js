@@ -71,6 +71,7 @@ function wrap(d, now) {
     tx,
     get: (store, key) => one(store, 'readonly', (s) => s.get(key)),
     getAll: (store) => one(store, 'readonly', (s) => s.getAll()),
+    keys: (store) => one(store, 'readonly', (s) => s.getAllKeys()),
     put: (store, value) => one(store, 'readwrite', (s) => s.put(value)),
     delete: (store, key) => one(store, 'readwrite', (s) => s.delete(key)),
     recordsFor: (plantId) => one('records', 'readonly', (s) => s.index('plantId').getAll(plantId)),

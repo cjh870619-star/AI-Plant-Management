@@ -5,7 +5,7 @@ const enc = new TextEncoder();
 export const REPEATS = { daily: 'FREQ=DAILY', every2: 'FREQ=DAILY;INTERVAL=2', monThu: 'FREQ=WEEKLY;BYDAY=MO,TH' };
 
 export function escapeText(s) {
-  return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 }
 
 /** 75옥텟 접기. 글자(UTF-8 코드포인트) 중간에서 자르지 않음. 이어지는 줄은 공백 1칸으로 시작. */

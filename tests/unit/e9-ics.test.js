@@ -73,7 +73,7 @@ describe('E9 V2 줄 접기·한글', () => {
     expect(folded.replace(/\r\n /g, '')).toBe(src);
   });
   it('쉼표·세미콜론·역슬래시·줄바꿈 이스케이프', () => {
-    expect(escapeText('a,b;c\\d\ne')).toBe('a\\,b\;c\\\\d\\ne');
+    expect(escapeText('a,b;c\\d\ne')).toBe('a\\,b\\;c\\\\d\\ne');
   });
 });
 
