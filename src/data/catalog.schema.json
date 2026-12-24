@@ -70,11 +70,11 @@
         "soil": { "type": "object", "required": ["text"], "properties": { "text": { "$ref": "#/$defs/text" } } },
         "repot": {
           "type": "object", "required": ["text"],
-          "properties": { "text": { "$ref": "#/$defs/text" }, "intervalYears": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0 } } }
+          "properties": { "text": { "$ref": "#/$defs/text" }, "intervalYears": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 1 } }, "months": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "integer", "minimum": 1, "maximum": 12 } } }
         },
         "fertilizer": {
           "type": "object", "required": ["text"],
-          "properties": { "text": { "$ref": "#/$defs/text" }, "months": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 12 } } }
+          "properties": { "text": { "$ref": "#/$defs/text" }, "months": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "integer", "minimum": 1, "maximum": 12 } }, "intervalDays": { "type": "integer", "minimum": 7, "maximum": 366 } }
         },
         "toxicity": {
           "type": "object", "required": ["pets", "humans", "text"],
