@@ -24,7 +24,7 @@ const valid = {
   '동의어 빈 배열': mut((d, p) => { p.synonyms = []; }),
   '잡종 학명': mut((d, p) => { p.scientificName = 'Monstera × testii'; p.id = 'monstera-x-testii'; }),
   '속 동의어 있음': mut((d, p) => { p.genusSynonyms = ['Tornelia']; }),
-  'repot 간격 있음': mut((d, p) => { p.repot = { intervalYears: [1, 2], text: '1~2년마다' }; }),
+  'repot 간격 있음': mut((d, p) => { p.repot = { intervalYears: [1, 2], months: [3, 4, 5], text: '1~2년마다' }; }),
 };
 
 const invalid = {

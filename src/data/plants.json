@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026-12-12",
+  "catalogVersion": "2026-12-24",
   "sourcesIndex": [
     {
       "id": "nongsaro-garden",
@@ -78,6 +78,27 @@
       "publisher": "GBIF",
       "url": "https://www.gbif.org/",
       "license": "학명 상태 대조용(사실)"
+    },
+    {
+      "id": "clemson-hgic",
+      "title": "HGIC 실내식물 안내",
+      "publisher": "Clemson University Cooperative Extension",
+      "url": "https://hgic.clemson.edu/",
+      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀"
+    },
+    {
+      "id": "nybg",
+      "title": "NYBG 실내식물 안내",
+      "publisher": "New York Botanical Garden",
+      "url": "https://libguides.nybg.org/",
+      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀"
+    },
+    {
+      "id": "psu-extension",
+      "title": "PSU 실내식물 안내",
+      "publisher": "Penn State Extension",
+      "url": "https://extension.psu.edu/",
+      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀"
     }
   ],
   "plants": [
@@ -164,6 +185,18 @@
       "soil": {
         "text": "산성~중성 흙. 양질토에 모래를 섞어 물이 잘 빠지게 해요."
       },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
       "fertilizer": {
         "months": [
           3,
@@ -173,7 +206,8 @@
           7,
           8
         ],
-        "text": "봄·여름에 물에 타는 비료를 2주에 한 번 줘요."
+        "intervalDays": 30,
+        "text": "3~8월에 물에 타는 비료를 2주~한 달에 한 번 줘요."
       },
       "toxicity": {
         "pets": "toxic",
@@ -216,12 +250,37 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/11192/monstera-deliciosa-f/details",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/swiss-cheese-plants/how-to-grow-swiss-cheese-plants",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/indoor-plants-transplanting-repotting/",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 독성: 농사로 '식물체 독성' = ASPCA 개·고양이 독성(일치)."
+        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 독성: 농사로 '식물체 독성' = ASPCA 개·고양이 독성(일치). 비료 간격: 농사로 2주, RHS 매달 → 알림은 긴 쪽. 분갈이 햇수: 실내식물 일반 기준(Clemson)."
       }
     },
     {
@@ -310,8 +369,30 @@
       "soil": {
         "text": "물이 잘 빠지는 실내식물용 흙. ※ 원문 값이 토양 정보가 아니어서 일반 권장으로 대체(추정)."
       },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
       "fertilizer": {
-        "text": "비료는 보통으로 필요해요. 자라는 철에 묽은 비료를 가끔 줘요."
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "intervalDays": 30,
+        "text": "4~10월에 묽은 비료를 한 달에 한 번 줘요."
       },
       "toxicity": {
         "pets": "toxic",
@@ -352,10 +433,19 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/epipremnum/growing-guide",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
         "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 토양 칸 값 '포름알데히드'는 토양 정보가 아님 → 삭제 후 일반 권장 문구(추정)로 대체. 독성 칸은 비어 있으나 기능성 정보의 '칼슘옥살레이트, 애완동물 독성'이 ASPCA와 일치."
       }
@@ -445,6 +535,18 @@
       "soil": {
         "text": "다육식물용처럼 물이 아주 잘 빠지는 흙. ※ 원문에 토양 값 없음, 일반 권장(추정)."
       },
+      "repot": {
+        "intervalYears": [
+          5,
+          5
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "좁은 화분을 잘 견뎌요. 5년쯤에 한 번, 봄에 새 흙으로 바꿔 줘요."
+      },
       "fertilizer": {
         "text": "비료가 거의 필요 없어요."
       },
@@ -488,12 +590,28 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "psu-extension",
+          "url": "https://extension.psu.edu/snake-plant-a-forgiving-low-maintenance-houseplant",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/sansevieria/growing-guide",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 학명 'Sansevieria trifasciata' → POWO 현재 학명 Dracaena trifasciata로 정정(이전 학명은 synonyms). 독성 칸 비어 있음 → 기능성 정보(개·고양이 구토·설사)와 ASPCA toxic 대조 후 기입."
+        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 학명 'Sansevieria trifasciata' → POWO 현재 학명 Dracaena trifasciata로 정정(이전 학명은 synonyms). 독성 칸 비어 있음 → 기능성 정보(개·고양이 구토·설사)와 ASPCA toxic 대조 후 기입. 비료: 농사로 \"거의 필요 없음\"과 RHS·PSU \"자라는 철 매달\"이 달라 알림 대상에서 뺌."
       }
     },
     {
@@ -582,8 +700,20 @@
       "soil": {
         "text": "선인장·다육식물용처럼 물이 잘 빠지는 흙을 써요."
       },
+      "repot": {
+        "intervalYears": [
+          5,
+          5
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "좁은 화분을 잘 견뎌요. 5년쯤에 한 번, 봄에 새 흙으로 바꿔 줘요."
+      },
       "fertilizer": {
-        "text": "거의 필요 없어요. ※ 원문 없음, 산세베리아(농사로) 준용(추정)."
+        "text": "거의 필요 없어요(추정)."
       },
       "toxicity": {
         "pets": "toxic",
@@ -624,12 +754,20 @@
             "humidity",
             "fertilizer"
           ]
+        },
+        {
+          "sourceId": "psu-extension",
+          "url": "https://extension.psu.edu/snake-plant-a-forgiving-low-maintenance-houseplant",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "농사로 실내정원용에서 스투키 페이지를 찾지 못함(검색 2회) → NC State Extension으로 대체. 물 주기 일수는 NCSU 원문('여름 약 2주, 겨울 월 1회') 근거, 봄·가을은 기본값 사용. 생육적온·비료는 산세베리아 값 준용(추정). 독성: ASPCA 종 페이지 없음(미수록) → NCSU 근거로 toxic, ASPCA 대조는 미완."
+        "changesFromSource": "농사로 실내정원용에서 스투키 페이지를 찾지 못함(검색 2회) → NC State Extension으로 대체. 물 주기 일수는 NCSU 원문('여름 약 2주, 겨울 월 1회') 근거, 봄·가을은 기본값 사용. 생육적온·비료는 산세베리아 값 준용(추정). 독성: ASPCA 종 페이지 없음(미수록) → NCSU 근거로 toxic, ASPCA 대조는 미완. 비료: 종별 원문 없음, 산세베리아(농사로) 준용(추정). 분갈이: 산세베리아류 공통 안내."
       }
     },
     {
@@ -717,11 +855,24 @@
       "soil": {
         "text": "중성~약산성, 물이 잘 빠지는 흙(양질토+모래)."
       },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
       "fertilizer": {
         "months": [
           4
         ],
-        "text": "거의 필요 없어요. 봄에 1년 한 번 정도."
+        "intervalDays": 330,
+        "text": "거의 필요 없어요. 4월쯤 1년에 한 번이면 돼요."
       },
       "toxicity": {
         "pets": "toxic",
@@ -763,12 +914,28 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/shows-events/rhs-urban-show/houseplant-profiles/houseplants-for-shade",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 독성 '복용시 치명적 독성'은 과장 의심 → ASPCA 안내(ZZ plant는 수산칼슘 식물, 심각도 낮음, 장기 영향 없음)와 대조해 '독성 있음, 대개 가벼운 입 자극'으로 정정. ASPCA에 종 단위 페이지는 없고 뉴스 글에서 속(Zamioculcas spp.) 단위로 확인."
+        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 독성 '복용시 치명적 독성'은 과장 의심 → ASPCA 안내(ZZ plant는 수산칼슘 식물, 심각도 낮음, 장기 영향 없음)와 대조해 '독성 있음, 대개 가벼운 입 자극'으로 정정. ASPCA에 종 단위 페이지는 없고 뉴스 글에서 속(Zamioculcas spp.) 단위로 확인. 분갈이 철(봄): RHS 분갈이 일반 안내."
       }
     },
     {
@@ -856,8 +1023,29 @@
       "soil": {
         "text": "물이 잘 빠지는 흙(양질토+모래). 산성~알칼리성 모두 무난해요."
       },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
       "fertilizer": {
-        "text": "비료는 보통으로 필요해요."
+        "months": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "intervalDays": 30,
+        "text": "3~8월에 묽은 비료를 한 달에 한 번 줘요."
       },
       "toxicity": {
         "pets": "toxic",
@@ -899,10 +1087,28 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/95720/ficus-elastica/details",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/ornamental-figs/growing-guide",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
         "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 '데코라고무나무'(F. elastica 품종) 페이지 값 사용. ASPCA 'Indian Rubber Plant' 페이지의 학명은 Ficus benjamina라 대조에 쓰지 않음. Ficus elastica 종 페이지는 없음 → 'Weeping Fig(Ficus sp.)' 속 단위 페이지로 대조(toxic)."
       }
@@ -987,6 +1193,18 @@
       "soil": {
         "text": "물이 잘 빠지는 흙(양질토+모래)."
       },
+      "repot": {
+        "intervalYears": [
+          2,
+          2
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2년에 한 번이에요."
+      },
       "fertilizer": {
         "months": [
           3,
@@ -996,7 +1214,8 @@
           7,
           8
         ],
-        "text": "봄·여름에 물에 타는 비료를 2주에 한 번 줘요."
+        "intervalDays": 14,
+        "text": "3~8월에 물에 타는 비료를 2주에 한 번 줘요."
       },
       "toxicity": {
         "pets": "toxic",
@@ -1038,10 +1257,18 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/ornamental-figs/growing-guide",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
         "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 관리수준은 농사로 '초보자'이나 관리요구도 '필요함'을 반영해 difficulty=medium(판단). 농사로 독성 '강함(식물체 전체에 독)'은 근거 불명 → ASPCA 속 단위(Ficus sp.: 효소·소랄렌, 자극) 대조로 '자극성 즙' 중심으로 정정. light.text의 '자리 이동 시 잎 떨어짐'은 추정."
       }
@@ -1130,8 +1357,30 @@
       "soil": {
         "text": "물이 잘 빠지는 실내식물용 흙. ※ 원문에 토양 값 없음, 일반 권장(추정)."
       },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
       "fertilizer": {
-        "text": "비료는 보통으로 필요해요."
+        "months": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 14,
+        "text": "3~9월에 절반으로 묽게 탄 비료를 2주에 한 번 줘요."
       },
       "toxicity": {
         "pets": "non_toxic",
@@ -1171,10 +1420,19 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "nybg",
+          "url": "https://libguides.nybg.org/pachira",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
         "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 독성 칸 '해독작용'은 독성 정보가 아님(항목 어긋남) → 삭제하고 ASPCA(non-toxic)로 대체. 시판 '파키라'에는 Pachira glabra도 섞여 있다는 말이 있으나 확인 못 함(추정) → 동의어에 넣지 않고 속 일치로 처리."
       }
@@ -1263,8 +1521,30 @@
       "soil": {
         "text": "물이 잘 빠지는 실내식물용 흙. ※ 원문에 토양 값 없음, 일반 권장(추정)."
       },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
       "fertilizer": {
-        "text": "비료는 보통으로 필요해요."
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "intervalDays": 60,
+        "text": "4~10월에 두 달에 한 번쯤 줘요. 많이 주면 뿌리가 상해요."
       },
       "toxicity": {
         "pets": "toxic",
@@ -1304,12 +1584,29 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/dracaena/how-to-grow-dracaena",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/indoor-plants-cleaning-fertilizing-containers-light-requirements/",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 독성 항목 없음 → ASPCA(toxic)로 기입. 사람 독성은 출처에서 확인 못 해 unknown."
+        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 독성 항목 없음 → ASPCA(toxic)로 기입. 사람 독성은 출처에서 확인 못 해 unknown. 비료 간격: 실내식물 일반 기준(Clemson 2~3달)."
       }
     },
     {
@@ -1395,8 +1692,29 @@
       "soil": {
         "text": "물이 잘 빠지는 실내식물용 흙. ※ 원문 값이 토양 정보가 아니어서 일반 권장(추정)."
       },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
       "fertilizer": {
-        "text": "비료는 보통으로 필요해요."
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 30,
+        "text": "4~9월에 묽은 비료를 한 달에 한 번 줘요. 겨울에는 쉬어요."
       },
       "toxicity": {
         "pets": "non_toxic",
@@ -1436,10 +1754,35 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/chamaedorea/growing-guide",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/chamaedorea-elegans/",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/indoor-palms/",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
         "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 토양 칸 '포름알데히드, 벤젠, 톨루엔, 트리클로로 에틸렌, 암모니아'는 토양 정보가 아님(공기정화 대상 물질) → 삭제·대체. 독성 칸 비어 있음 → ASPCA non-toxic."
       }
@@ -1527,8 +1870,29 @@
       "soil": {
         "text": "물이 잘 빠지는 실내식물용 흙. 증산이 많아 물에 꽂아 키우기도 해요. ※ 토양 종류는 원문 오류로 일반 권장(추정)."
       },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
       "fertilizer": {
-        "text": "비료를 많이 필요로 해요."
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 14,
+        "text": "비료를 많이 필요로 해요. 4~9월에 묽은 비료를 2주에 한 번 줘요."
       },
       "toxicity": {
         "pets": "non_toxic",
@@ -1569,10 +1933,27 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/types/trees/indoor-palms",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/indoor-palms/",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
         "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 토양 칸이 '증산율이 높기 때문에 수경재배나 지하관수로도…하면'으로 잘린 문장(토양 정보 아님) → 내용은 soil.text에 풀어 쓰고 토양 종류는 추정 표시. 학명: POWO는 2022년 이후 Chrysalidocarpus lutescens를 인정, Dypsis lutescens는 동의어. ASPCA 페이지 학명은 Dypsis lutescens(같은 식물)."
       }
@@ -1656,8 +2037,29 @@
       "soil": {
         "text": "물이 잘 빠지는 실내식물용 흙. ※ 원문에 토양 값 없음, 일반 권장(추정)."
       },
+      "repot": {
+        "intervalYears": [
+          1,
+          2
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 1~2년에 한 번이에요."
+      },
       "fertilizer": {
-        "text": "비료를 많이 필요로 해요."
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 42,
+        "text": "4~9월에 아주 묽은 비료를 6주에 한 번쯤 줘요."
       },
       "toxicity": {
         "pets": "toxic",
@@ -1697,12 +2099,29 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/peace-lilies/how-to-grow-peace-lilies",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/peace-lily/",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 실내정원용(19717)은 '겉흙 마르면', 농사로 정원식물(204267)은 '생육기 촉촉하게' → 불일치. 실내 화분 기준인 19717 값을 채택. 농사로는 국내 흔한 품종으로 S. patinii를 언급, 시판품은 잡종이 많아 학명은 대표종으로 둠(속 일치로 처리). 독성 '약간 있음' ↔ ASPCA toxic(일치)."
+        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 실내정원용(19717)은 '겉흙 마르면', 농사로 정원식물(204267)은 '생육기 촉촉하게' → 불일치. 실내 화분 기준인 19717 값을 채택. 농사로는 국내 흔한 품종으로 S. patinii를 언급, 시판품은 잡종이 많아 학명은 대표종으로 둠(속 일치로 처리). 독성 '약간 있음' ↔ ASPCA toxic(일치). 비료 간격: Clemson 6~8주, RHS 몇 주마다."
       }
     },
     {
@@ -1789,8 +2208,30 @@
       "soil": {
         "text": "물이 잘 빠지고 공기가 잘 통하는 흙. ※ 원문 값이 토양 정보가 아니어서 일반 권장(추정)."
       },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
       "fertilizer": {
-        "text": "비료는 보통으로 필요해요."
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "intervalDays": 14,
+        "text": "4~10월에 묽은 비료를 2주에 한 번 줘요."
       },
       "toxicity": {
         "pets": "toxic",
@@ -1848,10 +2289,19 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/anthuriums/how-to-grow-anthuriums",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
         "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 토양 칸 '포름알데히드, 자일렌, 암모니아'는 토양 정보가 아님 → 대체. 농사로 정원식물(204268)은 '5~9월 매일 물·분무, 가을·겨울 약간 건조'로 실내정원용(4계절 겉흙 마르면)과 불일치 → 가정 화분 기준인 실내정원용 채택. 독성: ASPCA 종 페이지는 근연종 A. scherzeranum만 있고, ASPCA 뉴스는 Anthurium spp.를 수산칼슘 독성 식물로 분류 → 속 단위 대조(toxic)."
       }
@@ -1942,8 +2392,29 @@
       "soil": {
         "text": "물이 잘 빠지는 흙. ※ 원문에 토양 값 없음, 일반 권장(추정)."
       },
+      "repot": {
+        "intervalYears": [
+          3,
+          5
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "좁은 화분에서도 여러 해 잘 자라요. 뿌리가 꽉 차면 봄에 조금만 큰 화분으로 옮겨요."
+      },
       "fertilizer": {
-        "text": "비료는 보통으로 필요해요."
+        "months": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "intervalDays": 14,
+        "text": "3~8월에 묽은 비료를 2주에 한 번 가볍게 줘요."
       },
       "toxicity": {
         "pets": "non_toxic",
@@ -1991,12 +2462,29 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hoya/how-to-grow",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/container-gardening/how-to-repot-a-plant",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 상세 화면엔 학명이 없어 농사로 샘플 API 화면(학명 Hoya carnosa)으로 확인. 독성 항목 없음 → ASPCA non-toxic. cautions의 꽃대 문구는 일반 원예 상식(추정)."
+        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 상세 화면엔 학명이 없어 농사로 샘플 API 화면(학명 Hoya carnosa)으로 확인. 독성 항목 없음 → ASPCA non-toxic. cautions의 꽃대 문구는 일반 원예 상식(추정). 분갈이 햇수: RHS 분갈이 일반 안내(3~5년)."
       }
     },
     {
@@ -2081,6 +2569,11 @@
           2,
           2
         ],
+        "months": [
+          3,
+          4,
+          5
+        ],
         "text": "빨리 자라요. 봄마다 뿌리를 보고 보통 2년에 한 번 옮겨 심어요."
       },
       "fertilizer": {
@@ -2092,6 +2585,7 @@
           8,
           9
         ],
+        "intervalDays": 45,
         "text": "4~9월에 한두 달에 한 번 묽은 비료를 줘요. 너무 많이 주지 않아요."
       },
       "toxicity": {
@@ -2138,7 +2632,7 @@
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
         "changesFromSource": "농사로 실내정원용에서 필레아를 찾지 못함 → RHS·NC State Extension으로 대체. 물 주기 일수 기본값 사용. 생육 온도 범위(15~25)는 추정, 최저 10℃는 RHS. 독성: ASPCA에 이 종 페이지 없음(같은 속 Pilea cadieri만 무독성으로 수록) → 근연종 값을 옮기지 않고 'unknown'. NCSU는 'pet friendly'로 표기(참고)."
       }
@@ -2225,8 +2719,29 @@
       "soil": {
         "text": "물이 잘 빠지는 실내식물용 흙. ※ 원문에 토양 값 없음, 일반 권장(추정)."
       },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
       "fertilizer": {
-        "text": "비료는 보통으로 필요해요."
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 30,
+        "text": "4~9월에 묽은 비료를 한 달에 한 번 줘요. 10~3월에는 주지 않아요."
       },
       "toxicity": {
         "pets": "non_toxic",
@@ -2267,12 +2782,29 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/calathea/how-to-grow-calatheas",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/indoor-plants-transplanting-repotting/",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 후보 '칼라테아'는 농사로에 있는 '칼라데아 마코야나'(학명 Calathea makoyana)로 확정. POWO는 Calathea makoyana를 Goeppertia makoyana의 동의어로 처리 → 현재 학명으로 정정. Goeppertia makoyana 명명자는 직접 확인 못 해 비움. 농사로 독성 'N/A' → ASPCA 'Calathea spp.' 무독성(속 단위)으로 대조. cautions의 잎 끝 마름 문구는 일반 원예 상식(추정)."
+        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 후보 '칼라테아'는 농사로에 있는 '칼라데아 마코야나'(학명 Calathea makoyana)로 확정. POWO는 Calathea makoyana를 Goeppertia makoyana의 동의어로 처리 → 현재 학명으로 정정. Goeppertia makoyana 명명자는 직접 확인 못 해 비움. 농사로 독성 'N/A' → ASPCA 'Calathea spp.' 무독성(속 단위)으로 대조. cautions의 잎 끝 마름 문구는 일반 원예 상식(추정). 분갈이 햇수: 실내식물 일반 기준(Clemson)."
       }
     },
     {
@@ -2359,8 +2891,28 @@
       "soil": {
         "text": "물이 잘 빠지는 실내식물용 흙. ※ 원문에 토양 값 없음, 일반 권장(추정)."
       },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
       "fertilizer": {
-        "text": "비료는 보통으로 필요해요."
+        "months": [
+          4,
+          5,
+          6,
+          9,
+          10
+        ],
+        "intervalDays": 30,
+        "text": "봄과 가을에 한 달에 한 번 줘요. 한여름과 겨울에는 쉬어요."
       },
       "toxicity": {
         "pets": "toxic",
@@ -2400,12 +2952,29 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/growing-english-ivy-indoors/",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/indoor-plants-transplanting-repotting/",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 독성 항목 없음 → ASPCA(toxic)로 기입. 사람 'caution'은 ASPCA·농사로가 아닌 판단(추정): 사포닌 식물이므로 주의 표시."
+        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 독성 항목 없음 → ASPCA(toxic)로 기입. 사람 'caution'은 ASPCA·농사로가 아닌 판단(추정): 사포닌 식물이므로 주의 표시. 분갈이 햇수: 실내식물 일반 기준(Clemson)."
       }
     },
     {
@@ -2495,8 +3064,30 @@
       "soil": {
         "text": "산성~중성 흙. 양질토에 모래를 섞어 써요."
       },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
       "fertilizer": {
-        "text": "비료를 많이 필요로 해요."
+        "months": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 30,
+        "text": "3~9월에 묽은 비료를 한 달에 한 번 줘요."
       },
       "toxicity": {
         "pets": "toxic",
@@ -2547,12 +3138,37 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/dieffenbachia/",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/31781/dieffenbachia-seguine/details",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/indoor-plants-transplanting-repotting/",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로는 품종별 페이지('마리안느', '트로픽스노우')만 있어 '마리안느' 값을 대표로 사용, 두 페이지 관리값은 같음. 독성 표기가 품종별로 '있음'/'강함'으로 다름 → ASPCA toxic 및 트로픽스노우 설명(혀·성대 마비)을 근거로 사람도 toxic. 시판 품종의 종 소속(D. seguine)은 추정."
+        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로는 품종별 페이지('마리안느', '트로픽스노우')만 있어 '마리안느' 값을 대표로 사용, 두 페이지 관리값은 같음. 독성 표기가 품종별로 '있음'/'강함'으로 다름 → ASPCA toxic 및 트로픽스노우 설명(혀·성대 마비)을 근거로 사람도 toxic. 시판 품종의 종 소속(D. seguine)은 추정. 분갈이 햇수: 실내식물 일반 기준(Clemson)."
       }
     },
     {
@@ -2642,6 +3258,18 @@
       "soil": {
         "text": "물이 잘 빠지는 흙. ※ 원문에 토양 값 없음, 일반 권장(추정)."
       },
+      "repot": {
+        "intervalYears": [
+          3,
+          5
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 3~5년에 한 번이에요."
+      },
       "fertilizer": {
         "text": "비료는 보통으로 필요해요."
       },
@@ -2683,12 +3311,20 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/container-gardening/how-to-repot-a-plant",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 기능성 정보의 'Cupressus macrocarpa' → POWO 현재 학명 Hesperocyparis macrocarpa로 정정(이전 학명은 synonyms). 독성: 농사로 항목 없음, ASPCA 검색에서 미수록 → unknown(미확인)."
+        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 기능성 정보의 'Cupressus macrocarpa' → POWO 현재 학명 Hesperocyparis macrocarpa로 정정(이전 학명은 synonyms). 독성: 농사로 항목 없음, ASPCA 검색에서 미수록 → unknown(미확인). 비료 시기: 믿을 만한 자료를 찾지 못해 알림 대상에서 뺌. 분갈이: 화분 나무 일반 안내(RHS)."
       }
     },
     {
@@ -2773,8 +3409,25 @@
       "soil": {
         "text": "물이 아주 잘 빠지는 흙. 흙 기반 상토에 굵은 모래(마사)를 4분의 1쯤 섞어요."
       },
+      "repot": {
+        "intervalYears": [
+          3,
+          5
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 3~5년에 한 번이에요."
+      },
       "fertilizer": {
-        "text": "비료는 많이 필요하지 않아요(추정)."
+        "months": [
+          5,
+          6
+        ],
+        "intervalDays": 300,
+        "text": "많이 필요하지 않아요. 같은 화분에서 1년 넘게 자랐으면 5~6월에 한 번 줘요."
       },
       "toxicity": {
         "pets": "non_toxic",
@@ -2790,12 +3443,13 @@
         {
           "sourceId": "rhs",
           "url": "https://www.rhs.org.uk/herbs/rosemary/grow-your-own",
-          "checkedAt": "2026-12-12",
+          "checkedAt": "2026-12-24",
           "fields": [
             "light",
             "water",
             "temperature",
-            "soil"
+            "soil",
+            "fertilizer"
           ]
         },
         {
@@ -2834,12 +3488,20 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/container-gardening/how-to-repot-a-plant",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "농사로 실내정원용에 로즈마리 없음 → RHS·NC State Extension·농사로 옥상허브정원(-5℃ 이하 보온 필요)으로 대체. 물 code와 일수는 원문에 계절별 구분이 없어 판단·기본값(추정). RHS는 다 자란 포기 -8℃까지 견딘다고 함 → 화분 기준으로 더 보수적인 농사로 -5℃ 채택. 사람 non_toxic은 요리용 허브라는 일반 사실에 근거(판단). 학명: Rosmarinus officinalis → Salvia rosmarinus(POWO)."
+        "changesFromSource": "농사로 실내정원용에 로즈마리 없음 → RHS·NC State Extension·농사로 옥상허브정원(-5℃ 이하 보온 필요)으로 대체. 물 code와 일수는 원문에 계절별 구분이 없어 판단·기본값(추정). RHS는 다 자란 포기 -8℃까지 견딘다고 함 → 화분 기준으로 더 보수적인 농사로 -5℃ 채택. 사람 non_toxic은 요리용 허브라는 일반 사실에 근거(판단). 학명: Rosmarinus officinalis → Salvia rosmarinus(POWO). 분갈이 햇수: RHS 분갈이 일반 안내."
       }
     },
     {
@@ -2922,8 +3584,29 @@
       "soil": {
         "text": "물 빠짐이 아주 좋은 다육식물용 흙."
       },
+      "repot": {
+        "intervalYears": [
+          3,
+          5
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 3~5년에 한 번이에요."
+      },
       "fertilizer": {
-        "text": "거의 필요 없어요(추정)."
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 30,
+        "text": "4~9월에 다육식물용 비료를 한 달에 한 번 줘요. 겨울에는 쉬어요."
       },
       "toxicity": {
         "pets": "non_toxic",
@@ -2963,12 +3646,29 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/types/cacti-succulents/houseplants/growing-guide",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/container-gardening/how-to-repot-a-plant",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "농사로 실내정원용에 에케베리아 없음 → 농사로 '건조형 실내정원의 실제'(다육식물 일반·에케베리아 속 겨울 최저 5℃ 그룹에 '엘레강스' 포함)로 대체. 물 주기 일수 기본값(mostly_dry) 사용, 원문은 '휴면기 물 절반' 등 상대 기준만 있음. optimal 5~30은 '대부분의 다육식물' 값(속 일반값, 종 고유값 아님). 엘레강스가 여름형/겨울형 중 어디인지 원문에서 확인 못 함(미확인). [2026-12-12 정정] 농사로 PS04109 '계절별 생육특성'(흰 가루가 생기는 에케베리아 대부분 가을~봄 성장·여름 휴면, 여름 물주기를 아낌)을 근거로 여름 intervalDays [14,21]→[21,30], 여름·겨울 text와 cautions를 간격에 맞게 고침(품질검수 '중' 지적, PM 결정)."
+        "changesFromSource": "농사로 실내정원용에 에케베리아 없음 → 농사로 '건조형 실내정원의 실제'(다육식물 일반·에케베리아 속 겨울 최저 5℃ 그룹에 '엘레강스' 포함)로 대체. 물 주기 일수 기본값(mostly_dry) 사용, 원문은 '휴면기 물 절반' 등 상대 기준만 있음. optimal 5~30은 '대부분의 다육식물' 값(속 일반값, 종 고유값 아님). 엘레강스가 여름형/겨울형 중 어디인지 원문에서 확인 못 함(미확인). [2026-12-12 정정] 농사로 PS04109 '계절별 생육특성'(흰 가루가 생기는 에케베리아 대부분 가을~봄 성장·여름 휴면, 여름 물주기를 아낌)을 근거로 여름 intervalDays [14,21]→[21,30], 여름·겨울 text와 cautions를 간격에 맞게 고침(품질검수 '중' 지적, PM 결정). 분갈이 햇수: RHS 분갈이 일반 안내."
       }
     },
     {
@@ -3051,8 +3751,29 @@
       "soil": {
         "text": "물이 아주 잘 빠지는 선인장용 흙."
       },
+      "repot": {
+        "intervalYears": [
+          3,
+          5
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 3~5년에 한 번이에요."
+      },
       "fertilizer": {
-        "text": "거의 필요 없어요(추정)."
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 60,
+        "text": "4~9월에 두세 번이면 충분해요. 겨울에는 주지 않아요."
       },
       "toxicity": {
         "pets": "unknown",
@@ -3101,12 +3822,45 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/6253/echinocactus-grusonii/details",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/types/cacti-succulents/houseplants/growing-guide",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/indoor-cacti/",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/container-gardening/how-to-repot-a-plant",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "후보 '선인장'은 국내 흔한 구형 선인장 '금호'로 확정(판단). 농사로 실내정원용에 없음 → 애리조나대 수목원(물 월 1회, 겨울 매우 드물게)·국립수목원 웹진(겨울 건조, 최저 3~5℃)으로 대체. 물 일수: 봄~가을 [30,30]은 원문 근거, 겨울 [45,60]은 '매우 드물게'를 수치화한 추정. winterMin은 더 보수적인 5℃. 학명: Echinocactus grusonii → Kroenleinia grusonii(POWO). 독성: ASPCA 미수록 → unknown. toxicity 출처는 ASPCA 목록에서 미수록을 확인한 기록(값이 아니라 '없음'의 근거)."
+        "changesFromSource": "후보 '선인장'은 국내 흔한 구형 선인장 '금호'로 확정(판단). 농사로 실내정원용에 없음 → 애리조나대 수목원(물 월 1회, 겨울 매우 드물게)·국립수목원 웹진(겨울 건조, 최저 3~5℃)으로 대체. 물 일수: 봄~가을 [30,30]은 원문 근거, 겨울 [45,60]은 '매우 드물게'를 수치화한 추정. winterMin은 더 보수적인 5℃. 학명: Echinocactus grusonii → Kroenleinia grusonii(POWO). 독성: ASPCA 미수록 → unknown. toxicity 출처는 ASPCA 목록에서 미수록을 확인한 기록(값이 아니라 '없음'의 근거). 분갈이 햇수: RHS 분갈이 일반 안내."
       }
     },
     {
@@ -3193,8 +3947,29 @@
       "soil": {
         "text": "물이 잘 빠지는 흙. ※ 원문에 토양 값 없음, 일반 권장(추정)."
       },
+      "repot": {
+        "intervalYears": [
+          1,
+          1
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "겨울을 난 화분은 해마다 봄에 새 흙으로 옮겨 심어요."
+      },
       "fertilizer": {
-        "text": "비료는 보통으로 필요해요."
+        "months": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "intervalDays": 14,
+        "text": "3~8월에 2주에 한 번 줘요. 꽃봉오리가 생기면 꽃 식물용 비료로 바꿔요."
       },
       "toxicity": {
         "pets": "toxic",
@@ -3249,10 +4024,19 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/pelargonium/growing-guide",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
         "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 학명 'Pelargonium hortorum'은 잡종 기호(×)가 빠졌고, POWO는 Pelargonium × hortorum을 Pelargonium × hybridum의 동의어로 처리 → 현재 학명으로 정정. Pelargonium × hybridum의 '인정 학명' 상태는 POWO 본 페이지가 아닌 GBIF(ChecklistBank)에서 확인. 독성 항목 없음 → ASPCA(Pelargonium species, toxic)."
       }
@@ -3340,8 +4124,26 @@
       "soil": {
         "text": "물이 잘 빠지는 다육식물용 흙. ※ 원문 값이 토양 정보가 아니어서 일반 권장(추정)."
       },
+      "repot": {
+        "intervalYears": [
+          1,
+          1
+        ],
+        "months": [
+          4,
+          5
+        ],
+        "text": "꽃이 진 뒤 봄에 한 치수 큰 화분으로 옮겨요."
+      },
       "fertilizer": {
-        "text": "비료는 보통으로 필요해요."
+        "months": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 45,
+        "text": "6~9월에 두세 번이면 충분해요."
       },
       "toxicity": {
         "pets": "toxic",
@@ -3382,12 +4184,37 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/78810/kalanchoe-blossfeldiana/details",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "nybg",
+          "url": "https://libguides.nybg.org/kalanchoe",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/kalanchoe/",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 토양 칸 '포름알데히드, 자일렌'은 토양 정보가 아님 → 대체. 농사로 독성 칸이 영어 문장('All parts of plant are poisonous if ingested')으로 들어가 있음 → 한국어로 다시 쓰고 ASPCA(toxic)와 대조(일치). 사람 'caution'은 농사로 '먹으면 식물 전체가 유독' 문구 근거."
+        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 토양 칸 '포름알데히드, 자일렌'은 토양 정보가 아님 → 대체. 농사로 독성 칸이 영어 문장('All parts of plant are poisonous if ingested')으로 들어가 있음 → 한국어로 다시 쓰고 ASPCA(toxic)와 대조(일치). 사람 'caution'은 농사로 '먹으면 식물 전체가 유독' 문구 근거. 비료 달: RHS(자라는 철 2~3번)와 NYBG(3~5월 쉼)가 겹치는 달."
       }
     },
     {
@@ -3473,8 +4300,28 @@
       "soil": {
         "text": "물이 잘 빠지는 흙. 생산 농가는 피트모스 8 : 펄라이트 2를 써요."
       },
+      "repot": {
+        "intervalYears": [
+          1,
+          1
+        ],
+        "months": [
+          8,
+          9
+        ],
+        "text": "여름잠이 끝나는 8~9월에 새 흙에 심어요. 알뿌리 위쪽은 흙 밖으로 나오게 해요."
+      },
       "fertilizer": {
-        "text": "비료는 보통으로 필요해요."
+        "months": [
+          1,
+          2,
+          3,
+          10,
+          11,
+          12
+        ],
+        "intervalDays": 14,
+        "text": "잎과 꽃이 있는 10~3월에 묽은 비료를 2주에 한 번 줘요. 잎이 지면 쉬어요."
       },
       "toxicity": {
         "pets": "toxic",
@@ -3526,12 +4373,30 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/101163/cyclamen-persicum/details",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "nybg",
+          "url": "https://libguides.nybg.org/cyclamen",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 실내정원용(19707)에 '물주기-여름' 값이 빠져 있음(원문 누락) → 농사로 작목정보(여름 고온기 시듦, 빛가림·환기) 및 휴면 특성을 근거로 mostly_dry 기본값을 넣고 추정 표시. 독성 항목 없음 → ASPCA(toxic). 사람 caution은 판단(추정)."
+        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 실내정원용(19707)에 '물주기-여름' 값이 빠져 있음(원문 누락) → 농사로 작목정보(여름 고온기 시듦, 빛가림·환기) 및 휴면 특성을 근거로 mostly_dry 기본값을 넣고 추정 표시. 독성 항목 없음 → ASPCA(toxic). 사람 caution은 판단(추정). 비료 달: \"자라는 동안\"을 겨울 생육 달로 옮김."
       }
     },
     {
@@ -3617,8 +4482,29 @@
       "soil": {
         "text": "흙 대신 바크(나무껍질)나 수태(이끼)에 심는 경우가 많아요(추정)."
       },
+      "repot": {
+        "intervalYears": [
+          2,
+          2
+        ],
+        "months": [
+          4,
+          5,
+          6
+        ],
+        "text": "꽃이 진 뒤 2년에 한 번, 나무껍질로 된 난 전용 흙을 새로 바꿔 줘요."
+      },
       "fertilizer": {
-        "text": "비료는 보통으로 필요해요."
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 14,
+        "text": "4~9월에 난 전용 비료를 묽게 타서 2주에 한 번 줘요."
       },
       "toxicity": {
         "pets": "non_toxic",
@@ -3669,10 +4555,28 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/phalaenopsis/growing-guide",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/phalaenopsis/",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
         "changesFromSource": "물 주기 일수: 봄~가을은 농사로 영상(국립원예특작과학원 연구사, '보통 주 1~2회') 근거 [4,7], 겨울은 기본값. 농사로 실내정원용 겨울최저 13℃ ↔ 같은 농사로 영상 15℃ 이상 → 더 보수적인 15℃ 채택. 습도도 영상의 60~80% 채택(실내정원용 40~70%와 다름). 농사로 학명 'Phalaenopsis spp.' → 대표 원종 P. amabilis로 두고 시판 잡종은 속 일치로 처리(판단). 주의: POWO에 'Phalaenopsis amabilis Lindl.'(다른 명명자)이 P. aphrodite의 동의어로 올라 있어, 저자명 없는 매칭에서는 P. aphrodite 사진이 이 항목과 속 일치로만 묶임(문제 없음). P. aphrodite를 동의어에 넣지 않음."
       }
@@ -3759,6 +4663,18 @@
       "soil": {
         "text": "물 빠짐이 좋되 가끔 젖어도 괜찮아요. 파란 꽃은 산성 흙, 분홍 꽃은 알칼리 흙에서 나와요."
       },
+      "repot": {
+        "intervalYears": [
+          3,
+          5
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 3~5년에 한 번이에요."
+      },
       "fertilizer": {
         "months": [
           4,
@@ -3767,7 +4683,8 @@
           7,
           8
         ],
-        "text": "자라는 철에 2주에 한 번 액체 비료를 줘요."
+        "intervalDays": 14,
+        "text": "4~8월에 물에 타는 비료를 2주에 한 번 줘요."
       },
       "toxicity": {
         "pets": "toxic",
@@ -3834,12 +4751,20 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/container-gardening/how-to-repot-a-plant",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "농사로 실내정원용에 수국 없음 → 아이오와주립대 확장(화분 수국: 밝은 간접광, 60~65°F, 흙 고르게 촉촉)·미주리대(절대 마르지 않게, 재개화에 35~40°F 6주, 2주마다 비료)·NC State(빛·흙·꽃색·저독성)·농사로 영상(잦은 관수가 과습 원인)으로 대체. ℉→℃ 환산 반올림. 물 일수 기본값 사용. 습도 수치는 출처 없음(추정, NCSU의 흰가루병 언급만 근거). 독성: ASPCA 페이지는 근연종 H. arborescens(시안 배당체, toxic) → 속 단위 대조, NCSU도 H. macrophylla를 저독성 식물로 표시."
+        "changesFromSource": "농사로 실내정원용에 수국 없음 → 아이오와주립대 확장(화분 수국: 밝은 간접광, 60~65°F, 흙 고르게 촉촉)·미주리대(절대 마르지 않게, 재개화에 35~40°F 6주, 2주마다 비료)·NC State(빛·흙·꽃색·저독성)·농사로 영상(잦은 관수가 과습 원인)으로 대체. ℉→℃ 환산 반올림. 물 일수 기본값 사용. 습도 수치는 출처 없음(추정, NCSU의 흰가루병 언급만 근거). 독성: ASPCA 페이지는 근연종 H. arborescens(시안 배당체, toxic) → 속 단위 대조, NCSU도 H. macrophylla를 저독성 식물로 표시. 분갈이 햇수: 화분 관목 일반 안내(RHS)."
       }
     },
     {
@@ -3922,7 +4847,15 @@
         "text": "중성~약산성, 물이 잘 빠지는 흙(양질토+모래)."
       },
       "fertilizer": {
-        "text": "비료는 보통으로 필요해요."
+        "months": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 14,
+        "text": "5~9월에 꽃 식물용 비료를 2주에 한 번 줘요."
       },
       "toxicity": {
         "pets": "toxic",
@@ -3979,12 +4912,28 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/begonias/houseplants",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/begonias/outdoors",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 후보 '베고니아'는 농사로 '꽃베고니아'(학명 Begonia semperflorens)로 확정. POWO는 B. semperflorens를 Begonia cucullata var. cucullata의 동의어로 처리 → 종 수준 현재 학명 Begonia cucullata로 정정. 독성 항목 없음 → ASPCA(Begonia spp., toxic)."
+        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 후보 '베고니아'는 농사로 '꽃베고니아'(학명 Begonia semperflorens)로 확정. POWO는 B. semperflorens를 Begonia cucullata var. cucullata의 동의어로 처리 → 종 수준 현재 학명 Begonia cucullata로 정정. 독성 항목 없음 → ASPCA(Begonia spp., toxic). 분갈이: 한해살이처럼 기르는 경우가 많아 알림 대상에서 뺌."
       }
     },
     {
@@ -4071,8 +5020,29 @@
       "soil": {
         "text": "물이 잘 빠지는 흙. ※ 원문에 토양 값 없음, 일반 권장(추정)."
       },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요. 큰 화분은 꽃이 덜 펴요."
+      },
       "fertilizer": {
-        "text": "비료는 보통으로 필요해요."
+        "months": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "intervalDays": 28,
+        "text": "3~8월에 묽은 비료를 3~4주에 한 번 줘요."
       },
       "toxicity": {
         "pets": "non_toxic",
@@ -4112,10 +5082,19 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/african-violets/growing-guide",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
         "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 학명: 흔히 쓰는 Saintpaulia ionantha는 POWO에서 Streptocarpus ionanthus의 동의어 → 현재 학명으로 두고 이전 학명은 synonyms·genusSynonyms(Saintpaulia)에 넣음. 독성 항목 없음 → ASPCA(Saintpaulia spp., non-toxic)."
       }
@@ -4201,8 +5180,25 @@
       "soil": {
         "text": "물이 잘 빠지는 흙. ※ 원문에 토양 값 없음, 일반 권장(추정)."
       },
+      "repot": {
+        "intervalYears": [
+          1,
+          1
+        ],
+        "months": [
+          5
+        ],
+        "text": "계속 기르려면 4월에 짧게 자르고 5월 초에 새 흙으로 옮겨요."
+      },
       "fertilizer": {
-        "text": "비료는 보통으로 필요해요."
+        "months": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 30,
+        "text": "해를 넘겨 계속 기를 때만 자라는 철(6~9월, 추정)에 한 달에 한 번 줘요."
       },
       "toxicity": {
         "pets": "toxic",
@@ -4243,12 +5239,21 @@
           "fields": [
             "toxicity"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/euphorbia/poinsettia/growing-guide",
+          "checkedAt": "2026-12-24",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-12",
+        "reviewedAt": "2026-12-24",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 독성 칸은 비어 있으나 기능성 정보('흰 즙액이 피부·눈에 염증')와 ASPCA(자극성 즙, 독성은 과대평가된 편)가 일치."
+        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 독성 칸은 비어 있으나 기능성 정보('흰 즙액이 피부·눈에 염증')와 ASPCA(자극성 즙, 독성은 과대평가된 편)가 일치. 비료 달: 5월 분갈이 뒤 자라는 철로 봄(추정, 원문은 \"한 달에 한 번\"만)."
       }
     }
   ]

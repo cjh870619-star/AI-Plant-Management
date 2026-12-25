@@ -134,3 +134,27 @@ html.scrolled .nav { box-shadow: 0 1px 0 var(--line); }
 .step2 .btn { flex: 1; }
 .step2 .btn:disabled { opacity: .4; }
 .step2 + .acts { margin-top: 8px; }
+
+/* 비료·분갈이 때 */
+.caredue { margin: 0 16px; padding: 14px 16px 6px; }
+.caredue .tipline { font-size: 15px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.cd { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.cd:last-child { border-bottom: 0; }
+.cd .who { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; text-align: left; }
+.cd .who .arch { width: 44px; height: 58px; border-radius: 12px; }
+.cd .who .arch.none span { display: none; }
+.cd .n { display: block; font-size: 17px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cd .s { display: block; margin-top: 2px; font-size: 15px; line-height: 1.45; color: var(--ink-2); text-wrap: pretty; }
+.cd .acts, .cp .acts { display: flex; gap: 8px; margin-top: 10px; }
+.cd .acts .btn, .cp .acts .btn { flex: 1; padding: 0 6px; white-space: nowrap; }
+@media (max-width: 359px) { .cp .acts .btn { font-size: 15px; } }
+.caredue .more { width: 100%; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--indigo-text); }
+.careplan { margin: 12px 16px 0; padding: 4px 16px; }
+.cp { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.cp:last-child { border-bottom: 0; }
+.cp > .ic { width: 22px; height: 22px; margin-top: 1px; color: var(--indigo-text); }
+.cp .t { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; font-size: 16px; font-weight: 700; }
+.cp .t span { font-size: 15px; font-weight: 500; color: var(--ink-2); }
+.cp.due .t span { font-weight: 700; color: var(--indigo-text); }
+.cp p { margin-top: 2px; font-size: 15px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.cp .l { font-size: 14px; }

@@ -31,12 +31,19 @@ export function checkCatalog(d) {
       const [a, b] = p.water[s].intervalDays;
       if (a > b) errors.push(`${at}: water.${s}.intervalDays 최소 > 최대`);
     }
+    // 비료·분갈이 때 알림(care.js)에 쓰는 값: 달과 간격은 함께 있어야 하고, 출처가 있어야 함
+    const [fe, re] = [p.fertilizer, p.repot];
+    if (!fe.months !== !fe.intervalDays) errors.push(`${at}: fertilizer의 months와 intervalDays는 함께 있어야 함`);
+    if (re && !re.months !== !re.intervalYears) errors.push(`${at}: repot의 months와 intervalYears는 함께 있어야 함`);
+    if (re?.intervalYears && re.intervalYears[0] > re.intervalYears[1]) errors.push(`${at}: repot.intervalYears 최소 > 최대`);
     const t = p.temperature;
     if (!(t.winterMin <= t.optimalMin && t.optimalMin <= t.optimalMax)) errors.push(`${at}: 온도 순서(winterMin ≤ optimalMin ≤ optimalMax) 아님`);
     if (p.humidity.minPercent !== undefined && p.humidity.maxPercent !== undefined && p.humidity.minPercent > p.humidity.maxPercent) errors.push(`${at}: 습도 최소 > 최대`);
     for (const src of p.sources) if (!sids.includes(src.sourceId)) errors.push(`${at}: sourceId '${src.sourceId}'가 sourcesIndex에 없음`);
     const covered = new Set(p.sources.flatMap((s) => s.fields));
     for (const f of REQUIRED_SOURCED) if (!covered.has(f)) errors.push(`${at}: ${f} 필드의 출처 연결 없음`);
+    if (fe.intervalDays && !covered.has('fertilizer')) errors.push(`${at}: fertilizer 필드의 출처 연결 없음`);
+    if (re?.intervalYears && !covered.has('repot')) errors.push(`${at}: repot 필드의 출처 연결 없음`);
     for (const name of [p.scientificName, ...p.synonyms]) {
       const n = norm(name);
       const owner = normOwner.get(n);

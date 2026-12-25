@@ -4,6 +4,7 @@ import { PLANTNET_API_KEY, PLANTNET_LANG, APP_VERSION } from './config.js';
 import { openDb, requestPersist, storageEstimate } from './lib/db.js';
 import { todayKst, kstDateOf, addDays, diffDays, fmtMonthDay, fmtMonthDayDow, fmtFull, fmtTime, isYmd } from './lib/dates.js';
 import { computeWater, todayList, applyWatered, applyStillWet, seasonOf, SEASON_KO, intervalFor, TEMP_INTERVAL, SNOOZE_DAYS, suggestInterval, withSeasonInterval } from './lib/water.js';
+import { CARE_KINDS, careOfPlant, skipCareUntil } from './lib/care.js';
 import { buildCandidates, norm } from './lib/match.js';
 import { identify, MAX_PHOTOS, ORGANS } from './lib/plantnet.js';
 import { processPhoto, PhotoError } from './lib/photo.js';
@@ -26,6 +27,7 @@ const ORGAN_KO = { auto: '자동', flower: '꽃', leaf: '잎', fruit: '열매' }
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`);
 const $ = (sel) => document.querySelector(sel);
 const IS_ANDROID = /Android/i.test(navigator.userAgent);
+const CARE_SHOWN = 3; // 오늘 화면 비료·분갈이 묶음에서 처음 보이는 식물 수
 const RECENT_RECORDS = 5; // 상세에서 처음 보이는 기록 수
 
 const st = {
@@ -130,6 +132,31 @@ const suggestCard = (p, s, withName = false) => html`<div class="card suggest" d
     <div class="t">${T.C09t(s.days)}</div><p>${T.C09[s.basis](s.now)}</p>
     <div class="acts"><button class="btn btn-primary" data-act="take-suggest" data-arg="${p.id}">${T.C09yes(s.days)}</button><button class="btn btn-line" data-act="keep-cycle" data-arg="${p.id}">${T.C09no}</button></div></div>`;
 
+const careFor = (p, kind) => careOfPlant({ plant: p, records: st.records[p.id], entry: entryOf(p), today: today(), skip: st.settings.careSkip?.[p.id] })[kind];
+const CARE_ICON = { fertilizer: 'i-fert', repot: 'i-pot' };
+const careBtns = (p, kind) => html`<div class="acts"><button class="btn btn-soft" data-act="care-done" data-arg="${kind}:${p.id}">${T.CR[kind].yes}</button><button class="btn btn-line" data-act="care-skip" data-arg="${kind}:${p.id}">${T.CR[kind].no}</button></div>`;
+/** 오늘 화면: 비료·분갈이 때가 된 식물. 많으면 종류마다 몇 개만 먼저 */
+function careToday(plants) {
+  return CARE_KINDS.map((kind) => {
+    const due = plants.filter((p) => careFor(p, kind)?.isDue);
+    if (!due.length) return '';
+    const all = st.allCare === kind;
+    const c = T.CR[kind];
+    return html`<div class="list-h"><h2>${c.h}</h2></div><div class="card caredue" data-testid="care-${kind}"><p class="tipline">${c.tip}</p>
+      ${(all ? due : due.slice(0, CARE_SHOWN)).map((p) => html`<div class="cd" data-plant="${p.id}"><button class="who" data-act="open-plant" data-arg="${p.id}">${plantPic(p)}<span><span class="n">${p.nickname}</span><span class="s">${entryOf(p)[kind].text}</span></span></button>${careBtns(p, kind)}</div>`)}
+      ${due.length > CARE_SHOWN ? html`<button class="more" data-act="more-care" data-arg="${kind}" aria-expanded="${all}">${all ? T.CRless : T.CRmore(due.length - CARE_SHOWN)}</button>` : ''}</div>`;
+  });
+}
+/** 식물 화면: 비료·분갈이 안내와 다음 때 */
+function careSection(p, e) {
+  const rows = CARE_KINDS.filter((kind) => e[kind]).map((kind) => {
+    const c = careFor(p, kind);
+    const when = !c ? '' : c.held ? T.CRheld : c.isDue ? T.CRnow : diffDays(c.next, today()) <= 60 ? T.CRnext(fmtMonthDay(c.next)) : T.CRnext(`${c.next.slice(0, 4) === today().slice(0, 4) ? '' : `${c.next.slice(0, 4)}년 `}${+c.next.slice(5, 7)}월`);
+    return html`<div class="cp ${c?.isDue ? 'due' : ''}" data-testid="plan-${kind}">${icon(CARE_ICON[kind])}<div><div class="t">${T.REC[kind]}${when ? html`<span>${when}</span>` : ''}</div><p>${e[kind].text}</p>${c?.last ? html`<p class="l">${T.CRlast(fmtFull(c.last))}</p>` : ''}${c?.isDue ? careBtns(p, kind) : ''}</div></div>`;
+  });
+  return html`<div class="card careplan">${rows}</div>`;
+}
+
 const recPhoto = (r) => (r.photoId && st.photoIds.has(r.photoId) ? r.photoId : null);
 /** 사진이 있는 기록, 오래된 것부터 */
 const growthOf = (plantId) => (st.records[plantId] || []).filter(recPhoto).reverse();
@@ -202,7 +229,7 @@ V.today = () => {
   </header>
   ${plants.length ? '' : finder}
   ${plants.length ? html`<div class="list-h"><h2>${T.W02}</h2>${list.length ? html`<button class="link" data-act="water-all">${T.W02all}</button>` : ''}</div>` : ''}
-  ${cards}${empty}${sug ? suggestCard(sug.p, sug.s, true) : ''}${upcoming}${plants.length ? finder : ''}${band}`;
+  ${cards}${empty}${careToday(plants)}${sug ? suggestCard(sug.p, sug.s, true) : ''}${upcoming}${plants.length ? finder : ''}${band}`;
 };
 
 V.plants = () => {
@@ -286,6 +313,7 @@ V.plant = (id) => {
     <button class="btn btn-soft" data-act="sheet-cycle" data-arg="${p.id}">바꾸기</button>
   </div>
   ${sug ? suggestCard(p, sug) : ''}
+  ${e ? careSection(p, e) : ''}
   ${p.memo ? html`<p class="memo-box">${p.memo}</p>` : ''}
   ${growthSection(p)}
   <h2 class="section-h">기록</h2>
@@ -454,8 +482,9 @@ V.dex = (id) => {
       <p class="small muted" style="margin-top:8px">${T.C10}</p></div></div>
     <div class="care-row">${icon('i-thermo')}<span class="k">온도</span><span class="v">${e.temperature.optimalMin}~${e.temperature.optimalMax}℃, 겨울에도 ${e.temperature.winterMin}℃ 이상${e.temperature.text ? `. ${e.temperature.text}` : ''}</span></div>
     <div class="care-row">${icon('i-humid')}<span class="k">습도</span><span class="v">${e.humidity.text || ''}</span></div>
-    <div class="care-row">${icon('i-pot')}<span class="k">흙</span><span class="v">${e.soil.text}${e.repot ? ` ${e.repot.text}` : ''}</span></div>
-    <div class="care-row">${icon('i-fert')}<span class="k">비료</span><span class="v">${e.fertilizer.text}${e.fertilizer.months?.length ? ` (${e.fertilizer.months.join('·')}월)` : ''}</span></div>
+    <div class="care-row">${icon('i-pot')}<span class="k">흙</span><span class="v">${e.soil.text}</span></div>
+    ${e.repot ? html`<div class="care-row">${icon('i-pot')}<span class="k">분갈이</span><span class="v">${e.repot.text}</span></div>` : ''}
+    <div class="care-row">${icon('i-fert')}<span class="k">비료</span><span class="v">${e.fertilizer.text}</span></div>
   </div>
   <div class="tox ${toxSafe ? 'safe' : ''}" data-testid="dex-tox"><div class="t">${icon(toxSafe ? 'i-info' : 'i-alert')}${toxTitle}</div><p>${tox.pets === 'unknown' ? T.G04 : tox.text}</p></div>
   ${e.cautions?.length ? html`<div class="card facts" style="padding:12px 16px">${e.cautions.map((c) => html`<p class="small" style="margin:4px 0">${c}</p>`)}</div>` : ''}
@@ -1165,6 +1194,26 @@ const A = {
     await setSetting('cycleKept', { ...st.settings.cycleKept, [id]: { season: s.season, days: s.days } });
     renderKeep();
     toast(T.C09kept);
+  },
+  'more-care': (kind) => { st.allCare = st.allCare === kind ? null : kind; renderKeep(); },
+  'care-done': async (arg) => {
+    const [kind, id] = arg.split(':');
+    const p = st.plants.find((x) => x.id === id);
+    if (!p || !careFor(p, kind)?.isDue) return; // 두 번 눌러도 기록은 하나
+    const rec = { id: uid(), plantId: id, type: kind, date: today(), note: '' };
+    await st.db.addRecord(rec);
+    await loadAll();
+    renderKeep();
+    toast(T.CR[kind].done, async () => { await st.db.deleteRecord(rec.id); await loadAll(); renderKeep(); });
+  },
+  'care-skip': async (arg) => {
+    const [kind, id] = arg.split(':');
+    const p = st.plants.find((x) => x.id === id);
+    if (!p || !careFor(p, kind)?.isDue) return;
+    const before = st.settings.careSkip;
+    await setSetting('careSkip', { ...before, [id]: { ...before?.[id], [kind]: skipCareUntil(kind, entryOf(p), today()) } });
+    renderKeep();
+    toast(T.CR[kind].skipped, async () => { await setSetting('careSkip', before || {}); renderKeep(); });
   },
   'save-record': async () => {
     const date = $('#recDate').value;
