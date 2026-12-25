@@ -28,3 +28,18 @@ export function lookupKo(sci, ix) {
   if (!ix || typeof sci !== 'string') return null;
   return ix.exact.get(norm(sci)) || ix.bySpecies.get(speciesKey(sci)) || null;
 }
+
+const flat = (s) => s.toLowerCase().replace(/\s+/g, '');
+/** 이름(유통명·국명·학명 일부)으로 도감 밖 식물 찾기. skip: 빼야 할 정규화 학명(도감에 있는 식물). 앞이 맞는 것부터 */
+export function searchKo(q, data, skip = new Set()) {
+  const k = typeof q === 'string' ? flat(q) : '';
+  if (!k) return [];
+  const out = [];
+  for (const e of data.entries) {
+    const name = str(e.trade) || str(e.standard);
+    if (!name || [e.sci, ...(e.synonyms || [])].some((s) => skip.has(norm(s)))) continue;
+    const at = Math.min(...[e.trade, e.standard, e.display, e.sci].filter(str).map((s) => flat(s).indexOf(k)).filter((i) => i >= 0), Infinity);
+    if (at !== Infinity) out.push({ name, sci: e.sci, at });
+  }
+  return out.sort((a, b) => a.at - b.at || a.name.length - b.name.length).map(({ name, sci }) => ({ name, sci }));
+}

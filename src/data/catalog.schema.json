@@ -10,9 +10,9 @@
     "sourcesIndex": {
       "type": "array", "minItems": 1,
       "items": {
-        "type": "object", "required": ["id", "title", "publisher", "url", "license"],
+        "type": "object", "required": ["id", "title", "short", "publisher", "url", "license"],
         "properties": {
-          "id": { "type": "string", "minLength": 1 }, "title": { "type": "string", "minLength": 1 },
+          "id": { "type": "string", "minLength": 1 }, "short": { "type": "string", "minLength": 1 }, "title": { "type": "string", "minLength": 1 },
           "publisher": { "type": "string", "minLength": 1 }, "url": { "type": "string", "pattern": "^https://" },
           "license": { "type": "string", "minLength": 1 }
         }
@@ -56,8 +56,8 @@
           "properties": { "level": { "enum": ["low", "medium", "high"] }, "luxMin": { "type": "integer" }, "luxMax": { "type": "integer" }, "text": { "$ref": "#/$defs/text" } }
         },
         "water": {
-          "type": "object", "required": ["spring", "summer", "autumn", "winter"],
-          "properties": { "spring": { "$ref": "#/$defs/season" }, "summer": { "$ref": "#/$defs/season" }, "autumn": { "$ref": "#/$defs/season" }, "winter": { "$ref": "#/$defs/season" } }
+          "type": "object", "required": ["spring", "summer", "autumn", "winter", "statedSeasons"],
+          "properties": { "statedSeasons": { "type": "array", "uniqueItems": true, "items": { "enum": ["spring", "summer", "autumn", "winter"] } }, "spring": { "$ref": "#/$defs/season" }, "summer": { "$ref": "#/$defs/season" }, "autumn": { "$ref": "#/$defs/season" }, "winter": { "$ref": "#/$defs/season" } }
         },
         "temperature": {
           "type": "object", "required": ["optimalMin", "optimalMax", "winterMin"],

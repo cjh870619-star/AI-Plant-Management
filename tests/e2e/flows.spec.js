@@ -132,7 +132,7 @@ test.describe('흐름 ② 오늘 물 줄 식물 확인 → 물 준 기록', () =
   test('앱 열기 → [물 줬어요] 1단계, 다음 날짜 갱신, 되돌리기', async ({ page }) => {
     const p1 = plant({ id: 'p1', nickname: '몬디' });
     const p2 = plant({ id: 'p2', nickname: '스투', catalogId: 'dracaena-angolensis', scientificName: 'Dracaena angolensis' });
-    await seed(page, { plants: [p1, p2], records: [rec('p1', 10), rec('p2', 40)] });
+    await seed(page, { plants: [p1, p2], records: [rec('p1', 13), rec('p2', 40)] });
     await expect(page.locator('.tcard')).toHaveCount(2);
     await expect(page.locator('#badge')).toHaveText('2');
     const card = page.locator('.tcard', { hasText: '몬디' });

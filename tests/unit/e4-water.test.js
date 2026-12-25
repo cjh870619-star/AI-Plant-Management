@@ -5,7 +5,10 @@ import { todayKst, kstDateOf, addDays, diffDays, seasonOf, computeWater, todayLi
 
 const catalog = JSON.parse(readFileSync(new URL('../../src/data/plants.json', import.meta.url), 'utf8')).plants;
 const byId = Object.fromEntries(catalog.map((p) => [p.id, p]));
-const monstera = byId['monstera-deliciosa']; // 봄·여름·가을 keep_moist [3,5], 겨울 surface_dry [7,10]
+// 계산 규칙만 보는 시험이라 도감 값이 바뀌어도 흔들리지 않게 주기를 고정한 표본을 씀
+const warm = { code: 'keep_moist', intervalDays: [3, 5], text: 'x' };
+const monstera = { ...byId['monstera-deliciosa'], water: { spring: warm, summer: warm, autumn: warm, winter: { code: 'surface_dry', intervalDays: [7, 10], text: 'x' } } };
+byId['monstera-deliciosa'] = monstera;
 
 const P = (over = {}) => ({
   id: 'p1', nickname: '몬디', catalogId: 'monstera-deliciosa', nameStatus: 'confirmed',

@@ -74,7 +74,7 @@ test('물 줬어요를 같은 날 두 번 눌러도 기록은 하나', async ({ 
 });
 
 test("'아직 젖어 있어요' 기록을 지우면 미룬 날짜도 취소", async ({ page }) => {
-  await seed(page, { plants: [plant({ id: 'p1' })], records: [rec('p1', 10)] });
+  await seed(page, { plants: [plant({ id: 'p1' })], records: [rec('p1', 13)] });
   await page.locator('.tcard').getByRole('button', { name: '아직 젖어 있어요' }).click();
   await expect(page.locator('.tcard')).toHaveCount(0);
   await page.goto(APP + '#/plant/p1');

@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 import { APP, seed, plant, rec, readStore, kstToday, expectInFirstScreen } from './helpers.js';
 
-const three = () => ({ plants: [plant({ id: 'p1' }), plant({ id: 'p2', nickname: '둘' }), plant({ id: 'p3', nickname: '셋' })], records: [rec('p1', 10), rec('p2', 9), rec('p3', 1)] });
+const three = () => ({ plants: [plant({ id: 'p1' }), plant({ id: 'p2', nickname: '둘' }), plant({ id: 'p3', nickname: '셋' })], records: [rec('p1', 14), rec('p2', 13), rec('p3', 1)] });
 
 for (const [w, h] of [[375, 667], [360, 740]]) {
   test.describe(`${w}×${h}`, () => {
