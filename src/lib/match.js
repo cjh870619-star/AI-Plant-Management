@@ -54,6 +54,18 @@ export function matchName(apiName, catalog, { genus } = {}) {
   return { kind: 'none', ids: [] };
 }
 
+/** 이름만 등록해 둔 식물(도감 밖)이 그 뒤 도감에 들어왔는지. 학명이 같은 종이거나, 학명 없이 적은 이름이 도감 이름·별칭과 같을 때만 */
+export function catalogFor(plant, catalog) {
+  if (plant?.nameStatus !== 'not_in_catalog' || plant.catalogId) return null;
+  if (plant.scientificName) {
+    const m = matchName(plant.scientificName, catalog);
+    return m.kind !== 'genus' && m.ids.length === 1 ? catalog.find((e) => e.id === m.ids[0]) : null;
+  }
+  const flat = (s) => s.toLowerCase().replace(/\s+/g, '');
+  const k = typeof plant.koName === 'string' ? flat(plant.koName) : '';
+  return (k && catalog.find((e) => [e.nameKo, ...(e.aliasesKo || [])].some((n) => flat(n) === k))) || null;
+}
+
 export const LEVEL = { high: 0.5, mid: 0.2, hide: 0.05, max: 5, fallback: 3 };
 export const levelOf = (score) => (score >= LEVEL.high ? 'high' : score >= LEVEL.mid ? 'mid' : 'low');
 

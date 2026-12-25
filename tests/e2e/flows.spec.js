@@ -23,7 +23,7 @@ test.describe('흐름 ① 사진으로 이름 찾기 → 후보 → 등록 (시�
     await expect(cards.nth(1)).toContainText('산세베리아 무리');
     await expect(cards.nth(1).locator('.members button')).toHaveText(['산세베리아', '스투키']);
     await expect(cards.nth(2)).toContainText('도감에 없는 식물이에요');
-    await expect(cards.nth(2)).toContainText('Alocasia macrorrhizos');
+    await expect(cards.nth(2)).toContainText('Xanthosoma sagittifolium');
     await c.tap(cards.nth(0).getByRole('button', { name: '이걸로 등록' }), '[이걸로 등록]');
     await expect(page.getByRole('heading', { level: 1, name: '스킨답서스' })).toBeVisible();
     await expectInFirstScreen(page, page.getByTestId('care-summary'));
@@ -122,9 +122,9 @@ test.describe('흐름 ① 사진으로 이름 찾기 → 후보 → 등록 (시�
     await page.locator('.id-btn').click();
     await page.locator('.cand').nth(2).getByRole('button', { name: '이 이름으로 등록' }).click();
     await page.getByRole('button', { name: '등록할게요' }).click();
-    await expect(page.getByRole('heading', { level: 1, name: 'Alocasia macrorrhizos' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Xanthosoma sagittifolium' })).toBeVisible();
     await expect(page.getByText('도감에 없는 식물이에요. 관리법은 직접 적어 두세요.')).toBeVisible();
-    expect((await readStore(page, 'plants'))[0]).toMatchObject({ nameStatus: 'not_in_catalog', commonNameRef: 'Giant taro' });
+    expect((await readStore(page, 'plants'))[0]).toMatchObject({ nameStatus: 'not_in_catalog', commonNameRef: 'Arrowleaf elephant ear' });
   });
 });
 

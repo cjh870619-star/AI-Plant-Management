@@ -265,16 +265,17 @@
   "note": "속 일치가 2개 항목에 걸림(genusSynonyms 공유) — 개발팀 처리 방식 결정 필요"
  },
  {
-  "input": "Ficus benjamina",
+  "input": "Ficus microcarpa",
   "expectedMatch": "genus",
   "expectedIds": [
+   "ficus-benjamina",
    "ficus-elastica",
    "ficus-lyrata"
   ],
-  "note": "속 일치가 2개 항목에 걸림 — 개발팀 처리 방식 결정 필요"
+  "note": "속 일치가 여러 항목에 걸림 — 개발팀 처리 방식 결정 필요"
  },
  {
-  "input": "Alocasia macrorrhizos",
+  "input": "Xanthosoma sagittifolium",
   "expectedMatch": "none",
   "expectedIds": [],
   "note": "도감에 없음"

@@ -13,7 +13,7 @@ const base = () => {
 const mut = (fn) => { const d = base(); fn(d, d.plants[0], d.plants[1]); return d; };
 
 const valid = {
-  '실제 12_plants.json 30종': clone(real),
+  '실제 12_plants.json 50종': clone(real),
   '2종만': base(),
   '1종만': mut((d) => { d.plants = [d.plants[0]]; }),
   '선택 필드 모두 뺌': mut((d, p) => { for (const k of ['aliasesKo', 'nameEn', 'features', 'cautions', 'repot', 'scientificNameAuthorship', 'familyKo']) delete p[k]; }),
@@ -72,9 +72,9 @@ describe('E2 도감 스키마 검사', () => {
       expect(r.errors.length).toBeGreaterThan(0);
     });
   }
-  it('12_plants.json은 30종, 오류 0', () => {
+  it('12_plants.json은 50종, 오류 0', () => {
     const r = checkCatalog(real);
-    expect(real.plants.length).toBe(30);
+    expect(real.plants.length).toBe(50);
     expect(r.errors).toEqual([]);
   });
 });

@@ -5,7 +5,7 @@ import ko from '../../src/data/ko-names.json';
 import { SEASONS } from '../../src/lib/water.js';
 import { SYMPTOMS, CAUSES, SYMPTOM_SOURCES, cluesFor, diagnose } from '../../src/lib/symptoms.js';
 import { searchKo } from '../../src/lib/konames.js';
-import { norm } from '../../src/lib/match.js';
+import { catalogFor, norm } from '../../src/lib/match.js';
 import { installKind } from '../../src/lib/install.js';
 
 const byId = new Map(catalog.plants.map((p) => [p.id, p]));
@@ -56,8 +56,9 @@ describe('이름으로 등록', () => {
   const skip = new Set(catalog.plants.flatMap((p) => [p.scientificName, ...p.synonyms]).map(norm));
   it('도감 밖 식물을 띄어쓰기 상관없이 찾고, 도감에 있는 식물은 뺌', () => {
     expect(searchKo('알로카시아', ko, skip).length).toBeGreaterThan(0);
-    expect(searchKo('올리 브', ko, skip)[0].name).toContain('올리브');
+    expect(searchKo('백 량금', ko, skip)[0].name).toBe('백량금');
     expect(searchKo('몬스테라 델리시오사', ko, skip)).toEqual([]);
+    expect(searchKo('올리브', ko, skip)).toEqual([]);
     for (const o of searchKo('a', ko, skip)) expect(skip.has(norm(o.sci))).toBe(false);
   });
   it('빈 검색어나 없는 이름은 빈 목록', () => {
@@ -74,4 +75,22 @@ describe('홈 화면 추가 안내', () => {
     [{ ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605', touchPoints: 5 }, 'ios'],
     [{ ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605', touchPoints: 0 }, 'other'], [{}, 'other'],
   ])('%o → %s', (env, kind) => expect(installKind(env)).toBe(kind));
+});
+
+describe('이름만 등록한 식물이 도감에 들어왔을 때', () => {
+  const named = (o) => ({ nameStatus: 'not_in_catalog', catalogId: null, scientificName: null, koName: null, ...o });
+  it('학명·옛 학명·변종은 종이 같을 때만, 직접 적은 이름은 도감 이름·별칭과 똑같을 때만', () => {
+    const id = (o) => catalogFor(named(o), catalog.plants)?.id ?? null;
+    expect(id({ scientificName: 'Olea europaea' })).toBe('olea-europaea');
+    expect(id({ scientificName: 'Schefflera arboricola' })).toBe('heptapleurum-arboricola');
+    expect(id({ koName: '알로에베라' })).toBe('aloe-vera');
+    expect(id({ koName: '우리 집 올리브' })).toBe(null);
+    expect(id({ scientificName: 'Alocasia cucullata', koName: '알로카시아' })).toBe(null);
+    expect(id({})).toBe(null);
+  });
+  it('이미 도감과 이어졌거나 이름을 모르는 식물은 제외', () => {
+    expect(catalogFor({ nameStatus: 'confirmed', catalogId: 'aloe-vera', scientificName: 'Aloe vera' }, catalog.plants)).toBe(null);
+    expect(catalogFor({ nameStatus: 'unknown', catalogId: null, scientificName: null }, catalog.plants)).toBe(null);
+    expect(catalogFor(undefined, catalog.plants)).toBe(null);
+  });
 });

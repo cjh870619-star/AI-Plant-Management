@@ -22,6 +22,7 @@ export const T = {
   // N-06: 같은 무리에서 골라 등록할 때 확인(P-04와 같은 단계·버튼)
   K02confirm: { t: '같은 무리 중에서 고른 이름이에요. 이걸로 등록할까요?', p: '같은 무리라도 물 주는 법이 달라요. 나중에 상세 화면에서 이름을 바꿀 수 있어요.', no: '다시 볼게요', yes: '등록할게요' },
   K03: '도감에 없는 식물이에요. 관리법은 직접 적어 두세요.', K03ref: '참고 이름', K03noKo: '한국 이름 없음', K03reg: '이 이름으로 등록', K03none: '도감 사진 없음',
+  K08: '이제 도감에 있는 식물이에요', K08s: (n) => `${n}의 관리법과 물 주는 때를 볼 수 있어요. 기록은 그대로 남아요.`, K08btn: '도감과 연결하기',
   K04: (n) => `같은 식물로 나온 후보 ${n}개를 하나로 묶었어요.`,
   K05reg: '등록', K05set: '정하기', K06: '도감에는 아직 없어요', K06more: '도감 밖 식물', K06s: '이름만 등록해 물 기록을 시작할 수 있어요. 관리법은 나오지 않아요.', K07s: '적은 이름 그대로',
   K05: (a, b) => `판별 이름 ${a}은(는) 도감의 ${b}와(과) 같은 식물이에요.`,
@@ -170,4 +171,7 @@ export const GENUS_KO = {
   Cupressus: '측백나무', Salvia: '살비아', Rosmarinus: '로즈마리', Echeveria: '에케베리아', Kroenleinia: '금호선인장', Echinocactus: '금호선인장',
   Pelargonium: '제라늄', Kalanchoe: '칼랑코에', Cyclamen: '시클라멘', Phalaenopsis: '호접란', Hydrangea: '수국', Begonia: '베고니아',
   Streptocarpus: '스트렙토카르푸스', Saintpaulia: '아프리칸바이올렛', Euphorbia: '유포르비아',
+  Heptapleurum: '홍콩야자', Schefflera: '쉐플레라', Strelitzia: '극락조화', Olea: '올리브', Aloe: '알로에', Peperomia: '페페로미아', Syngonium: '싱고니움',
+  Alocasia: '알로카시아', Philodendron: '필로덴드론', Fittonia: '피토니아', Chlorophytum: '접란', Nephrolepis: '줄고사리', Platycerium: '박쥐란',
+  Crassula: '크라슐라', Curio: '녹영', Senecio: '세네시오', Lavandula: '라벤더', Ocimum: '바질', Gardenia: '치자나무', Aglaonema: '아글라오네마',
 };
