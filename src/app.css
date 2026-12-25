@@ -86,8 +86,8 @@ html.scrolled .nav { box-shadow: 0 1px 0 var(--line); }
 .friend { flex: none; display: block; }
 .empty .friend { margin: 0 auto 10px; }
 .toast.cheer { background: var(--surface); color: var(--ink); border-radius: 22px; padding: 8px 8px 8px 12px; gap: 12px; box-shadow: var(--shadow-2), 0 0 0 1px var(--line); }
-.toast.cheer p b { display: block; font-size:calc(16px*var(--fs)); line-height: 1.35; letter-spacing: -.02em; overflow-wrap: anywhere; }
-.toast.cheer p span { display: block; font-size:calc(14px*var(--fs)); line-height: 1.45; color: var(--ink-2); margin-top: 2px; }
+.toast.cheer p b { display: block; font-size:calc(16px*var(--fs)); line-height: 1.35; letter-spacing: -.02em; overflow-wrap: anywhere; text-wrap: balance; }
+.toast.cheer p span { display: block; text-wrap: balance; font-size:calc(14px*var(--fs)); line-height: 1.45; color: var(--ink-2); margin-top: 2px; }
 .toast.cheer button { color: var(--indigo-text); flex: none; white-space: nowrap; }
 .toast.cheer.on .friend, .all-done .friend { animation: friend-hop .55s .12s ease-out; transform-origin: 50% 95%; }
 .loading .loading-msg .friend { animation: friend-sway 1.2s ease-in-out infinite; transform-origin: 50% 95%; }
