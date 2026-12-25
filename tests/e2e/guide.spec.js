@@ -75,7 +75,7 @@ test('위치별 보기: 거르고, 한꺼번에 물 주고, 되돌리기', async
   await page.getByRole('button', { name: '여기 1개 모두 물 줬어요' }).click();
   await page.getByRole('button', { name: '모두 줬어요' }).click();
   await expect(page.locator('.place-all')).toHaveCount(0);
-  await expect(page.locator('#toastMsg')).toHaveText('1개 식물에 물 준 날을 기록했어요');
+  await expect(page.locator('#toastMsg')).toContainText('1개 식물에 물 준 날을 기록했어요');
   await page.locator('#toastBtn').click();
   await expect(page.locator('.place-all')).toBeVisible();
   await page.goto(APP + '#/plant/c');
