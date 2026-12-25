@@ -139,7 +139,7 @@ test.describe('흐름 ② 오늘 물 줄 식물 확인 → 물 준 기록', () =
     await expect(card).toContainText('일 지남');
     const c = tapCounter(page);
     await c.tap(card.getByRole('button', { name: '물 줬어요' }), '[물 줬어요]');
-    await expect(page.locator('#toast')).toContainText('물 준 날을 기록했어요. 다음 확인은');
+    await expect(page.locator('#toast')).toContainText('몬디, 시원한 한 잔 다음 확인은');
     await expect(page.locator('.tcard')).toHaveCount(1);
     expect(c.n).toBe(1);
     const recs = await readStore(page, 'records');
@@ -152,11 +152,12 @@ test.describe('흐름 ② 오늘 물 줄 식물 확인 → 물 준 기록', () =
   test('[아직 젖어 있어요] → 이틀 뒤, [모두 물 줬어요] → 빈 상태', async ({ page }) => {
     await seed(page, { plants: [plant({ id: 'p1', nickname: '몬디' }), plant({ id: 'p2', nickname: '두번째' })], records: [rec('p1', 10), rec('p2', 10)] });
     await page.locator('.tcard', { hasText: '몬디' }).getByRole('button', { name: '아직 젖어 있어요' }).click();
-    await expect(page.locator('#toast')).toContainText('이틀 뒤에 다시 보여 드릴게요');
+    await expect(page.locator('#toast')).toContainText('이틀 뒤에 다시 볼게요');
     await expect(page.locator('.tcard')).toHaveCount(1);
     await page.getByRole('button', { name: '모두 물 줬어요' }).click();
     await expect(page.locator('#toast')).toContainText('1개 식물에 물 준 날을 기록했어요');
-    await expect(page.getByText('오늘 물 확인 완료')).toBeVisible();
+    await expect(page.getByTestId('all-done')).toContainText('오늘 돌봄 끝');
+    await expect(page.getByTestId('all-done')).toContainText('다음 확인은');
   });
 });
 

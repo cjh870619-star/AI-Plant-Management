@@ -16,6 +16,7 @@ import { SYMPTOMS, SYMPTOM_SOURCES, diagnose } from './lib/symptoms.js';
 import { installKind, isStandalone, INSTALL_SNOOZE_DAYS } from './lib/install.js';
 import KO_NAMES from './data/ko-names.json';
 import { T, eul, CATEGORY_KO, DIFF_KO, FILTERS, GENUS_KO } from './ui/copy.js';
+import { friend } from './ui/friend.js';
 import { SPRITE, artKeyFor } from './ui/sprite.js';
 
 const CAT = catalogData.plants;
@@ -234,8 +235,15 @@ V.today = () => {
     if (next.length) upcoming = html`<div class="list-h"><h2>${T.W08h}</h2></div><div class="card nexts" data-testid="upcoming">${next.map(({ p, w }) => html`<button class="nx" data-act="open-plant" data-arg="${p.id}">${plantPic(p)}<span class="n">${p.nickname}</span><span class="d">${fmtMonthDay(w.due)}</span>${icon('i-next')}</button>`)}</div>`;
   }
   if (!list.length) {
-    if (!plants.length) empty = html`<div class="empty"><div class="h-display">${T.N02t}</div><p>${T.N02}</p><button class="btn btn-soft" data-act="go" data-arg="#/catalog">${icon('i-book')}${T.N02btn}</button>${INSTALL === 'installed' ? html`<p>${T.IN07}</p><button class="btn btn-line" data-act="import">${icon('i-up')}백업 파일 불러오기</button>` : ''}</div>`;
-    else empty = html`<div class="all-done">${icon('i-check')}<span>${T.W08t}</span></div>`;
+    if (!plants.length) empty = html`<div class="empty">${friend('done', 92)}<div class="h-display">${T.N02t}</div><p>${T.N02}</p><button class="btn btn-soft" data-act="go" data-arg="#/catalog">${icon('i-book')}${T.N02btn}</button>${INSTALL === 'installed' ? html`<p>${T.IN07}</p><button class="btn btn-line" data-act="import">${icon('i-up')}백업 파일 불러오기</button>` : ''}</div>`;
+    else {
+      // 오늘 물을 주거나 흙을 확인했으면 '끝', 아무 일도 없던 날이면 '쉬는 날'
+      const checks = plants.flatMap((p) => st.records[p.id] || []).filter((r) => r.type === 'water' || r.type === 'check_wet');
+      const did = checks.some((r) => r.date === today());
+      const month = checks.filter((r) => r.date.slice(0, 7) === today().slice(0, 7)).length;
+      const due = plants.map((p) => waterOf(p).due).sort()[0];
+      empty = html`<div class="all-done" data-testid="all-done">${friend(did ? 'done' : 'rest', 112)}<div><b>${did ? T.CH.done : T.CH.rest}</b>${did && month > 1 ? html`<p>${T.CH.month(month)}</p>` : ''}<p>${T.CH.next(fmtMonthDay(due))}</p></div></div>`;
+    }
   }
   const s = st.settings;
   const band = s.lastBackupAt && Date.now() - Date.parse(s.lastBackupAt) > 30 * 86400000 && (s.lastChangeAt || '') > s.lastBackupAt
@@ -408,7 +416,7 @@ V.find = () => {
   const f = st.find;
   if (!f.items.length) {
     return html`${nav('뒤로', '사진 확인')}
-      <div class="empty" style="margin-top:20px"><div class="h-display">${T.F01t}</div><p>${T.F01s}</p>
+      <div class="empty" style="margin-top:20px">${friend('find', 104)}<div class="h-display">${T.F01t}</div><p>${T.F01s}</p>
       <button class="btn btn-primary" style="margin-top:14px" data-act="find-start">${icon('i-camera')}사진 고르기</button></div>`;
   }
   const sel = Math.min(f.sel, f.items.length - 1);
@@ -444,7 +452,7 @@ function dockFind() {
   return html`<div class="${f.loading ? 'loading' : ''}">
     <div class="notice"><b>${T.F05b}</b> ${T.F05} <button class="link" data-act="go" data-arg="#/settings?about">자세히</button></div>
     <button class="btn btn-primary btn-block id-btn" data-act="identify">${icon('i-search')}${T.F06}</button>
-    <div class="loading-msg" role="status"><span class="spinner"></span>${T.F07}</div>
+    <div class="loading-msg" role="status">${friend('find', 46)}${T.F07}</div>
     ${Number.isInteger(rem) && rem < 50 && !mock ? html`<p class="remain">${T.E05(rem)}</p>` : ''}</div>`;
 }
 
@@ -481,7 +489,7 @@ V.result = () => {
   const f = st.find;
   const head = nav('사진 확인');
   const out = f.outcome;
-  if (!out) return html`${head}<div class="empty"><div class="h-display">${T.F01t}</div><button class="btn btn-primary" style="margin-top:12px" data-act="find-start">${icon('i-camera')}사진 고르기</button></div>`;
+  if (!out) return html`${head}<div class="empty">${friend('find', 104)}<div class="h-display">${T.F01t}</div><button class="btn btn-primary" style="margin-top:12px" data-act="find-start">${icon('i-camera')}사진 고르기</button></div>`;
   if (!out.ok) {
     const e = T.E[out.kind] || T.E.server;
     return html`${head}<section class="card err" data-testid="error-${out.kind}"><div class="em">${icon(e.ic)}</div><h1 class="h-display">${e.t}</h1><p>${e.p}</p>
@@ -755,10 +763,13 @@ function onPopState() {
 }
 
 // ---------------------------------------------------------------- 알림·시트·대화상자
-function toast(msg, undoFn = null) {
+/** cheer를 주면 응원 그림과 제목이 있는 밝은 알림으로 보여 준다: { mood, title } */
+function toast(msg, undoFn = null, cheer = null) {
   clearTimeout(st.toastTimer);
   st.undo = undoFn;
-  $('#toastMsg').textContent = msg;
+  $('#toast').classList.toggle('cheer', !!cheer);
+  $('#toastArt').innerHTML = cheer ? String(friend(cheer.mood, 76)) : '';
+  $('#toastMsg').innerHTML = String(cheer ? html`<b>${cheer.title}</b> <span>${msg}</span>` : html`${msg}`);
   $('#toastBtn').hidden = !undoFn;
   $('#toast').classList.add('on');
   st.toastTimer = setTimeout(() => { $('#toast').classList.remove('on'); st.undo = null; }, 5000);
@@ -1047,11 +1058,11 @@ async function water(id) {
   await loadAll();
   render();
   const w = waterOf(st.plants.find((p) => p.id === id));
-  toast(T.W05(fmtMonthDay(w.due)), async () => {
+  toast(T.CH.next(fmtMonthDay(w.due)), async () => {
     await st.db.deleteRecord(act.record.id, before);
     await loadAll();
     render();
-  });
+  }, { mood: 'water', title: T.CH.water(before.nickname) });
 }
 /** 새로 등록한 식물의 '마지막으로 물 준 날'(며칠 전) */
 async function lastWatered(id, daysAgo) {
@@ -1080,7 +1091,7 @@ async function waterAll(list = dueList().map((x) => x.plant)) {
     for (const d of done) await st.db.deleteRecord(d.act.record.id, d.before);
     await loadAll();
     render();
-  });
+  }, { mood: 'water', title: T.CH.waterAll });
 }
 async function stillWet(id) {
   const before = st.plants.find((p) => p.id === id);
@@ -1092,7 +1103,7 @@ async function stillWet(id) {
     await st.db.deleteRecord(act.record.id, before);
     await loadAll();
     render();
-  });
+  }, { mood: 'wait', title: T.CH.wait });
 }
 
 // ---------------------------------------------------------------- 백업·캘린더
@@ -1349,7 +1360,8 @@ const A = {
     await loadAll();
     await loadPhotos([photoId]);
     renderKeep();
-    toast(photoId ? T.GR07 : T.W10done);
+    if (photoId) toast(T.CH.photoSub, null, { mood: 'photo', title: T.CH.photo });
+    else toast(T.W10done);
   },
   'del-record': (id) => confirmDialog('이 기록을 지울까요?', Object.values(st.records).flat().some((r) => r.id === id && recPhoto(r)) ? '붙인 사진도 함께 지워져요. 되돌릴 수 없어요.' : '물 확인 날짜가 다시 계산돼요.', '지우기', '취소', async () => {
     // '아직 젖어 있어요'를 지우면 그 기록이 미룬 날짜도 취소
@@ -1468,7 +1480,7 @@ const SHELL = html`
     <button class="tab" data-act="tab" data-arg="find" data-tab="find"><span class="tab-ic">${icon('i-find')}</span>${T.G01[2]}</button>
     <button class="tab" data-act="tab" data-arg="catalog" data-tab="catalog"><span class="tab-ic">${icon('i-book')}</span>${T.G01[3]}</button>
   </nav>
-  <div class="toast" id="toast" role="status" aria-live="polite"><p id="toastMsg"></p><button data-act="undo" id="toastBtn">되돌리기</button></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastArt"></span><p id="toastMsg"></p><button data-act="undo" id="toastBtn">되돌리기</button></div>
   <div class="scrim" id="scrim" data-act="close-overlay"></div>
   <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
   <div class="dialog" id="dialog" role="alertdialog" aria-modal="true"></div>
