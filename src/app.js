@@ -11,7 +11,9 @@ import { processPhoto, PhotoError } from './lib/photo.js';
 import { exportBackup, serializeBackup, parseBackup, importBackup, backupFileName, reencodeBackupPhotos, MAX_FILE_CHARS } from './lib/backup.js';
 import { buildIcs } from './lib/ics.js';
 import { html, raw, icon } from './ui/html.js';
-import { buildKoIndex, lookupKo } from './lib/konames.js';
+import { buildKoIndex, lookupKo, searchKo } from './lib/konames.js';
+import { SYMPTOMS, SYMPTOM_SOURCES, diagnose } from './lib/symptoms.js';
+import { installKind, isStandalone, INSTALL_SNOOZE_DAYS } from './lib/install.js';
 import KO_NAMES from './data/ko-names.json';
 import { T, eul, CATEGORY_KO, DIFF_KO, FILTERS, GENUS_KO } from './ui/copy.js';
 import { SPRITE, artKeyFor } from './ui/sprite.js';
@@ -27,6 +29,10 @@ const ORGAN_KO = { auto: '자동', flower: '꽃', leaf: '잎', fruit: '열매' }
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`);
 const $ = (sel) => document.querySelector(sel);
 const IS_ANDROID = /Android/i.test(navigator.userAgent);
+const INSTALL = installKind({ ua: navigator.userAgent, touchPoints: navigator.maxTouchPoints, standalone: isStandalone(window) });
+// 이름으로 등록할 때 도감에 이미 있는 식물은 뺌(도감으로 등록해야 관리법이 붙음)
+const CAT_SCI = new Set(CAT.flatMap((p) => [p.scientificName, ...p.synonyms]).map(norm));
+const KO_SHOWN = 8; // 도감 검색에서 보이는 '이름으로 등록' 수
 const CARE_SHOWN = 3; // 오늘 화면 비료·분갈이 묶음에서 처음 보이는 식물 수
 const RECENT_RECORDS = 5; // 상세에서 처음 보이는 기록 수
 
@@ -39,6 +45,8 @@ const st = {
   carryPhoto: false, // 이름 찾기 결과에서 도감으로 넘어온 경우, 찍은 사진을 새 식물에 붙임
   toastTimer: null, undo: null, sheet: null, dialog: null, cycle: null, rec: null,
   navDepth: 0, allRecs: null,
+  loc: null, // '내 식물'에서 고른 위치
+  installPrompt: null, // 안드로이드 크롬이 주는 설치 창
 };
 
 // ---------------------------------------------------------------- 데이터
@@ -182,6 +190,21 @@ function growthSection(p) {
 // ---------------------------------------------------------------- 화면
 const V = {};
 
+/** 홈 화면 추가 안내. 이미 추가했거나 컴퓨터면 보이지 않음 */
+const canInstall = () => !st.preview && ['ios', 'android', 'inapp'].includes(INSTALL);
+function installCard() {
+  if (!canInstall() || (st.settings.installHideUntil || '') > today()) return '';
+  return html`<div class="card install" data-testid="install"><div class="t">${T.IN01[INSTALL]}</div><p>${T.IN02[INSTALL]}</p>
+    <div class="acts"><button class="btn btn-primary" data-act="install">${st.installPrompt ? T.IN10 : T.IN03}</button><button class="btn btn-line" data-act="install-later">나중에</button></div></div>`;
+}
+function sheetInstall() {
+  const move = INSTALL === 'ios' && st.plants.length > 0;
+  const steps = [...(move ? T.IN04.move : []), ...T.IN04[INSTALL], ...(move ? T.IN04.after : [])];
+  openSheet(html`<div class="grab"></div><h2>${T.IN05[INSTALL]}</h2>${move ? html`<p class="sub">${T.IN06}</p>` : ''}
+    <ol class="steps">${steps.map((x) => html`<li>${x}</li>`)}</ol>
+    <div class="acts">${move ? html`<button class="btn btn-primary btn-block" data-act="export">${icon('i-down')}백업 파일 만들기</button>` : ''}<button class="btn btn-soft btn-block" data-act="close-overlay">닫기</button></div>`);
+}
+
 V.today = () => {
   const list = dueList();
   const plants = activePlants();
@@ -211,7 +234,7 @@ V.today = () => {
     if (next.length) upcoming = html`<div class="list-h"><h2>${T.W08h}</h2></div><div class="card nexts" data-testid="upcoming">${next.map(({ p, w }) => html`<button class="nx" data-act="open-plant" data-arg="${p.id}">${plantPic(p)}<span class="n">${p.nickname}</span><span class="d">${fmtMonthDay(w.due)}</span>${icon('i-next')}</button>`)}</div>`;
   }
   if (!list.length) {
-    if (!plants.length) empty = html`<div class="empty"><div class="h-display">${T.N02t}</div><p>${T.N02}</p><button class="btn btn-soft" data-act="go" data-arg="#/catalog">${icon('i-book')}${T.N02btn}</button></div>`;
+    if (!plants.length) empty = html`<div class="empty"><div class="h-display">${T.N02t}</div><p>${T.N02}</p><button class="btn btn-soft" data-act="go" data-arg="#/catalog">${icon('i-book')}${T.N02btn}</button>${INSTALL === 'installed' ? html`<p>${T.IN07}</p><button class="btn btn-line" data-act="import">${icon('i-up')}백업 파일 불러오기</button>` : ''}</div>`;
     else empty = html`<div class="all-done">${icon('i-check')}<span>${T.W08t}</span></div>`;
   }
   const s = st.settings;
@@ -229,15 +252,27 @@ V.today = () => {
   </header>
   ${plants.length ? '' : finder}
   ${plants.length ? html`<div class="list-h"><h2>${T.W02}</h2>${list.length ? html`<button class="link" data-act="water-all">${T.W02all}</button>` : ''}</div>` : ''}
-  ${cards}${empty}${careToday(plants)}${sug ? suggestCard(sug.p, sug.s, true) : ''}${upcoming}${plants.length ? finder : ''}${band}`;
+  ${cards}${empty}${careToday(plants)}${sug ? suggestCard(sug.p, sug.s, true) : ''}${upcoming}${plants.length ? finder : ''}${band}${installCard()}`;
 };
 
+/** 적어 둔 위치와 그곳의 식물 수. 많은 곳부터 */
+function placesOf(plants) {
+  const n = new Map();
+  for (const p of plants) if (p.location) n.set(p.location, (n.get(p.location) || 0) + 1);
+  return [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
+}
 V.plants = () => {
-  const plants = activePlants();
+  const all = activePlants();
+  const places = placesOf(all);
+  if (!places.some(([l]) => l === st.loc)) st.loc = null;
+  const plants = st.loc ? all.filter((p) => p.location === st.loc) : all;
+  const dry = plants.filter((p) => !wateredOn(p.id, today()));
   return html`
   <header class="page-h"><h1 class="h-display">내 식물</h1>
     <div class="tools"><button class="icon-btn" data-act="go" data-arg="#/add" aria-label="식물 추가">${icon('i-plus')}</button><button class="icon-btn" data-act="go" data-arg="#/settings" aria-label="설정·백업">${icon('i-gear')}</button></div></header>
-  <p class="page-sub">${plants.length ? `${plants.length}개의 식물을 돌보고 있어요` : T.N02sub}</p>
+  <p class="page-sub">${all.length ? `${all.length}개의 식물을 돌보고 있어요` : T.N02sub}</p>
+  ${places.length && all.length > 1 ? html`<div class="filters" role="group" aria-label="위치로 보기" data-testid="places">${[[null, all.length], ...places].map(([l, n]) => html`<button class="${st.loc === l ? 'on' : ''}" aria-pressed="${st.loc === l}" data-act="place" data-arg="${l || ''}">${l || '전체'} ${n}</button>`)}</div>` : ''}
+  ${st.loc && dry.length ? html`<button class="btn btn-soft place-all" data-act="water-place">${icon('i-drop')}${T.PL01(dry.length)}</button>` : ''}
   <div class="grid">
     ${plants.map((p) => {
       const w = waterOf(p);
@@ -247,7 +282,7 @@ V.plants = () => {
         <div class="next">${icon('i-drop')}${w.isDue ? (w.overdueDays ? T.W03due(w.overdueDays) : T.W03today) : `${fmtMonthDay(w.due)} 확인`}</div>
       </button>`;
     })}
-    <button class="tile add" data-act="go" data-arg="#/add"><span class="in">${icon('i-plus')}식물 추가</span></button>
+    ${st.loc ? '' : html`<button class="tile add" data-act="go" data-arg="#/add"><span class="in">${icon('i-plus')}식물 추가</span></button>`}
   </div>`;
 };
 
@@ -265,6 +300,26 @@ function careRows(e, season, full = false) {
   ];
   return html`${rows.map(([ic, k, v]) => html`<div class="care-row">${icon(ic)}<span class="k">${k}</span><span class="v">${v}</span></div>`)}
     ${full ? '' : html`<div class="care-row ${toxWarn ? 'warn' : ''}" data-testid="care-tox">${icon('i-alert')}<span class="k">주의</span><span class="v">${petTox}${humanTox ? html`<span class="tox-h"> ${humanTox}</span>` : ''}</span></div>`}`;
+}
+/** 물 주기의 근거 기관 이름(짧게, 겹치지 않게) */
+const waterSources = (e) => e.sources.filter((s) => s.fields.includes('water'));
+const waterOrgs = (e) => [...new Set(waterSources(e).map((s) => SOURCES.get(s.sourceId).short))];
+const isStated = (e, season) => e.water.statedSeasons.includes(season);
+const basisBtn = (e) => html`<button class="basis" data-act="sheet-basis" data-arg="${e.id}" data-testid="basis"><span><b>${T.BS01}</b> ${T.BS02(waterOrgs(e))}</span>${icon('i-next')}</button>`;
+function sheetBasis(id) {
+  const e = CAT_BY_ID.get(id);
+  if (!e) return;
+  const season = seasonOf(today());
+  const [a, b] = e.water[season].intervalDays;
+  openSheet(html`<div class="grab"></div><h2>${T.BS03}</h2><p class="sub">${e.nameKo}, ${SEASON_KO[season]} 기준</p>
+    <dl class="basis-dl">
+      <dt>물 줄 때</dt><dd>${e.water[season].text}</dd>
+      <dt>확인 간격 ${a === b ? `${a}일` : `${a}~${b}일`} <span class="chip ${isStated(e, season) ? 'c-high' : 'c-mid'}">${isStated(e, season) ? T.BS04 : T.BS05}</span></dt><dd>${isStated(e, season) ? T.BS04s : T.BS05s}</dd>
+    </dl>
+    <h3 class="basis-h">참고한 자료</h3>
+    <ul class="basis-src">${waterSources(e).map((s) => html`<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${SOURCES.get(s.sourceId).short}</a><span>${fmtFull(s.checkedAt)} 확인</span></li>`)}</ul>
+    <p class="sub">${T.BS06}</p>
+    <div class="acts"><button class="btn btn-soft btn-block" data-act="close-overlay">닫기</button></div>`);
 }
 const sourceLine = (e) => {
   const names = [...new Set(e.sources.map((s) => { const src = SOURCES.get(s.sourceId); return src?.publisher === '농촌진흥청' ? `농촌진흥청 ${src.title}` : src?.title.split(' (')[0].split(' / ')[0]; }))].filter(Boolean);
@@ -311,9 +366,11 @@ V.plant = (id) => {
   <div class="card cycle">
     <div><div class="t">${cyc.source === 'temp' ? T.U04t(cyc.days) : T.C01(cyc.days)}</div><div class="s">${cyc.source === 'user' ? T.C02s : cyc.source === 'temp' ? T.U04 : T.C01s(SEASON_KO[season])}</div></div>
     <button class="btn btn-soft" data-act="sheet-cycle" data-arg="${p.id}">바꾸기</button>
+    ${e ? basisBtn(e) : ''}
   </div>
   ${sug ? suggestCard(p, sug) : ''}
   ${e ? careSection(p, e) : ''}
+  <button class="card linkcard" data-act="go" data-arg="#/check/${p.id}">${icon('i-search')}<span><span class="t">${T.SY01}</span><span class="s">${T.SY01s}</span></span>${icon('i-next')}</button>
   ${p.memo ? html`<p class="memo-box">${p.memo}</p>` : ''}
   ${growthSection(p)}
   <h2 class="section-h">기록</h2>
@@ -325,6 +382,26 @@ V.plant = (id) => {
   <div class="row-btns"><button class="btn btn-line" data-act="sheet-record" data-arg="${p.id}">${icon('i-plus')}기록 추가</button>${e ? html`<button class="btn btn-soft" data-act="go" data-arg="#/catalog/${e.id}">관리법 전체 보기</button>` : ''}</div>
   <div class="row-btns"><button class="btn btn-line" data-act="sheet-edit" data-arg="${p.id}">${icon('i-note')}정보 바꾸기</button></div>
   ${e ? html`<p class="src">${sourceLine(e)}</p>` : ''}`;
+};
+
+/** 증상별 안내: 증상을 고르면 물·비료 기록과 견줘 먼저 볼 것부터 */
+V.check = (id, query) => {
+  const p = id ? st.plants.find((x) => x.id === id) : null;
+  if (!p) return html`${nav('뒤로')}<div class="empty"><div class="h-display">식물을 찾을 수 없어요</div></div>`;
+  const d = diagnose(query, { plant: p, records: st.records[p.id], entry: entryOf(p), today: today() });
+  const src = html`<div class="src"><p>${T.SY06}</p><ul class="src-list">${SYMPTOM_SOURCES.map((s) => html`<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.short}, ${s.title}</a> (${s.checkedAt})</li>`)}</ul></div>`;
+  if (!d) {
+    return html`${nav('뒤로', '', '', T.SY01)}
+    <div class="pad"><h1 class="h-display check-h">${T.SY02}</h1><p class="muted check-p">${T.SY02s(p.nickname)}</p></div>
+    <div class="card symptoms">${SYMPTOMS.map((s) => html`<button data-act="go" data-arg="#/check/${p.id}?${s.id}">${s.t}${icon('i-next')}</button>`)}</div>${src}`;
+  }
+  return html`${nav('뒤로', '', '', d.symptom.t)}
+  <div class="pad"><h1 class="h-display check-h">${d.symptom.t}</h1><p class="muted check-p">${T.SY03(p.nickname)}</p></div>
+  ${d.items.map((c) => html`<section class="card cause" data-cause="${c.id}">
+    <h2>${c.t}${c.clue?.strong ? html`<span class="chip c-due">${T.SY04}</span>` : ''}</h2>
+    ${c.clue ? html`<p class="clue">${c.clue.text}</p>` : ''}
+    <dl><dt>확인</dt><dd>${c.check}</dd><dt>할 일</dt><dd>${c.act}</dd></dl></section>`)}
+  <div class="row-btns"><button class="btn btn-primary" data-act="note-symptom" data-arg="${p.id}:${d.symptom.id}">${icon('i-note')}${T.SY05}</button></div>${src}`;
 };
 
 V.find = () => {
@@ -395,7 +472,7 @@ function candCard(c, i) {
   }
   return html`<article class="card cand" data-cand="${i}" data-pct="${pct}">
     <div class="top">${noPhoto()}<div>${chipLevel(c.level)}${pctEl}${c.ko ? html`<div class="name">${c.ko.name}</div><div class="sci">${c.sci}</div>`
-      : html`<div class="name sci" style="font-size:20px;color:var(--ink)">${c.sci}</div><div class="small muted" data-testid="no-ko">${T.K03noKo}</div>${c.commonNames.length ? html`<div class="sci" style="font-style:normal;font-family:var(--sans)">${T.K03ref}: ${c.commonNames[0]}</div>` : ''}`}</div></div>
+      : html`<div class="name sci" style="font-size:calc(20px*var(--fs));color:var(--ink)">${c.sci}</div><div class="small muted" data-testid="no-ko">${T.K03noKo}</div>${c.commonNames.length ? html`<div class="sci" style="font-style:normal;font-family:var(--sans)">${T.K03ref}: ${c.commonNames[0]}</div>` : ''}`}</div></div>
     <div class="note c-low">${T.Pline[c.level]} ${T.K03}</div>${merged}
     <div class="acts" style="grid-template-columns:1fr"><button class="btn btn-line" data-act="reg-sci" data-arg="${i}">${T.K03reg}</button></div></article>`;
 }
@@ -427,7 +504,7 @@ V.result = () => {
 
 V.add = () => html`
   ${nav('내 식물', '', '', T.G02t)}
-  <div class="pad" style="padding-top:8px"><h1 class="h-display" style="font-size:28px">${T.G02t}</h1><p class="muted" style="margin-top:6px;font-size:16px;line-height:1.5">${T.G02}</p></div>
+  <div class="pad" style="padding-top:8px"><h1 class="h-display" style="font-size:calc(28px*var(--fs))">${T.G02t}</h1><p class="muted" style="margin-top:6px;font-size:calc(16px*var(--fs));line-height:1.5">${T.G02}</p></div>
   <button class="card opt main" data-act="find-start"><span class="oi">${icon('i-camera')}</span><span><span class="t" style="display:block">사진으로 이름 찾기</span><span class="s" style="display:block">사진을 고르면 이름 후보를 보여 드려요</span></span>${icon('i-next')}</button>
   <button class="card opt" data-act="go" data-arg="#/catalog"><span class="oi">${icon('i-book')}</span><span><span class="t" style="display:block">도감에서 고르기</span><span class="s" style="display:block">이름을 알면 검색해서 바로 등록해요</span></span>${icon('i-next')}</button>
   <button class="card opt" data-act="register-unknown"><span class="oi">${icon('i-leaf')}</span><span><span class="t" style="display:block">${T.U01t}</span><span class="s" style="display:block">${T.U01s}</span></span>${icon('i-next')}</button>
@@ -446,8 +523,16 @@ function catalogMatches() {
 }
 const catalogItems = () => {
   const items = catalogMatches();
-  if (!items.length) return html`<p class="page-sub" style="padding:20px 4px">찾는 식물이 도감에 없어요. 다른 이름이나 학명으로 찾아보세요.</p>`;
-  return items.map((e) => html`<button class="cat" data-act="go" data-arg="#/catalog/${e.id}">${entryIll(e)}<div><div class="n">${e.nameKo}</div>${e.aliasesKo?.length ? html`<div class="al">${e.aliasesKo.slice(0, 2).join(', ')}</div>` : ''}<div class="sci">${e.scientificName}</div><div class="chips"><span class="chip c-info">${CATEGORY_KO[e.category].replace(/ ?식물$/, '')}</span><span class="chip c-low">키우기 ${DIFF_KO[e.difficulty]}</span>${e.toxicity.pets === 'toxic' ? html`<span class="chip c-danger">반려동물 주의</span>` : ''}</div></div>${icon('i-next')}</button>`);
+  const q = st.catQ.trim();
+  const others = q ? searchKo(q, KO_NAMES, CAT_SCI) : [];
+  const flat = (x) => x.toLowerCase().replace(/\s+/g, '');
+  const exact = items.some((e) => [e.nameKo, ...(e.aliasesKo || [])].some((n) => flat(n) === flat(q))) || others.some((o) => flat(o.name) === flat(q));
+  const label = st.renameTarget ? T.K05set : T.K05reg;
+  return html`${items.map((e) => html`<button class="cat" data-act="go" data-arg="#/catalog/${e.id}">${entryIll(e)}<div><div class="n">${e.nameKo}</div>${e.aliasesKo?.length ? html`<div class="al">${e.aliasesKo.slice(0, 2).join(', ')}</div>` : ''}<div class="sci">${e.scientificName}</div><div class="chips"><span class="chip c-info">${CATEGORY_KO[e.category].replace(/ ?식물$/, '')}</span><span class="chip c-low">키우기 ${DIFF_KO[e.difficulty]}</span>${e.toxicity.pets === 'toxic' ? html`<span class="chip c-danger">반려동물 주의</span>` : ''}</div></div>${icon('i-next')}</button>`)}
+    ${!items.length && !q ? html`<p class="page-sub" style="padding:20px 4px">이 분류의 식물이 없어요.</p>` : ''}
+    ${q && !(items.length && exact && !others.length) ? html`<div class="byname" data-testid="byname"><h2>${items.length ? T.K06more : T.K06}</h2><p>${T.K06s}</p>
+      ${others.slice(0, KO_SHOWN).map((o) => html`<div class="bn"><span><span class="n">${o.name}</span><span class="sci">${o.sci}</span></span><button class="btn btn-soft" data-act="reg-name" data-arg="${o.sci}" aria-label="${o.name} ${label}">${label}</button></div>`)}
+      ${exact ? '' : html`<div class="bn"><span><span class="n">‘${q}’</span><span class="s">${T.K07s}</span></span><button class="btn btn-line" data-act="reg-free" aria-label="‘${q}’ ${label}">${label}</button></div>`}</div>` : ''}`;
 };
 V.catalog = () => html`
   <header class="page-h"><h1 class="h-display">도감</h1></header>
@@ -478,8 +563,8 @@ V.dex = (id) => {
   <div class="card facts">
     <div class="care-row">${icon('i-sun')}<span class="k">빛</span><span class="v">${e.light.text}</span></div>
     <div class="care-row">${icon('i-drop')}<span class="k">물</span><span class="v">${e.water[season].text}</span>
-      <div style="grid-column:2/-1"><div class="seasons">${SEAS.map((s) => html`<div class="${s === season ? 'now' : ''}"><b>${SEASON_KO[s]}</b><span>${e.water[s].intervalDays[0]}~${e.water[s].intervalDays[1]}일</span></div>`)}</div>
-      <p class="small muted" style="margin-top:8px">${T.C10}</p></div></div>
+      <div style="grid-column:2/-1"><div class="seasons">${SEAS.map((s) => html`<div class="${s === season ? 'now' : ''}"><b>${SEASON_KO[s]}</b><span>${e.water[s].intervalDays[0] === e.water[s].intervalDays[1] ? '' : `${e.water[s].intervalDays[0]}~`}${e.water[s].intervalDays[1]}일</span>${isStated(e, s) ? '' : html`<em>${T.BS05}</em>`}</div>`)}</div>
+      <p class="small muted" style="margin-top:8px">${T.C10}</p>${basisBtn(e)}</div></div>
     <div class="care-row">${icon('i-thermo')}<span class="k">온도</span><span class="v">${e.temperature.optimalMin}~${e.temperature.optimalMax}℃, 겨울에도 ${e.temperature.winterMin}℃ 이상${e.temperature.text ? `. ${e.temperature.text}` : ''}</span></div>
     <div class="care-row">${icon('i-humid')}<span class="k">습도</span><span class="v">${e.humidity.text || ''}</span></div>
     <div class="care-row">${icon('i-pot')}<span class="k">흙</span><span class="v">${e.soil.text}</span></div>
@@ -508,7 +593,9 @@ V.settings = () => {
   const demo = mockMode() === 'demo';
   return html`
   ${nav('내 식물', '설정·백업')}
-  <div class="keep">${icon('i-alert')}<span>${T.B03}</span></div>
+  <div class="keep">${icon('i-alert')}<span>${INSTALL === 'ios' ? T.IN09 : T.B03}${canInstall() ? html` <button class="link" data-act="install">${T.IN03}</button>` : ''}</span></div>
+  <p class="set-label">글자 크기</p>
+  <div class="card set-group"><div class="set-row"><div class="seg wide" role="group" aria-label="글자 크기">${Object.entries(T.TS).map(([k, v]) => html`<button class="${textSize() === k ? 'on' : ''}" aria-pressed="${textSize() === k}" data-act="text-size" data-arg="${k}">${v}</button>`)}</div></div></div>
   <p class="set-label">백업</p>
   <div class="card set-group">
     <div class="set-row"><div><div class="k">마지막 백업</div><div class="s" data-testid="last-backup">${last}</div></div></div>
@@ -533,6 +620,7 @@ V.settings = () => {
   <div class="card set-group"><div class="set-row" style="display:block"><div style="display:flex;justify-content:space-between"><span class="k">사용 중</span><span class="muted" id="usage">${st.usageText || '확인 중'}</span></div><div class="meter"><i style="width:${st.usagePct ?? 2}%"></i></div><div class="s" style="margin-top:6px">식물 ${st.plants.filter((p) => !p.archived).length}개, 기록 ${recCount}개, 사진 ${nPhotos}장</div></div></div>
   <p class="set-label">출처·정보</p>
   <div class="card set-group">
+    <div class="set-row"><div><div class="k">${T.BS07}</div><div class="s">${T.BS07s}</div></div></div>
     <div class="set-row"><div><div class="k">도감 출처 (${catalogData.catalogVersion} 판)</div>${catalogData.sourcesIndex.map((src) => html`<div class="s">${src.title} — ${src.publisher}</div>`)}</div></div>
     <div class="set-row"><div><div class="k">글꼴</div><div class="s">원티드 산스(Wanted Sans) — SIL 오픈 폰트 라이선스 1.1${st.preview ? '' : html` (<a href="./fonts/LICENSE-WantedSans-OFL.txt">라이선스 원문</a>)`}</div></div></div>
     <div class="set-row"><div><div class="k">이 앱이 밖으로 보내는 것</div><div class="s">[이름 찾기]를 누를 때 고른 사진만 Pl@ntNet으로 보내요. 그 밖의 기록·사진은 이 기기 밖으로 나가지 않아요. 광고·분석 도구는 쓰지 않아요.</div></div></div>
@@ -547,7 +635,7 @@ function route() {
   const parts = path.split('/').filter(Boolean);
   return { name: parts[0] || 'today', arg: parts.slice(1).join('/') ? decodeURIComponent(parts.slice(1).join('/')) : null, query: h.split('?')[1] || '' };
 }
-const TAB_OF = { today: 'today', plants: 'plants', plant: 'plants', add: 'plants', settings: 'plants', find: 'find', catalog: 'catalog' };
+const TAB_OF = { today: 'today', plants: 'plants', plant: 'plants', add: 'plants', check: 'plants', settings: 'plants', find: 'find', catalog: 'catalog' };
 
 // 복구 화면(보안 S2): 화면을 그리다 예외가 나도 백업·설정으로 갈 수 있게
 const recoveryView = () => html`<section class="card err" data-testid="recovery"><div class="em">${icon('i-info')}</div><h1 class="h-display">${T.R01.t}</h1><p>${T.R01.p}</p>
@@ -578,6 +666,7 @@ function renderRoute() {
   let cta = '';
   if (r.name === 'plants') body = V.plants();
   else if (r.name === 'plant') body = V.plant(id);
+  else if (r.name === 'check') body = V.check(id, r.query);
   else if (r.name === 'find' && r.arg === 'result') body = V.result();
   else if (r.name === 'find') { body = V.find(); dock = dockFind(); }
   else if (r.name === 'add') body = V.add();
@@ -606,6 +695,8 @@ function renderRoute() {
   requestAnimationFrame(syncDockPadding);
   if (r.name === 'settings') refreshUsage();
 }
+const textSize = () => (st.settings.textSize === 'large' ? 'large' : 'normal');
+const applyTextSize = () => { document.documentElement.dataset.text = textSize(); };
 const markScrolled = () => document.documentElement.classList.toggle('scrolled', scrollY > 90);
 function syncDockPadding() {
   const d = $('#dock').classList.contains('on') ? $('#dock') : $('#ctaDock').classList.contains('on') ? $('#ctaDock') : null;
@@ -745,7 +836,8 @@ function sheetEdit(plantId) {
   st.sheet = { kind: 'edit', plantId };
   openSheet(html`<div class="grab"></div><h2>정보 바꾸기</h2><p class="sub">${p.nickname}</p>
     <div class="field"><label class="lb" for="edNick">애칭</label><input class="box" id="edNick" maxlength="30" value="${p.nickname}"></div>
-    <div class="field"><label class="lb" for="edLoc">위치</label><input class="box" id="edLoc" maxlength="30" value="${p.location || ''}" placeholder="예: 거실 창가"></div>
+    <div class="field"><label class="lb" for="edLoc">위치</label><input class="box" id="edLoc" maxlength="30" value="${p.location || ''}" placeholder="예: 거실 창가">
+      ${placesOf(activePlants()).some(([l]) => l !== p.location) ? html`<div class="places" aria-label="쓰던 위치">${placesOf(activePlants()).slice(0, 6).map(([l]) => html`<button data-act="fill-place" data-arg="${l}">${l}</button>`)}</div>` : ''}</div>
     <div class="field"><label class="lb" for="edAcq">들인 날</label><input class="box" type="date" id="edAcq" value="${p.acquiredAt}" max="${today()}"></div>
     <div class="field"><label class="lb" for="edMemo">메모</label><textarea id="edMemo" maxlength="500">${p.memo || ''}</textarea></div>
     <p class="warnline" id="edWarn"></p>
@@ -975,10 +1067,9 @@ async function lastWatered(id, daysAgo) {
     render();
   });
 }
-async function waterAll() {
-  const list = dueList();
+async function waterAll(list = dueList().map((x) => x.plant)) {
   const done = [];
-  for (const { plant } of list) {
+  for (const plant of list) {
     const act = applyWatered(plant, today(), uid);
     await st.db.addRecord(act.record, act.plant);
     done.push({ act, before: plant });
@@ -1096,6 +1187,7 @@ const A = {
   back: () => {
     if (st.navDepth > 0 && history.length > 1) { st.navDepth -= 1; history.back(); return; }
     const r = route();
+    if (r.name === 'check' && r.arg) { go(`#/plant/${r.arg}`, { replace: true }); return; }
     go(r.name === 'plant' || r.name === 'add' || r.name === 'settings' ? '#/plants' : r.name === 'catalog' ? '#/catalog' : r.name === 'find' && r.arg ? '#/find' : '#/today', { replace: true });
   },
   'open-plant': (id) => go(`#/plant/${id}`),
@@ -1135,6 +1227,14 @@ const A = {
   },
   'reg-sci': (i) => regCandidate(+i, (c) => ({ scientificName: c.sci, nameStatus: 'not_in_catalog', koName: c.ko?.name || null, commonNameRef: c.commonNames[0] || null })),
   'reg-catalog': (id) => register({ catalogId: id, nameStatus: 'confirmed' }, { withPhoto: st.carryPhoto }),
+  'reg-name': (sci) => {
+    const o = lookupKo(sci, KO_IX);
+    if (o) return register({ scientificName: o.sci, koName: o.name, nameStatus: 'not_in_catalog' }, { withPhoto: st.carryPhoto });
+  },
+  'reg-free': () => {
+    const name = st.catQ.trim();
+    if (name) return register({ koName: name, nameStatus: 'not_in_catalog' }, { withPhoto: st.carryPhoto });
+  },
   'choose-catalog': (id) => register({ catalogId: id, nameStatus: 'confirmed' }, { withPhoto: false }),
   'register-unknown': () => register({ nameStatus: 'unknown' }, { withPhoto: false }),
   'register-unknown-photo': () => {
@@ -1161,6 +1261,12 @@ const A = {
   'last-water': (arg) => { const [id, n] = arg.split(':'); return lastWatered(id, +n); },
   'more-records': (id) => { st.allRecs = st.allRecs === id ? null : id; render(); },
   'water-all': () => waterAll(),
+  place: (l) => { st.loc = l || null; const x = $('.filters').scrollLeft; renderKeep(); $('.filters').scrollLeft = x; },
+  'water-place': () => {
+    const list = activePlants().filter((p) => p.location === st.loc && !wateredOn(p.id, today()));
+    if (list.length) confirmDialog(T.PL02(st.loc, list.length), T.PL02s, T.PL02yes, '취소', () => waterAll(list));
+  },
+  'fill-place': (l) => { $('#edLoc').value = l; },
   wet: (id) => stillWet(id),
   undo: async () => {
     const fn = st.undo;
@@ -1169,6 +1275,13 @@ const A = {
     if (fn) await fn();
   },
   'sheet-record': (id) => { setRecPhoto(null); st.rec = null; sheetRecord(id); },
+  'sheet-basis': (id) => sheetBasis(id),
+  'note-symptom': (arg) => {
+    const [id, sym] = arg.split(':');
+    setRecPhoto(null);
+    st.rec = { plantId: id, type: 'note', date: today(), note: SYMPTOMS.find((x) => x.id === sym)?.t || '' };
+    sheetRecord(id);
+  },
   'rec-type': (k) => { st.rec.type = k; keepRecInputs(); sheetRecord(st.rec.plantId); },
   'rec-photo': () => openPicker('record'),
   'rec-photo-off': () => { keepRecInputs(); setRecPhoto(null); sheetRecord(st.rec.plantId); },
@@ -1323,6 +1436,15 @@ const A = {
     const parsed = st.dialog.parsed;
     confirmDialog(T.B07, '', T.B07yes, T.B07no, () => finishImport(parsed, 'replace'), { danger: true });
   },
+  install: async () => {
+    const ev = st.installPrompt;
+    if (!ev) { sheetInstall(); return; }
+    st.installPrompt = null; // 한 번만 쓸 수 있음
+    ev.prompt();
+    if ((await ev.userChoice)?.outcome === 'accepted') { await setSetting('installHideUntil', '9999-12-31'); renderKeep(); }
+  },
+  'install-later': async () => { await setSetting('installHideUntil', addDays(today(), INSTALL_SNOOZE_DAYS)); renderKeep(); toast(T.IN08); },
+  'text-size': async (k) => { await setSetting('textSize', k); applyTextSize(); renderKeep(); },
   'cal-repeat': async (k) => { await setSetting('calendarRepeat', k); render(); },
   ics: () => doIcs(),
 };
@@ -1369,7 +1491,7 @@ export async function start({ preview = false } = {}) {
   picker().addEventListener('change', (e) => onPicked([...e.target.files]));
   $('#importInput').addEventListener('change', (e) => onImportFile(e.target.files[0]));
   document.addEventListener('input', (e) => {
-    if (e.target.id === 'catSearch') { st.catQ = e.target.value.slice(0, 60); $('#catList').innerHTML = String(catalogItems()); }
+    if (e.target.id === 'catSearch') { st.catQ = e.target.value.slice(0, 40); $('#catList').innerHTML = String(catalogItems()); }
   });
   document.addEventListener('change', async (e) => {
     if (e.target.id === 'calTime' && /^\d{2}:\d{2}$/.test(e.target.value)) { await setSetting('calendarTime', e.target.value); render(); }
@@ -1386,6 +1508,7 @@ export async function start({ preview = false } = {}) {
   for (const t of ['pointerup', 'pointercancel', 'pointerleave', 'scroll']) document.addEventListener(t, () => clearTimeout(pressTimer), true);
   document.addEventListener('contextmenu', (e) => { const card = e.target.closest('.cand'); if (card) { e.preventDefault(); card.classList.add('show-pct'); } });
 
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); st.installPrompt = e; if (st.db && route().name === 'today' && !$('#scrim').classList.contains('on')) renderKeep(); });
   addEventListener('popstate', onPopState);
   addEventListener('hashchange', () => { 
     hideOverlays();
@@ -1405,5 +1528,6 @@ export async function start({ preview = false } = {}) {
     showRecovery(e);
     return;
   }
+  applyTextSize();
   render();
 }

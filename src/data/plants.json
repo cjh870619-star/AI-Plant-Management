@@ -1,104 +1,142 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026-12-24",
+  "catalogVersion": "2026-12-25",
   "sourcesIndex": [
     {
       "id": "nongsaro-garden",
       "title": "농사로 실내정원용 식물",
       "publisher": "농촌진흥청",
       "url": "https://api.nongsaro.go.kr/sample/rest/garden/garden.jsp",
-      "license": "공공데이터포털 표기: 이용허락범위 제한 없음 (농사로 측 공공누리 유형 미확인, 배포 전 확인 필요)"
+      "license": "공공데이터포털 표기: 이용허락범위 제한 없음 (농사로 측 공공누리 유형 미확인, 배포 전 확인 필요)",
+      "short": "농촌진흥청"
     },
     {
       "id": "nongsaro-other",
       "title": "농사로 기타 콘텐츠(작목정보·농영상·정원식물·건조형 실내정원·옥상허브정원)",
       "publisher": "농촌진흥청",
       "url": "https://www.nongsaro.go.kr/",
-      "license": "공공누리 유형 미확인 — 사실만 참고해 새로 씀, 문장 복제 없음"
+      "license": "공공누리 유형 미확인 — 사실만 참고해 새로 씀, 문장 복제 없음",
+      "short": "농촌진흥청"
     },
     {
       "id": "powo",
       "title": "Plants of the World Online / Kew data portal (WCVP·IPNI 기반)",
       "publisher": "Royal Botanic Gardens, Kew",
       "url": "https://powo.science.kew.org/",
-      "license": "페이지 표기: IPNI·WCVP CC BY 3.0 — 학명 사실 대조용"
+      "license": "페이지 표기: IPNI·WCVP CC BY 3.0 — 학명 사실 대조용",
+      "short": "영국 큐 왕립식물원"
     },
     {
       "id": "aspca",
       "title": "ASPCA Toxic and Non-Toxic Plants",
       "publisher": "ASPCA",
       "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
-      "license": "개인·비상업 외 복제·배포 금지 → 링크만 저장, 문장 복제 없음"
+      "license": "개인·비상업 외 복제·배포 금지 → 링크만 저장, 문장 복제 없음",
+      "short": "미국 동물학대방지협회(ASPCA)"
     },
     {
       "id": "ncsu",
       "title": "North Carolina Extension Gardener Plant Toolbox",
       "publisher": "NC State University Extension",
       "url": "https://plants.ces.ncsu.edu/",
-      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀"
+      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀",
+      "short": "노스캐롤라이나 주립대"
     },
     {
       "id": "rhs",
       "title": "RHS 식물·재배 안내",
       "publisher": "Royal Horticultural Society",
       "url": "https://www.rhs.org.uk/",
-      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀"
+      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀",
+      "short": "영국 왕립원예협회(RHS)"
     },
     {
       "id": "isu-extension",
       "title": "Yard and Garden (Iowa State University Extension)",
       "publisher": "Iowa State University",
       "url": "https://yardandgarden.extension.iastate.edu/",
-      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀"
+      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀",
+      "short": "아이오와 주립대"
     },
     {
       "id": "mizzou-ipm",
       "title": "Missouri Environment and Garden News",
       "publisher": "University of Missouri IPM",
       "url": "https://ipm.missouri.edu/meg/",
-      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀"
+      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀",
+      "short": "미주리대"
     },
     {
       "id": "ua-arboretum",
       "title": "UA Campus Arboretum",
       "publisher": "University of Arizona",
       "url": "https://apps.cals.arizona.edu/arboretum/",
-      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀"
+      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀",
+      "short": "애리조나대"
     },
     {
       "id": "kna-webzine",
       "title": "국립수목원 웹진 2011년 12월 '12월의 열대식물'",
       "publisher": "국립수목원",
       "url": "https://www.forest.go.kr/kna/webzine/2011/12/sub_04_2.html",
-      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀"
+      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀",
+      "short": "국립수목원"
     },
     {
       "id": "gbif",
       "title": "GBIF (Checklist Bank)",
       "publisher": "GBIF",
       "url": "https://www.gbif.org/",
-      "license": "학명 상태 대조용(사실)"
+      "license": "학명 상태 대조용(사실)",
+      "short": "GBIF"
     },
     {
       "id": "clemson-hgic",
       "title": "HGIC 실내식물 안내",
       "publisher": "Clemson University Cooperative Extension",
       "url": "https://hgic.clemson.edu/",
-      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀"
+      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀",
+      "short": "클렘슨대"
     },
     {
       "id": "nybg",
       "title": "NYBG 실내식물 안내",
       "publisher": "New York Botanical Garden",
       "url": "https://libguides.nybg.org/",
-      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀"
+      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀",
+      "short": "뉴욕식물원"
     },
     {
       "id": "psu-extension",
       "title": "PSU 실내식물 안내",
       "publisher": "Penn State Extension",
       "url": "https://extension.psu.edu/",
-      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀"
+      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀",
+      "short": "펜실베이니아 주립대"
+    },
+    {
+      "id": "umn-extension",
+      "title": "UMN 실내식물 안내",
+      "publisher": "University of Minnesota Extension",
+      "url": "https://extension.umn.edu/",
+      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀",
+      "short": "미네소타대"
+    },
+    {
+      "id": "illinois-extension",
+      "title": "Illinois 다육식물 안내",
+      "publisher": "University of Illinois Extension",
+      "url": "https://extension.illinois.edu/",
+      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀",
+      "short": "일리노이대"
+    },
+    {
+      "id": "ndsu-extension",
+      "title": "NDSU 고무나무 안내",
+      "publisher": "North Dakota State University Extension",
+      "url": "https://www.ndsu.edu/agriculture/",
+      "license": "이용 조건 미확인 — 사실만 참고해 새로 씀",
+      "short": "노스다코타 주립대"
     }
   ],
   "plants": [
@@ -139,37 +177,42 @@
       },
       "water": {
         "spring": {
-          "code": "keep_moist",
-          "intervalDays": [
-            3,
-            5
-          ],
-          "text": "흙이 마르지 않게 촉촉하게 유지해요. 받침에 물이 고이지 않게 해요."
-        },
-        "summer": {
-          "code": "keep_moist",
-          "intervalDays": [
-            3,
-            5
-          ],
-          "text": "흙이 마르지 않게 촉촉하게 유지해요. 받침에 물이 고이지 않게 해요."
-        },
-        "autumn": {
-          "code": "keep_moist",
-          "intervalDays": [
-            3,
-            5
-          ],
-          "text": "흙이 마르지 않게 촉촉하게 유지해요. 받침에 물이 고이지 않게 해요."
-        },
-        "winter": {
           "code": "surface_dry",
           "intervalDays": [
             7,
             10
           ],
           "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
-        }
+        },
+        "summer": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "autumn": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "winter": {
+          "code": "surface_dry",
+          "intervalDays": [
+            10,
+            14
+          ],
+          "text": "겨울에는 흙이 더디게 말라요. 겉흙(손가락 한 마디 깊이)이 마른 걸 확인하고 흠뻑 줘요."
+        },
+        "statedSeasons": [
+          "spring",
+          "summer",
+          "autumn"
+        ]
       },
       "temperature": {
         "optimalMin": 16,
@@ -262,10 +305,11 @@
         {
           "sourceId": "rhs",
           "url": "https://www.rhs.org.uk/plants/swiss-cheese-plants/how-to-grow-swiss-cheese-plants",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
             "fertilizer",
-            "repot"
+            "repot",
+            "water"
           ]
         },
         {
@@ -275,12 +319,28 @@
           "fields": [
             "repot"
           ]
+        },
+        {
+          "sourceId": "umn-extension",
+          "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/propagating-monstera-deliciosa",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water"
+          ]
+        },
+        {
+          "sourceId": "psu-extension",
+          "url": "https://extension.psu.edu/monstera-as-a-houseplant",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 독성: 농사로 '식물체 독성' = ASPCA 개·고양이 독성(일치). 비료 간격: 농사로 2주, RHS 매달 → 알림은 긴 쪽. 분갈이 햇수: 실내식물 일반 기준(Clemson)."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 봄·여름·가을은 출처 원문, 나머지는 추정. 독성: 농사로 '식물체 독성' = ASPCA 개·고양이 독성(일치). 비료 간격: 농사로 2주, RHS 매달 → 알림은 긴 쪽. 분갈이 햇수: 실내식물 일반 기준(Clemson)."
       }
     },
     {
@@ -353,7 +413,8 @@
             21
           ],
           "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
-        }
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 21,
@@ -437,17 +498,34 @@
         {
           "sourceId": "rhs",
           "url": "https://www.rhs.org.uk/plants/epipremnum/growing-guide",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
             "fertilizer",
-            "repot"
+            "repot",
+            "water"
+          ]
+        },
+        {
+          "sourceId": "nybg",
+          "url": "https://libguides.nybg.org/pothos",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/exciting-houseplant-selections-for-beginners/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water"
           ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 토양 칸 값 '포름알데히드'는 토양 정보가 아님 → 삭제 후 일반 권장 문구(추정)로 대체. 독성 칸은 비어 있으나 기능성 정보의 '칼슘옥살레이트, 애완동물 독성'이 ASPCA와 일치."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로 토양 칸 값 '포름알데히드'는 토양 정보가 아님 → 삭제 후 일반 권장 문구(추정)로 대체. 독성 칸은 비어 있으나 기능성 정보의 '칼슘옥살레이트, 애완동물 독성'이 ASPCA와 일치."
       }
     },
     {
@@ -488,37 +566,40 @@
       },
       "water": {
         "spring": {
-          "code": "surface_dry",
-          "intervalDays": [
-            7,
-            10
-          ],
-          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
-        },
-        "summer": {
-          "code": "surface_dry",
-          "intervalDays": [
-            7,
-            10
-          ],
-          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
-        },
-        "autumn": {
-          "code": "surface_dry",
-          "intervalDays": [
-            7,
-            10
-          ],
-          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
-        },
-        "winter": {
           "code": "mostly_dry",
           "intervalDays": [
             14,
             21
           ],
           "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
-        }
+        },
+        "summer": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "autumn": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "winter": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            30,
+            60
+          ],
+          "text": "겨울에는 한두 달에 한 번이면 충분해요. 흙이 다 마른 뒤에 줘요."
+        },
+        "statedSeasons": [
+          "winter"
+        ]
       },
       "temperature": {
         "optimalMin": 21,
@@ -602,16 +683,25 @@
         {
           "sourceId": "rhs",
           "url": "https://www.rhs.org.uk/plants/sansevieria/growing-guide",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
-            "repot"
+            "repot",
+            "water"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water"
           ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 학명 'Sansevieria trifasciata' → POWO 현재 학명 Dracaena trifasciata로 정정(이전 학명은 synonyms). 독성 칸 비어 있음 → 기능성 정보(개·고양이 구토·설사)와 ASPCA toxic 대조 후 기입. 비료: 농사로 \"거의 필요 없음\"과 RHS·PSU \"자라는 철 매달\"이 달라 알림 대상에서 뺌."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 겨울은 출처 원문, 나머지는 추정. 농사로 학명 'Sansevieria trifasciata' → POWO 현재 학명 Dracaena trifasciata로 정정(이전 학명은 synonyms). 독성 칸 비어 있음 → 기능성 정보(개·고양이 구토·설사)와 ASPCA toxic 대조 후 기입. 비료: 농사로 \"거의 필요 없음\"과 RHS·PSU \"자라는 철 매달\"이 달라 알림 대상에서 뺌."
       }
     },
     {
@@ -683,7 +773,11 @@
             30
           ],
           "text": "겨울에는 한 달에 한 번 정도로 줄여요."
-        }
+        },
+        "statedSeasons": [
+          "summer",
+          "winter"
+        ]
       },
       "temperature": {
         "optimalMin": 21,
@@ -765,9 +859,9 @@
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "농사로 실내정원용에서 스투키 페이지를 찾지 못함(검색 2회) → NC State Extension으로 대체. 물 주기 일수는 NCSU 원문('여름 약 2주, 겨울 월 1회') 근거, 봄·가을은 기본값 사용. 생육적온·비료는 산세베리아 값 준용(추정). 독성: ASPCA 종 페이지 없음(미수록) → NCSU 근거로 toxic, ASPCA 대조는 미완. 비료: 종별 원문 없음, 산세베리아(농사로) 준용(추정). 분갈이: 산세베리아류 공통 안내."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 여름·겨울은 출처 원문, 나머지는 추정. 농사로 실내정원용에서 스투키 페이지를 찾지 못함(검색 2회) → NC State Extension으로 대체. 물 주기 일수는 NCSU 원문('여름 약 2주, 겨울 월 1회') 근거, 봄·가을은 기본값 사용. 생육적온·비료는 산세베리아 값 준용(추정). 독성: ASPCA 종 페이지 없음(미수록) → NCSU 근거로 toxic, ASPCA 대조는 미완. 비료: 종별 원문 없음, 산세베리아(농사로) 준용(추정). 분갈이: 산세베리아류 공통 안내."
       }
     },
     {
@@ -808,37 +902,41 @@
       },
       "water": {
         "spring": {
-          "code": "surface_dry",
-          "intervalDays": [
-            7,
-            10
-          ],
-          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
-        },
-        "summer": {
-          "code": "surface_dry",
-          "intervalDays": [
-            7,
-            10
-          ],
-          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
-        },
-        "autumn": {
-          "code": "surface_dry",
-          "intervalDays": [
-            7,
-            10
-          ],
-          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
-        },
-        "winter": {
           "code": "mostly_dry",
           "intervalDays": [
             14,
             21
           ],
           "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
-        }
+        },
+        "summer": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            14
+          ],
+          "text": "여름에는 한 달에 두 번 정도, 흙이 완전히 마른 뒤에 줘요."
+        },
+        "autumn": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "winter": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            30,
+            30
+          ],
+          "text": "겨울에는 한 달에 한 번 정도로 줄여요."
+        },
+        "statedSeasons": [
+          "summer",
+          "winter"
+        ]
       },
       "temperature": {
         "optimalMin": 16,
@@ -918,9 +1016,10 @@
         {
           "sourceId": "ncsu",
           "url": "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
-            "fertilizer"
+            "fertilizer",
+            "water"
           ]
         },
         {
@@ -933,9 +1032,9 @@
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 독성 '복용시 치명적 독성'은 과장 의심 → ASPCA 안내(ZZ plant는 수산칼슘 식물, 심각도 낮음, 장기 영향 없음)와 대조해 '독성 있음, 대개 가벼운 입 자극'으로 정정. ASPCA에 종 단위 페이지는 없고 뉴스 글에서 속(Zamioculcas spp.) 단위로 확인. 분갈이 철(봄): RHS 분갈이 일반 안내."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 여름·겨울은 출처 원문, 나머지는 추정. 농사로 독성 '복용시 치명적 독성'은 과장 의심 → ASPCA 안내(ZZ plant는 수산칼슘 식물, 심각도 낮음, 장기 영향 없음)와 대조해 '독성 있음, 대개 가벼운 입 자극'으로 정정. ASPCA에 종 단위 페이지는 없고 뉴스 글에서 속(Zamioculcas spp.) 단위로 확인. 분갈이 철(봄): RHS 분갈이 일반 안내."
       }
     },
     {
@@ -1001,13 +1100,14 @@
           "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
         },
         "winter": {
-          "code": "mostly_dry",
+          "code": "surface_dry",
           "intervalDays": [
-            14,
-            21
+            10,
+            14
           ],
-          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
-        }
+          "text": "겨울에는 흙이 더디게 말라요. 겉흙(손가락 한 마디 깊이)이 마른 걸 확인하고 흠뻑 줘요."
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 21,
@@ -1100,17 +1200,26 @@
         {
           "sourceId": "rhs",
           "url": "https://www.rhs.org.uk/plants/ornamental-figs/growing-guide",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
             "fertilizer",
-            "repot"
+            "repot",
+            "water"
+          ]
+        },
+        {
+          "sourceId": "ndsu-extension",
+          "url": "https://www.ndsu.edu/agriculture/news/dakota-gardener-take-another-look-ficus-trees",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water"
           ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 '데코라고무나무'(F. elastica 품종) 페이지 값 사용. ASPCA 'Indian Rubber Plant' 페이지의 학명은 Ficus benjamina라 대조에 쓰지 않음. Ficus elastica 종 페이지는 없음 → 'Weeping Fig(Ficus sp.)' 속 단위 페이지로 대조(toxic)."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로 '데코라고무나무'(F. elastica 품종) 페이지 값 사용. ASPCA 'Indian Rubber Plant' 페이지의 학명은 Ficus benjamina라 대조에 쓰지 않음. Ficus elastica 종 페이지는 없음 → 'Weeping Fig(Ficus sp.)' 속 단위 페이지로 대조(toxic)."
       }
     },
     {
@@ -1171,13 +1280,14 @@
           "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
         },
         "winter": {
-          "code": "mostly_dry",
+          "code": "surface_dry",
           "intervalDays": [
-            14,
-            21
+            10,
+            14
           ],
-          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
-        }
+          "text": "겨울에는 흙이 더디게 말라요. 겉흙(손가락 한 마디 깊이)이 마른 걸 확인하고 흠뻑 줘요."
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 16,
@@ -1261,16 +1371,25 @@
         {
           "sourceId": "rhs",
           "url": "https://www.rhs.org.uk/plants/ornamental-figs/growing-guide",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
-            "repot"
+            "repot",
+            "water"
+          ]
+        },
+        {
+          "sourceId": "nybg",
+          "url": "https://libguides.nybg.org/fiddleleaffig",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water"
           ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 관리수준은 농사로 '초보자'이나 관리요구도 '필요함'을 반영해 difficulty=medium(판단). 농사로 독성 '강함(식물체 전체에 독)'은 근거 불명 → ASPCA 속 단위(Ficus sp.: 효소·소랄렌, 자극) 대조로 '자극성 즙' 중심으로 정정. light.text의 '자리 이동 시 잎 떨어짐'은 추정."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 관리수준은 농사로 '초보자'이나 관리요구도 '필요함'을 반영해 difficulty=medium(판단). 농사로 독성 '강함(식물체 전체에 독)'은 근거 불명 → ASPCA 속 단위(Ficus sp.: 효소·소랄렌, 자극) 대조로 '자극성 즙' 중심으로 정정. light.text의 '자리 이동 시 잎 떨어짐'은 추정."
       }
     },
     {
@@ -1311,28 +1430,28 @@
       },
       "water": {
         "spring": {
-          "code": "surface_dry",
+          "code": "mostly_dry",
           "intervalDays": [
-            7,
-            10
+            10,
+            14
           ],
-          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
         },
         "summer": {
-          "code": "surface_dry",
+          "code": "mostly_dry",
           "intervalDays": [
-            7,
-            10
+            10,
+            14
           ],
-          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
         },
         "autumn": {
-          "code": "surface_dry",
+          "code": "mostly_dry",
           "intervalDays": [
-            7,
-            10
+            10,
+            14
           ],
-          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
         },
         "winter": {
           "code": "mostly_dry",
@@ -1341,7 +1460,8 @@
             21
           ],
           "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
-        }
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 21,
@@ -1424,17 +1544,18 @@
         {
           "sourceId": "nybg",
           "url": "https://libguides.nybg.org/pachira",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
             "fertilizer",
-            "repot"
+            "repot",
+            "water"
           ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 독성 칸 '해독작용'은 독성 정보가 아님(항목 어긋남) → 삭제하고 ASPCA(non-toxic)로 대체. 시판 '파키라'에는 Pachira glabra도 섞여 있다는 말이 있으나 확인 못 함(추정) → 동의어에 넣지 않고 속 일치로 처리."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로 독성 칸 '해독작용'은 독성 정보가 아님(항목 어긋남) → 삭제하고 ASPCA(non-toxic)로 대체. 시판 '파키라'에는 Pachira glabra도 섞여 있다는 말이 있으나 확인 못 함(추정) → 동의어에 넣지 않고 속 일치로 처리."
       }
     },
     {
@@ -1475,37 +1596,38 @@
       },
       "water": {
         "spring": {
-          "code": "keep_moist",
-          "intervalDays": [
-            3,
-            5
-          ],
-          "text": "흙이 마르지 않게 촉촉하게 유지해요. 받침에 물이 고이지 않게 해요."
-        },
-        "summer": {
-          "code": "keep_moist",
-          "intervalDays": [
-            3,
-            5
-          ],
-          "text": "흙이 마르지 않게 촉촉하게 유지해요. 받침에 물이 고이지 않게 해요."
-        },
-        "autumn": {
-          "code": "keep_moist",
-          "intervalDays": [
-            3,
-            5
-          ],
-          "text": "흙이 마르지 않게 촉촉하게 유지해요. 받침에 물이 고이지 않게 해요."
-        },
-        "winter": {
           "code": "surface_dry",
           "intervalDays": [
             7,
             10
           ],
           "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
-        }
+        },
+        "summer": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "autumn": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "winter": {
+          "code": "surface_dry",
+          "intervalDays": [
+            10,
+            14
+          ],
+          "text": "겨울에는 흙이 더디게 말라요. 겉흙(손가락 한 마디 깊이)이 마른 걸 확인하고 흠뻑 줘요."
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 21,
@@ -1588,10 +1710,11 @@
         {
           "sourceId": "rhs",
           "url": "https://www.rhs.org.uk/plants/dracaena/how-to-grow-dracaena",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
             "fertilizer",
-            "repot"
+            "repot",
+            "water"
           ]
         },
         {
@@ -1601,12 +1724,28 @@
           "fields": [
             "fertilizer"
           ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/dracaena/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water"
+          ]
+        },
+        {
+          "sourceId": "nybg",
+          "url": "https://libguides.nybg.org/dracaena",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 독성 항목 없음 → ASPCA(toxic)로 기입. 사람 독성은 출처에서 확인 못 해 unknown. 비료 간격: 실내식물 일반 기준(Clemson 2~3달)."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로 독성 항목 없음 → ASPCA(toxic)로 기입. 사람 독성은 출처에서 확인 못 해 unknown. 비료 간격: 실내식물 일반 기준(Clemson 2~3달)."
       }
     },
     {
@@ -1646,28 +1785,28 @@
       },
       "water": {
         "spring": {
-          "code": "keep_moist",
+          "code": "surface_dry",
           "intervalDays": [
-            3,
-            5
+            7,
+            10
           ],
-          "text": "흙이 마르지 않게 촉촉하게 유지해요. 받침에 물이 고이지 않게 해요."
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
         },
         "summer": {
-          "code": "keep_moist",
+          "code": "surface_dry",
           "intervalDays": [
-            3,
-            5
+            7,
+            10
           ],
-          "text": "흙이 마르지 않게 촉촉하게 유지해요. 받침에 물이 고이지 않게 해요."
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
         },
         "autumn": {
-          "code": "keep_moist",
+          "code": "surface_dry",
           "intervalDays": [
-            3,
-            5
+            7,
+            10
           ],
-          "text": "흙이 마르지 않게 촉촉하게 유지해요. 받침에 물이 고이지 않게 해요."
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
         },
         "winter": {
           "code": "mostly_dry",
@@ -1676,7 +1815,8 @@
             21
           ],
           "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
-        }
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 21,
@@ -1758,9 +1898,10 @@
         {
           "sourceId": "rhs",
           "url": "https://www.rhs.org.uk/plants/chamaedorea/growing-guide",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
-            "fertilizer"
+            "fertilizer",
+            "water"
           ]
         },
         {
@@ -1779,12 +1920,20 @@
           "fields": [
             "repot"
           ]
+        },
+        {
+          "sourceId": "nybg",
+          "url": "https://libguides.nybg.org/palmplantsindoors",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 토양 칸 '포름알데히드, 벤젠, 톨루엔, 트리클로로 에틸렌, 암모니아'는 토양 정보가 아님(공기정화 대상 물질) → 삭제·대체. 독성 칸 비어 있음 → ASPCA non-toxic."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로 토양 칸 '포름알데히드, 벤젠, 톨루엔, 트리클로로 에틸렌, 암모니아'는 토양 정보가 아님(공기정화 대상 물질) → 삭제·대체. 독성 칸 비어 있음 → ASPCA non-toxic."
       }
     },
     {
@@ -1850,11 +1999,12 @@
         "winter": {
           "code": "surface_dry",
           "intervalDays": [
-            7,
-            10
+            10,
+            14
           ],
-          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
-        }
+          "text": "겨울에는 흙이 더디게 말라요. 겉흙(손가락 한 마디 깊이)이 마른 걸 확인하고 흠뻑 줘요."
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 21,
@@ -1950,12 +2100,20 @@
           "fields": [
             "repot"
           ]
+        },
+        {
+          "sourceId": "nybg",
+          "url": "https://libguides.nybg.org/palmplantsindoors",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 토양 칸이 '증산율이 높기 때문에 수경재배나 지하관수로도…하면'으로 잘린 문장(토양 정보 아님) → 내용은 soil.text에 풀어 쓰고 토양 종류는 추정 표시. 학명: POWO는 2022년 이후 Chrysalidocarpus lutescens를 인정, Dypsis lutescens는 동의어. ASPCA 페이지 학명은 Dypsis lutescens(같은 식물)."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로 토양 칸이 '증산율이 높기 때문에 수경재배나 지하관수로도…하면'으로 잘린 문장(토양 정보 아님) → 내용은 soil.text에 풀어 쓰고 토양 종류는 추정 표시. 학명: POWO는 2022년 이후 Chrysalidocarpus lutescens를 인정, Dypsis lutescens는 동의어. ASPCA 페이지 학명은 Dypsis lutescens(같은 식물)."
       }
     },
     {
@@ -2014,13 +2172,14 @@
           "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
         },
         "winter": {
-          "code": "mostly_dry",
+          "code": "surface_dry",
           "intervalDays": [
-            14,
-            21
+            10,
+            14
           ],
-          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
-        }
+          "text": "겨울에는 흙이 더디게 말라요. 겉흙(손가락 한 마디 깊이)이 마른 걸 확인하고 흠뻑 줘요."
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 21,
@@ -2103,10 +2262,11 @@
         {
           "sourceId": "rhs",
           "url": "https://www.rhs.org.uk/plants/peace-lilies/how-to-grow-peace-lilies",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
             "fertilizer",
-            "repot"
+            "repot",
+            "water"
           ]
         },
         {
@@ -2119,9 +2279,9 @@
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 실내정원용(19717)은 '겉흙 마르면', 농사로 정원식물(204267)은 '생육기 촉촉하게' → 불일치. 실내 화분 기준인 19717 값을 채택. 농사로는 국내 흔한 품종으로 S. patinii를 언급, 시판품은 잡종이 많아 학명은 대표종으로 둠(속 일치로 처리). 독성 '약간 있음' ↔ ASPCA toxic(일치). 비료 간격: Clemson 6~8주, RHS 몇 주마다."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로 실내정원용(19717)은 '겉흙 마르면', 농사로 정원식물(204267)은 '생육기 촉촉하게' → 불일치. 실내 화분 기준인 19717 값을 채택. 농사로는 국내 흔한 품종으로 S. patinii를 언급, 시판품은 잡종이 많아 학명은 대표종으로 둠(속 일치로 처리). 독성 '약간 있음' ↔ ASPCA toxic(일치). 비료 간격: Clemson 6~8주, RHS 몇 주마다."
       }
     },
     {
@@ -2187,11 +2347,12 @@
         "winter": {
           "code": "surface_dry",
           "intervalDays": [
-            7,
-            10
+            10,
+            14
           ],
-          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
-        }
+          "text": "겨울에는 흙이 더디게 말라요. 겉흙(손가락 한 마디 깊이)이 마른 걸 확인하고 흠뻑 줘요."
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 21,
@@ -2293,17 +2454,26 @@
         {
           "sourceId": "rhs",
           "url": "https://www.rhs.org.uk/plants/anthuriums/how-to-grow-anthuriums",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
             "fertilizer",
-            "repot"
+            "repot",
+            "water"
+          ]
+        },
+        {
+          "sourceId": "nybg",
+          "url": "https://libguides.nybg.org/anthurium",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water"
           ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 토양 칸 '포름알데히드, 자일렌, 암모니아'는 토양 정보가 아님 → 대체. 농사로 정원식물(204268)은 '5~9월 매일 물·분무, 가을·겨울 약간 건조'로 실내정원용(4계절 겉흙 마르면)과 불일치 → 가정 화분 기준인 실내정원용 채택. 독성: ASPCA 종 페이지는 근연종 A. scherzeranum만 있고, ASPCA 뉴스는 Anthurium spp.를 수산칼슘 독성 식물로 분류 → 속 단위 대조(toxic)."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로 토양 칸 '포름알데히드, 자일렌, 암모니아'는 토양 정보가 아님 → 대체. 농사로 정원식물(204268)은 '5~9월 매일 물·분무, 가을·겨울 약간 건조'로 실내정원용(4계절 겉흙 마르면)과 불일치 → 가정 화분 기준인 실내정원용 채택. 독성: ASPCA 종 페이지는 근연종 A. scherzeranum만 있고, ASPCA 뉴스는 Anthurium spp.를 수산칼슘 독성 식물로 분류 → 속 단위 대조(toxic)."
       }
     },
     {
@@ -2376,7 +2546,8 @@
             21
           ],
           "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
-        }
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 21,
@@ -2466,10 +2637,11 @@
         {
           "sourceId": "rhs",
           "url": "https://www.rhs.org.uk/plants/hoya/how-to-grow",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
             "fertilizer",
-            "repot"
+            "repot",
+            "water"
           ]
         },
         {
@@ -2482,9 +2654,9 @@
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 상세 화면엔 학명이 없어 농사로 샘플 API 화면(학명 Hoya carnosa)으로 확인. 독성 항목 없음 → ASPCA non-toxic. cautions의 꽃대 문구는 일반 원예 상식(추정). 분갈이 햇수: RHS 분갈이 일반 안내(3~5년)."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로 상세 화면엔 학명이 없어 농사로 샘플 API 화면(학명 Hoya carnosa)으로 확인. 독성 항목 없음 → ASPCA non-toxic. cautions의 꽃대 문구는 일반 원예 상식(추정). 분갈이 햇수: RHS 분갈이 일반 안내(3~5년)."
       }
     },
     {
@@ -2549,7 +2721,8 @@
             21
           ],
           "text": "겨울엔 자라는 속도가 느려 물을 덜 줘요. 흙이 더 마른 뒤에 줘요."
-        }
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 15,
@@ -2632,9 +2805,9 @@
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "농사로 실내정원용에서 필레아를 찾지 못함 → RHS·NC State Extension으로 대체. 물 주기 일수 기본값 사용. 생육 온도 범위(15~25)는 추정, 최저 10℃는 RHS. 독성: ASPCA에 이 종 페이지 없음(같은 속 Pilea cadieri만 무독성으로 수록) → 근연종 값을 옮기지 않고 'unknown'. NCSU는 'pet friendly'로 표기(참고)."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로 실내정원용에서 필레아를 찾지 못함 → RHS·NC State Extension으로 대체. 생육 온도 범위(15~25)는 추정, 최저 10℃는 RHS. 독성: ASPCA에 이 종 페이지 없음(같은 속 Pilea cadieri만 무독성으로 수록) → 근연종 값을 옮기지 않고 'unknown'. NCSU는 'pet friendly'로 표기(참고)."
       }
     },
     {
@@ -2673,20 +2846,20 @@
       },
       "water": {
         "spring": {
-          "code": "surface_dry",
+          "code": "keep_moist",
           "intervalDays": [
-            7,
-            10
+            5,
+            7
           ],
-          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+          "text": "흙이 고르게 촉촉하도록 겉이 막 마르려 할 때 줘요. 받침에 고인 물은 버려요."
         },
         "summer": {
-          "code": "surface_dry",
+          "code": "keep_moist",
           "intervalDays": [
-            7,
-            10
+            5,
+            7
           ],
-          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+          "text": "흙이 고르게 촉촉하도록 겉이 막 마르려 할 때 줘요. 받침에 고인 물은 버려요."
         },
         "autumn": {
           "code": "surface_dry",
@@ -2697,13 +2870,14 @@
           "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
         },
         "winter": {
-          "code": "mostly_dry",
+          "code": "surface_dry",
           "intervalDays": [
-            14,
-            21
+            10,
+            14
           ],
-          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
-        }
+          "text": "겨울에는 흙이 더디게 말라요. 겉흙(손가락 한 마디 깊이)이 마른 걸 확인하고 흠뻑 줘요."
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 21,
@@ -2799,12 +2973,20 @@
           "fields": [
             "repot"
           ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/calathea/growing-guide",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 후보 '칼라테아'는 농사로에 있는 '칼라데아 마코야나'(학명 Calathea makoyana)로 확정. POWO는 Calathea makoyana를 Goeppertia makoyana의 동의어로 처리 → 현재 학명으로 정정. Goeppertia makoyana 명명자는 직접 확인 못 해 비움. 농사로 독성 'N/A' → ASPCA 'Calathea spp.' 무독성(속 단위)으로 대조. cautions의 잎 끝 마름 문구는 일반 원예 상식(추정). 분갈이 햇수: 실내식물 일반 기준(Clemson)."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 후보 '칼라테아'는 농사로에 있는 '칼라데아 마코야나'(학명 Calathea makoyana)로 확정. POWO는 Calathea makoyana를 Goeppertia makoyana의 동의어로 처리 → 현재 학명으로 정정. Goeppertia makoyana 명명자는 직접 확인 못 해 비움. 농사로 독성 'N/A' → ASPCA 'Calathea spp.' 무독성(속 단위)으로 대조. cautions의 잎 끝 마름 문구는 일반 원예 상식(추정). 분갈이 햇수: 실내식물 일반 기준(Clemson)."
       }
     },
     {
@@ -2844,28 +3026,28 @@
       },
       "water": {
         "spring": {
-          "code": "keep_moist",
+          "code": "surface_dry",
           "intervalDays": [
-            3,
-            5
+            5,
+            7
           ],
-          "text": "흙이 마르지 않게 촉촉하게 유지해요. 받침에 물이 고이지 않게 해요."
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
         },
         "summer": {
-          "code": "keep_moist",
+          "code": "surface_dry",
           "intervalDays": [
-            3,
-            5
+            5,
+            7
           ],
-          "text": "흙이 마르지 않게 촉촉하게 유지해요. 받침에 물이 고이지 않게 해요."
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
         },
         "autumn": {
-          "code": "keep_moist",
+          "code": "surface_dry",
           "intervalDays": [
-            3,
-            5
+            5,
+            7
           ],
-          "text": "흙이 마르지 않게 촉촉하게 유지해요. 받침에 물이 고이지 않게 해요."
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
         },
         "winter": {
           "code": "surface_dry",
@@ -2873,8 +3055,9 @@
             7,
             10
           ],
-          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
-        }
+          "text": "겨울에는 흙이 더디게 말라요. 겉흙(손가락 한 마디 깊이)이 마른 걸 확인하고 흠뻑 줘요."
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 16,
@@ -2956,10 +3139,11 @@
         {
           "sourceId": "clemson-hgic",
           "url": "https://hgic.clemson.edu/factsheet/growing-english-ivy-indoors/",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
             "fertilizer",
-            "repot"
+            "repot",
+            "water"
           ]
         },
         {
@@ -2972,9 +3156,9 @@
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 독성 항목 없음 → ASPCA(toxic)로 기입. 사람 'caution'은 ASPCA·농사로가 아닌 판단(추정): 사포닌 식물이므로 주의 표시. 분갈이 햇수: 실내식물 일반 기준(Clemson)."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로 독성 항목 없음 → ASPCA(toxic)로 기입. 사람 'caution'은 ASPCA·농사로가 아닌 판단(추정): 사포닌 식물이므로 주의 표시. 분갈이 햇수: 실내식물 일반 기준(Clemson)."
       }
     },
     {
@@ -3041,13 +3225,14 @@
           "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
         },
         "winter": {
-          "code": "mostly_dry",
+          "code": "surface_dry",
           "intervalDays": [
-            14,
-            21
+            10,
+            14
           ],
-          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
-        }
+          "text": "겨울에는 흙이 더디게 말라요. 겉흙(손가락 한 마디 깊이)이 마른 걸 확인하고 흠뻑 줘요."
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 21,
@@ -3142,10 +3327,11 @@
         {
           "sourceId": "clemson-hgic",
           "url": "https://hgic.clemson.edu/factsheet/dieffenbachia/",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
             "fertilizer",
-            "repot"
+            "repot",
+            "water"
           ]
         },
         {
@@ -3166,9 +3352,9 @@
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로는 품종별 페이지('마리안느', '트로픽스노우')만 있어 '마리안느' 값을 대표로 사용, 두 페이지 관리값은 같음. 독성 표기가 품종별로 '있음'/'강함'으로 다름 → ASPCA toxic 및 트로픽스노우 설명(혀·성대 마비)을 근거로 사람도 toxic. 시판 품종의 종 소속(D. seguine)은 추정. 분갈이 햇수: 실내식물 일반 기준(Clemson)."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로는 품종별 페이지('마리안느', '트로픽스노우')만 있어 '마리안느' 값을 대표로 사용, 두 페이지 관리값은 같음. 독성 표기가 품종별로 '있음'/'강함'으로 다름 → ASPCA toxic 및 트로픽스노우 설명(혀·성대 마비)을 근거로 사람도 toxic. 시판 품종의 종 소속(D. seguine)은 추정. 분갈이 햇수: 실내식물 일반 기준(Clemson)."
       }
     },
     {
@@ -3242,7 +3428,8 @@
             21
           ],
           "text": "겨울에는 건조하게 관리해요. 흙이 대부분 마르면 줘요."
-        }
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 16,
@@ -3322,9 +3509,9 @@
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 기능성 정보의 'Cupressus macrocarpa' → POWO 현재 학명 Hesperocyparis macrocarpa로 정정(이전 학명은 synonyms). 독성: 농사로 항목 없음, ASPCA 검색에서 미수록 → unknown(미확인). 비료 시기: 믿을 만한 자료를 찾지 못해 알림 대상에서 뺌. 분갈이: 화분 나무 일반 안내(RHS)."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로 기능성 정보의 'Cupressus macrocarpa' → POWO 현재 학명 Hesperocyparis macrocarpa로 정정(이전 학명은 synonyms). 독성: 농사로 항목 없음, ASPCA 검색에서 미수록 → unknown(미확인). 비료 시기: 믿을 만한 자료를 찾지 못해 알림 대상에서 뺌. 분갈이: 화분 나무 일반 안내(RHS)."
       }
     },
     {
@@ -3394,7 +3581,8 @@
             21
           ],
           "text": "겨울에는 차갑고 젖은 흙에서 뿌리가 썩기 쉬워요. 흙이 대부분 마르면 줘요."
-        }
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 15,
@@ -3499,9 +3687,9 @@
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "농사로 실내정원용에 로즈마리 없음 → RHS·NC State Extension·농사로 옥상허브정원(-5℃ 이하 보온 필요)으로 대체. 물 code와 일수는 원문에 계절별 구분이 없어 판단·기본값(추정). RHS는 다 자란 포기 -8℃까지 견딘다고 함 → 화분 기준으로 더 보수적인 농사로 -5℃ 채택. 사람 non_toxic은 요리용 허브라는 일반 사실에 근거(판단). 학명: Rosmarinus officinalis → Salvia rosmarinus(POWO). 분갈이 햇수: RHS 분갈이 일반 안내."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로 실내정원용에 로즈마리 없음 → RHS·NC State Extension·농사로 옥상허브정원(-5℃ 이하 보온 필요)으로 대체. 물 code와 일수는 원문에 계절별 구분이 없어 판단·기본값(추정). RHS는 다 자란 포기 -8℃까지 견딘다고 함 → 화분 기준으로 더 보수적인 농사로 -5℃ 채택. 사람 non_toxic은 요리용 허브라는 일반 사실에 근거(판단). 학명: Rosmarinus officinalis → Salvia rosmarinus(POWO). 분갈이 햇수: RHS 분갈이 일반 안내."
       }
     },
     {
@@ -3565,11 +3753,15 @@
         "winter": {
           "code": "mostly_dry",
           "intervalDays": [
-            14,
-            21
+            21,
+            30
           ],
-          "text": "흙이 대부분 마르면 흠뻑 줘요. 잎이 젖지 않게 흙에만 주고, 창가가 5℃ 가까이 추우면 물을 미뤄요."
-        }
+          "text": "겨울에는 몇 주에 한 번 가볍게만 줘요. 잎이 젖지 않게 흙에만 주고, 창가가 5℃ 가까이 추우면 물을 미뤄요."
+        },
+        "statedSeasons": [
+          "spring",
+          "autumn"
+        ]
       },
       "temperature": {
         "optimalMin": 5,
@@ -3663,12 +3855,28 @@
           "fields": [
             "repot"
           ]
+        },
+        {
+          "sourceId": "illinois-extension",
+          "url": "https://extension.illinois.edu/news-releases/did-you-forget-water-your-plants-try-low-maintenance-succulents",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/echeveria",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "농사로 실내정원용에 에케베리아 없음 → 농사로 '건조형 실내정원의 실제'(다육식물 일반·에케베리아 속 겨울 최저 5℃ 그룹에 '엘레강스' 포함)로 대체. 물 주기 일수 기본값(mostly_dry) 사용, 원문은 '휴면기 물 절반' 등 상대 기준만 있음. optimal 5~30은 '대부분의 다육식물' 값(속 일반값, 종 고유값 아님). 엘레강스가 여름형/겨울형 중 어디인지 원문에서 확인 못 함(미확인). [2026-12-12 정정] 농사로 PS04109 '계절별 생육특성'(흰 가루가 생기는 에케베리아 대부분 가을~봄 성장·여름 휴면, 여름 물주기를 아낌)을 근거로 여름 intervalDays [14,21]→[21,30], 여름·겨울 text와 cautions를 간격에 맞게 고침(품질검수 '중' 지적, PM 결정). 분갈이 햇수: RHS 분갈이 일반 안내."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 봄·가을은 출처 원문, 나머지는 추정. 농사로 실내정원용에 에케베리아 없음 → 농사로 '건조형 실내정원의 실제'(다육식물 일반·에케베리아 속 겨울 최저 5℃ 그룹에 '엘레강스' 포함)로 대체. 물 주기 일수 기본값(mostly_dry) 사용, 원문은 '휴면기 물 절반' 등 상대 기준만 있음. optimal 5~30은 '대부분의 다육식물' 값(속 일반값, 종 고유값 아님). 엘레강스가 여름형/겨울형 중 어디인지 원문에서 확인 못 함(미확인). [2026-12-12 정정] 농사로 PS04109 '계절별 생육특성'(흰 가루가 생기는 에케베리아 대부분 가을~봄 성장·여름 휴면, 여름 물주기를 아낌)을 근거로 여름 intervalDays [14,21]→[21,30], 여름·겨울 text와 cautions를 간격에 맞게 고침(품질검수 '중' 지적, PM 결정). 분갈이 햇수: RHS 분갈이 일반 안내."
       }
     },
     {
@@ -3736,7 +3944,12 @@
             60
           ],
           "text": "겨울에는 아주 드물게 줘요. 건조하게 관리해요."
-        }
+        },
+        "statedSeasons": [
+          "spring",
+          "summer",
+          "autumn"
+        ]
       },
       "temperature": {
         "optimalMin": 15,
@@ -3858,9 +4071,9 @@
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "후보 '선인장'은 국내 흔한 구형 선인장 '금호'로 확정(판단). 농사로 실내정원용에 없음 → 애리조나대 수목원(물 월 1회, 겨울 매우 드물게)·국립수목원 웹진(겨울 건조, 최저 3~5℃)으로 대체. 물 일수: 봄~가을 [30,30]은 원문 근거, 겨울 [45,60]은 '매우 드물게'를 수치화한 추정. winterMin은 더 보수적인 5℃. 학명: Echinocactus grusonii → Kroenleinia grusonii(POWO). 독성: ASPCA 미수록 → unknown. toxicity 출처는 ASPCA 목록에서 미수록을 확인한 기록(값이 아니라 '없음'의 근거). 분갈이 햇수: RHS 분갈이 일반 안내."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 봄·여름·가을은 출처 원문, 나머지는 추정. 후보 '선인장'은 국내 흔한 구형 선인장 '금호'로 확정(판단). 농사로 실내정원용에 없음 → 애리조나대 수목원(물 월 1회, 겨울 매우 드물게)·국립수목원 웹진(겨울 건조, 최저 3~5℃)으로 대체. 물 일수: 봄~가을 [30,30]은 원문 근거, 겨울 [45,60]은 '매우 드물게'를 수치화한 추정. winterMin은 더 보수적인 5℃. 학명: Echinocactus grusonii → Kroenleinia grusonii(POWO). 독성: ASPCA 미수록 → unknown. toxicity 출처는 ASPCA 목록에서 미수록을 확인한 기록(값이 아니라 '없음'의 근거). 분갈이 햇수: RHS 분갈이 일반 안내."
       }
     },
     {
@@ -3931,7 +4144,8 @@
             21
           ],
           "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
-        }
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 21,
@@ -4028,17 +4242,18 @@
         {
           "sourceId": "rhs",
           "url": "https://www.rhs.org.uk/plants/pelargonium/growing-guide",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
             "fertilizer",
-            "repot"
+            "repot",
+            "water"
           ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 학명 'Pelargonium hortorum'은 잡종 기호(×)가 빠졌고, POWO는 Pelargonium × hortorum을 Pelargonium × hybridum의 동의어로 처리 → 현재 학명으로 정정. Pelargonium × hybridum의 '인정 학명' 상태는 POWO 본 페이지가 아닌 GBIF(ChecklistBank)에서 확인. 독성 항목 없음 → ASPCA(Pelargonium species, toxic)."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로 학명 'Pelargonium hortorum'은 잡종 기호(×)가 빠졌고, POWO는 Pelargonium × hortorum을 Pelargonium × hybridum의 동의어로 처리 → 현재 학명으로 정정. Pelargonium × hybridum의 '인정 학명' 상태는 POWO 본 페이지가 아닌 GBIF(ChecklistBank)에서 확인. 독성 항목 없음 → ASPCA(Pelargonium species, toxic)."
       }
     },
     {
@@ -4078,28 +4293,28 @@
       },
       "water": {
         "spring": {
-          "code": "surface_dry",
+          "code": "mostly_dry",
           "intervalDays": [
-            7,
-            10
+            14,
+            21
           ],
-          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
         },
         "summer": {
-          "code": "surface_dry",
+          "code": "mostly_dry",
           "intervalDays": [
-            7,
-            10
+            14,
+            21
           ],
-          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
         },
         "autumn": {
-          "code": "surface_dry",
+          "code": "mostly_dry",
           "intervalDays": [
-            7,
-            10
+            14,
+            21
           ],
-          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
         },
         "winter": {
           "code": "mostly_dry",
@@ -4108,7 +4323,12 @@
             21
           ],
           "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
-        }
+        },
+        "statedSeasons": [
+          "spring",
+          "summer",
+          "autumn"
+        ]
       },
       "temperature": {
         "optimalMin": 16,
@@ -4196,10 +4416,11 @@
         {
           "sourceId": "nybg",
           "url": "https://libguides.nybg.org/kalanchoe",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
             "fertilizer",
-            "repot"
+            "repot",
+            "water"
           ]
         },
         {
@@ -4209,12 +4430,20 @@
           "fields": [
             "repot"
           ]
+        },
+        {
+          "sourceId": "illinois-extension",
+          "url": "https://extension.illinois.edu/news-releases/did-you-forget-water-your-plants-try-low-maintenance-succulents",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water"
+          ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 토양 칸 '포름알데히드, 자일렌'은 토양 정보가 아님 → 대체. 농사로 독성 칸이 영어 문장('All parts of plant are poisonous if ingested')으로 들어가 있음 → 한국어로 다시 쓰고 ASPCA(toxic)와 대조(일치). 사람 'caution'은 농사로 '먹으면 식물 전체가 유독' 문구 근거. 비료 달: RHS(자라는 철 2~3번)와 NYBG(3~5월 쉼)가 겹치는 달."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 봄·여름·가을은 출처 원문, 나머지는 추정. 농사로 토양 칸 '포름알데히드, 자일렌'은 토양 정보가 아님 → 대체. 농사로 독성 칸이 영어 문장('All parts of plant are poisonous if ingested')으로 들어가 있음 → 한국어로 다시 쓰고 ASPCA(toxic)와 대조(일치). 사람 'caution'은 농사로 '먹으면 식물 전체가 유독' 문구 근거. 비료 달: RHS(자라는 철 2~3번)와 NYBG(3~5월 쉼)가 겹치는 달."
       }
     },
     {
@@ -4283,7 +4512,8 @@
             10
           ],
           "text": "꽃 피는 철이에요. 겉흙이 마르면 밑에서 줘요. 젖었다 말랐다를 심하게 반복하지 않아요."
-        }
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 16,
@@ -4386,17 +4616,18 @@
         {
           "sourceId": "nybg",
           "url": "https://libguides.nybg.org/cyclamen",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
             "fertilizer",
-            "repot"
+            "repot",
+            "water"
           ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 농사로 실내정원용(19707)에 '물주기-여름' 값이 빠져 있음(원문 누락) → 농사로 작목정보(여름 고온기 시듦, 빛가림·환기) 및 휴면 특성을 근거로 mostly_dry 기본값을 넣고 추정 표시. 독성 항목 없음 → ASPCA(toxic). 사람 caution은 판단(추정). 비료 달: \"자라는 동안\"을 겨울 생육 달로 옮김."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로 실내정원용(19707)에 '물주기-여름' 값이 빠져 있음(원문 누락) → 농사로 작목정보(여름 고온기 시듦, 빛가림·환기) 및 휴면 특성을 근거로 mostly_dry 기본값을 넣고 추정 표시. 독성 항목 없음 → ASPCA(toxic). 사람 caution은 판단(추정). 비료 달: \"자라는 동안\"을 겨울 생육 달로 옮김."
       }
     },
     {
@@ -4437,35 +4668,40 @@
         "spring": {
           "code": "surface_dry",
           "intervalDays": [
-            4,
+            7,
             7
           ],
-          "text": "심은 재료(바크·수태) 겉이 마르면 흠뻑 줘요. 보통 일주일에 1~2번."
+          "text": "일주일에 한 번, 심은 재료(바크·수태) 겉이 마르면 흠뻑 줘요."
         },
         "summer": {
           "code": "surface_dry",
           "intervalDays": [
-            4,
+            7,
             7
           ],
-          "text": "겉이 마르면 흠뻑 줘요. 보통 일주일에 1~2번. 30℃를 넘지 않게 해요."
+          "text": "일주일에 한 번, 겉이 마르면 흠뻑 줘요. 무더울 때는 더 빨리 말라요. 30℃를 넘지 않게 해요."
         },
         "autumn": {
           "code": "surface_dry",
           "intervalDays": [
-            4,
+            7,
             7
           ],
-          "text": "겉이 마르면 흠뻑 줘요. 보통 일주일에 1~2번."
+          "text": "일주일에 한 번, 심은 재료(바크·수태) 겉이 마르면 흠뻑 줘요."
         },
         "winter": {
-          "code": "mostly_dry",
+          "code": "surface_dry",
           "intervalDays": [
-            14,
-            21
+            10,
+            14
           ],
-          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
-        }
+          "text": "겨울에는 조금 줄여요. 심은 재료(바크·수태)가 마른 걸 확인하고 줘요."
+        },
+        "statedSeasons": [
+          "spring",
+          "summer",
+          "autumn"
+        ]
       },
       "temperature": {
         "optimalMin": 21,
@@ -4559,10 +4795,11 @@
         {
           "sourceId": "rhs",
           "url": "https://www.rhs.org.uk/plants/phalaenopsis/growing-guide",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
             "fertilizer",
-            "repot"
+            "repot",
+            "water"
           ]
         },
         {
@@ -4576,9 +4813,9 @@
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수: 봄~가을은 농사로 영상(국립원예특작과학원 연구사, '보통 주 1~2회') 근거 [4,7], 겨울은 기본값. 농사로 실내정원용 겨울최저 13℃ ↔ 같은 농사로 영상 15℃ 이상 → 더 보수적인 15℃ 채택. 습도도 영상의 60~80% 채택(실내정원용 40~70%와 다름). 농사로 학명 'Phalaenopsis spp.' → 대표 원종 P. amabilis로 두고 시판 잡종은 속 일치로 처리(판단). 주의: POWO에 'Phalaenopsis amabilis Lindl.'(다른 명명자)이 P. aphrodite의 동의어로 올라 있어, 저자명 없는 매칭에서는 P. aphrodite 사진이 이 항목과 속 일치로만 묶임(문제 없음). P. aphrodite를 동의어에 넣지 않음."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 봄·여름·가을은 출처 원문, 나머지는 추정. 물 주기 일수: 봄~가을은 농사로 영상(국립원예특작과학원 연구사, '보통 주 1~2회') 근거 [4,7], 겨울은 기본값. 농사로 실내정원용 겨울최저 13℃ ↔ 같은 농사로 영상 15℃ 이상 → 더 보수적인 15℃ 채택. 습도도 영상의 60~80% 채택(실내정원용 40~70%와 다름). 농사로 학명 'Phalaenopsis spp.' → 대표 원종 P. amabilis로 두고 시판 잡종은 속 일치로 처리(판단). 주의: POWO에 'Phalaenopsis amabilis Lindl.'(다른 명명자)이 P. aphrodite의 동의어로 올라 있어, 저자명 없는 매칭에서는 P. aphrodite 사진이 이 항목과 속 일치로만 묶임(문제 없음). P. aphrodite를 동의어에 넣지 않음."
       }
     },
     {
@@ -4648,7 +4885,8 @@
             21
           ],
           "text": "잎이 다 진 겨울에는 물을 거의 주지 않고 서늘하게 둬요."
-        }
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 16,
@@ -4762,9 +5000,9 @@
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "농사로 실내정원용에 수국 없음 → 아이오와주립대 확장(화분 수국: 밝은 간접광, 60~65°F, 흙 고르게 촉촉)·미주리대(절대 마르지 않게, 재개화에 35~40°F 6주, 2주마다 비료)·NC State(빛·흙·꽃색·저독성)·농사로 영상(잦은 관수가 과습 원인)으로 대체. ℉→℃ 환산 반올림. 물 일수 기본값 사용. 습도 수치는 출처 없음(추정, NCSU의 흰가루병 언급만 근거). 독성: ASPCA 페이지는 근연종 H. arborescens(시안 배당체, toxic) → 속 단위 대조, NCSU도 H. macrophylla를 저독성 식물로 표시. 분갈이 햇수: 화분 관목 일반 안내(RHS)."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로 실내정원용에 수국 없음 → 아이오와주립대 확장(화분 수국: 밝은 간접광, 60~65°F, 흙 고르게 촉촉)·미주리대(절대 마르지 않게, 재개화에 35~40°F 6주, 2주마다 비료)·NC State(빛·흙·꽃색·저독성)·농사로 영상(잦은 관수가 과습 원인)으로 대체. ℉→℃ 환산 반올림. 물 일수 기본값 사용. 습도 수치는 출처 없음(추정, NCSU의 흰가루병 언급만 근거). 독성: ASPCA 페이지는 근연종 H. arborescens(시안 배당체, toxic) → 속 단위 대조, NCSU도 H. macrophylla를 저독성 식물로 표시. 분갈이 햇수: 화분 관목 일반 안내(RHS)."
       }
     },
     {
@@ -4831,7 +5069,8 @@
             21
           ],
           "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
-        }
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 21,
@@ -4916,9 +5155,10 @@
         {
           "sourceId": "rhs",
           "url": "https://www.rhs.org.uk/plants/begonias/houseplants",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
-            "fertilizer"
+            "fertilizer",
+            "water"
           ]
         },
         {
@@ -4931,9 +5171,9 @@
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 후보 '베고니아'는 농사로 '꽃베고니아'(학명 Begonia semperflorens)로 확정. POWO는 B. semperflorens를 Begonia cucullata var. cucullata의 동의어로 처리 → 종 수준 현재 학명 Begonia cucullata로 정정. 독성 항목 없음 → ASPCA(Begonia spp., toxic). 분갈이: 한해살이처럼 기르는 경우가 많아 알림 대상에서 뺌."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 후보 '베고니아'는 농사로 '꽃베고니아'(학명 Begonia semperflorens)로 확정. POWO는 B. semperflorens를 Begonia cucullata var. cucullata의 동의어로 처리 → 종 수준 현재 학명 Begonia cucullata로 정정. 독성 항목 없음 → ASPCA(Begonia spp., toxic). 분갈이: 한해살이처럼 기르는 경우가 많아 알림 대상에서 뺌."
       }
     },
     {
@@ -5004,7 +5244,8 @@
             10
           ],
           "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
-        }
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 16,
@@ -5086,17 +5327,18 @@
         {
           "sourceId": "rhs",
           "url": "https://www.rhs.org.uk/plants/african-violets/growing-guide",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
             "fertilizer",
-            "repot"
+            "repot",
+            "water"
           ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 학명: 흔히 쓰는 Saintpaulia ionantha는 POWO에서 Streptocarpus ionanthus의 동의어 → 현재 학명으로 두고 이전 학명은 synonyms·genusSynonyms(Saintpaulia)에 넣음. 독성 항목 없음 → ASPCA(Saintpaulia spp., non-toxic)."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 학명: 흔히 쓰는 Saintpaulia ionantha는 POWO에서 Streptocarpus ionanthus의 동의어 → 현재 학명으로 두고 이전 학명은 synonyms·genusSynonyms(Saintpaulia)에 넣음. 독성 항목 없음 → ASPCA(Saintpaulia spp., non-toxic)."
       }
     },
     {
@@ -5133,28 +5375,28 @@
       },
       "water": {
         "spring": {
-          "code": "keep_moist",
+          "code": "surface_dry",
           "intervalDays": [
-            3,
-            5
+            7,
+            10
           ],
-          "text": "흙이 마르지 않게 촉촉하게 유지해요. 받침에 물이 고이지 않게 해요."
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
         },
         "summer": {
-          "code": "keep_moist",
+          "code": "surface_dry",
           "intervalDays": [
-            3,
-            5
+            7,
+            10
           ],
-          "text": "흙이 마르지 않게 촉촉하게 유지해요. 받침에 물이 고이지 않게 해요."
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
         },
         "autumn": {
-          "code": "keep_moist",
+          "code": "surface_dry",
           "intervalDays": [
-            3,
-            5
+            7,
+            10
           ],
-          "text": "흙이 마르지 않게 촉촉하게 유지해요. 받침에 물이 고이지 않게 해요."
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
         },
         "winter": {
           "code": "surface_dry",
@@ -5163,7 +5405,8 @@
             10
           ],
           "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
-        }
+        },
+        "statedSeasons": []
       },
       "temperature": {
         "optimalMin": 21,
@@ -5243,17 +5486,18 @@
         {
           "sourceId": "rhs",
           "url": "https://www.rhs.org.uk/plants/euphorbia/poinsettia/growing-guide",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-25",
           "fields": [
             "fertilizer",
-            "repot"
+            "repot",
+            "water"
           ]
         }
       ],
       "review": {
-        "reviewedAt": "2026-12-24",
+        "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
-        "changesFromSource": "물 주기 일수 기본값 사용(원문에 일수 없음, 11_plan 3-3 기본값). 독성 칸은 비어 있으나 기능성 정보('흰 즙액이 피부·눈에 염증')와 ASPCA(자극성 즙, 독성은 과대평가된 편)가 일치. 비료 달: 5월 분갈이 뒤 자라는 철로 봄(추정, 원문은 \"한 달에 한 번\"만)."
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 독성 칸은 비어 있으나 기능성 정보('흰 즙액이 피부·눈에 염증')와 ASPCA(자극성 즙, 독성은 과대평가된 편)가 일치. 비료 달: 5월 분갈이 뒤 자라는 철로 봄(추정, 원문은 \"한 달에 한 번\"만)."
       }
     }
   ]
