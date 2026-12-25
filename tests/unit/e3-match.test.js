@@ -1,4 +1,4 @@
-// E3 학명 매칭: 12_content.md 매칭 35건 + 정규화·후보 묶기 사례
+// E3 학명 매칭: 12_content.md 매칭 35건(도감 확대에 맞춰 고침) + 정규화·후보 묶기 사례
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { norm, speciesKey, matchName, buildCandidates } from '../../src/lib/match.js';
@@ -42,7 +42,7 @@ describe('E3 매칭 — 12_content.md 35건', () => {
   it('API genus 필드가 학명 첫 단어와 달라도 genus 필드로 속 일치', () => {
     const r = matchName('Unknownus planta', catalog, { genus: 'Ficus' });
     expect(r.kind).toBe('genus');
-    expect(r.ids.sort()).toEqual(['ficus-elastica', 'ficus-lyrata']);
+    expect(r.ids.sort()).toEqual(['ficus-benjamina', 'ficus-elastica', 'ficus-lyrata']);
   });
   it('저자명이 붙어 들어와도(방어) 종 일치하지 않으면 speciesKey로 맞춤', () => {
     expect(matchName('Monstera deliciosa Liebm.', catalog).ids).toEqual(['monstera-deliciosa']);
@@ -76,18 +76,18 @@ describe('E3 후보 카드 만들기(2-3·2-4·2-5)', () => {
     expect(c.genus).toBe('Sansevieria');
     expect(c.catalogIds.sort()).toEqual(['dracaena-angolensis', 'dracaena-trifasciata']);
   });
-  it('속만 일치(Ficus) → 고무나무·떡갈잎고무나무 모두', () => {
-    const [c] = buildCandidates([R('Ficus benjamina', 0.3)], catalog);
-    expect(c.catalogIds.sort()).toEqual(['ficus-elastica', 'ficus-lyrata']);
+  it('속만 일치(Ficus) → 도감에 있는 고무나무 종류 모두', () => {
+    const [c] = buildCandidates([R('Ficus microcarpa', 0.3)], catalog);
+    expect(c.catalogIds.sort()).toEqual(['ficus-benjamina', 'ficus-elastica', 'ficus-lyrata']);
   });
   it('같은 속 일치 후보 2개는 1장으로 묶음', () => {
-    const c = buildCandidates([R('Ficus benjamina', 0.3), R('Ficus microcarpa', 0.2)], catalog);
+    const c = buildCandidates([R('Ficus benghalensis', 0.3), R('Ficus microcarpa', 0.2)], catalog);
     expect(c.length).toBe(1);
     expect(c[0].mergedCount).toBe(2);
   });
   it('도감에 없음', () => {
-    const [c] = buildCandidates([{ ...R('Alocasia macrorrhizos', 0.4), commonNames: ['Giant taro'] }], catalog);
-    expect(c).toMatchObject({ kind: 'none', catalogIds: [], commonNames: ['Giant taro'] });
+    const [c] = buildCandidates([{ ...R('Xanthosoma sagittifolium', 0.4), commonNames: ['Arrowleaf elephant ear'] }], catalog);
+    expect(c).toMatchObject({ kind: 'none', catalogIds: [], commonNames: ['Arrowleaf elephant ear'] });
   });
   it('0.05 미만은 숨김, 최대 5개', () => {
     const list = ['Hedera helix', 'Hoya carnosa', 'Pilea peperomioides', 'Ficus lyrata', 'Echeveria elegans', 'Cyclamen persicum', 'Begonia cucullata']

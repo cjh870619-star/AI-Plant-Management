@@ -5499,6 +5499,3580 @@
         "reviewer": "콘텐츠팀",
         "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 독성 칸은 비어 있으나 기능성 정보('흰 즙액이 피부·눈에 염증')와 ASPCA(자극성 즙, 독성은 과대평가된 편)가 일치. 비료 달: 5월 분갈이 뒤 자라는 철로 봄(추정, 원문은 \"한 달에 한 번\"만)."
       }
+    },
+    {
+      "id": "ficus-benjamina",
+      "nameKo": "벤자민고무나무",
+      "aliasesKo": [
+        "벤자민",
+        "벤자민 고무나무"
+      ],
+      "nameEn": [
+        "Weeping fig"
+      ],
+      "scientificName": "Ficus benjamina",
+      "scientificNameAuthorship": "L.",
+      "synonyms": [],
+      "genus": "Ficus",
+      "genusSynonyms": [],
+      "family": "Moraceae",
+      "familyKo": "뽕나무과",
+      "category": "foliage",
+      "difficulty": "medium",
+      "summary": "작은 잎이 촘촘한 실내 나무. 자리를 옮기면 잎을 떨구니 한곳에 두고 키워요.",
+      "features": [
+        "가지가 부드럽게 늘어짐",
+        "무늬 품종이 있음",
+        "자리를 옮기면 잎이 떨어짐"
+      ],
+      "light": {
+        "level": "medium",
+        "luxMin": 800,
+        "luxMax": 10000,
+        "text": "밝고 직사광이 들지 않는 곳. 한번 정한 자리는 되도록 옮기지 않아요."
+      },
+      "water": {
+        "spring": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "summer": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "autumn": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "winter": {
+          "code": "surface_dry",
+          "intervalDays": [
+            10,
+            14
+          ],
+          "text": "겨울에는 흙이 더디게 말라요. 겉흙(손가락 한 마디 깊이)이 마른 걸 확인하고 흠뻑 줘요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 21,
+        "optimalMax": 25,
+        "winterMin": 13,
+        "text": "찬바람과 큰 온도 변화를 싫어해요."
+      },
+      "humidity": {
+        "level": "medium",
+        "minPercent": 40,
+        "maxPercent": 70,
+        "text": "보통 실내 습도(40~70%)에서 잘 자라요."
+      },
+      "soil": {
+        "text": "물이 잘 빠지는 실내식물용 흙."
+      },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "뿌리가 꽉 차면 봄에 조금 큰 화분으로 옮겨요. 보통 2~3년에 한 번이에요."
+      },
+      "fertilizer": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 45,
+        "text": "4~9월에 묽은 비료를 한두 달에 한 번 줘요."
+      },
+      "toxicity": {
+        "pets": "toxic",
+        "humans": "caution",
+        "text": "잎과 줄기의 흰 즙이 피부와 입안을 자극할 수 있어요. 개·고양이에게 독성.",
+        "aspcaUrl": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/weeping-fig"
+      },
+      "cautions": [
+        "자리를 옮기거나 찬바람을 맞으면 잎이 한꺼번에 떨어질 수 있어요."
+      ],
+      "sources": [
+        {
+          "sourceId": "nongsaro-garden",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=14919&menuId=PS00376",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:852486-1",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/ficus-benjamina/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/weeping-ficus/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water",
+            "fertilizer",
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/ornamental-figs/growing-guide",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "repot",
+            "temperature"
+          ]
+        },
+        {
+          "sourceId": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/weeping-fig",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "toxicity"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 비료 시기는 클렘슨대 \"자라는 동안 한두 달에 한 번\"을 4~9월·45일로 옮김. 사람 독성은 즙의 자극을 근거로 caution(판단)."
+      }
+    },
+    {
+      "id": "heptapleurum-arboricola",
+      "nameKo": "홍콩야자",
+      "aliasesKo": [
+        "쉐플레라",
+        "셰플레라",
+        "홍콩쉐플레라"
+      ],
+      "nameEn": [
+        "Dwarf umbrella tree",
+        "Dwarf schefflera"
+      ],
+      "scientificName": "Heptapleurum arboricola",
+      "scientificNameAuthorship": "Hayata",
+      "synonyms": [
+        "Schefflera arboricola"
+      ],
+      "genus": "Heptapleurum",
+      "genusSynonyms": [],
+      "family": "Araliaceae",
+      "familyKo": "두릅나무과",
+      "category": "foliage",
+      "difficulty": "easy",
+      "summary": "우산살처럼 펼쳐진 잎이 매력인 식물. 빛이 조금 부족해도 잘 견뎌요.",
+      "features": [
+        "작은 잎이 우산살처럼 둥글게 남",
+        "노란 무늬 품종이 많음",
+        "가지를 잘라 키를 맞출 수 있음"
+      ],
+      "light": {
+        "level": "medium",
+        "luxMin": 300,
+        "luxMax": 10000,
+        "text": "밝은 곳을 좋아하지만 조금 어두운 실내도 견뎌요. 너무 어두우면 줄기가 가늘어져요."
+      },
+      "water": {
+        "spring": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "summer": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "autumn": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "winter": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 21,
+        "optimalMax": 25,
+        "winterMin": 7,
+        "text": "10℃ 아래 찬 공기가 오래가면 잎이 상할 수 있어요."
+      },
+      "humidity": {
+        "level": "medium",
+        "minPercent": 40,
+        "maxPercent": 70,
+        "text": "보통 실내 습도(40~70%)에서 잘 자라요."
+      },
+      "soil": {
+        "text": "물이 잘 빠지는 실내식물용 흙."
+      },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
+      "fertilizer": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 30,
+        "text": "4~9월에 묽은 비료를 한 달에 한 번쯤 줘요. 어두운 곳에서는 더 드물게 줘요."
+      },
+      "toxicity": {
+        "pets": "toxic",
+        "humans": "caution",
+        "text": "수산칼슘 결정이 있어 씹으면 입·혀가 따갑고 침을 흘리거나 토할 수 있어요. 개·고양이에게 독성.",
+        "aspcaUrl": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/schefflera"
+      },
+      "cautions": [
+        "받침에 물이 고여 있지 않게 해요."
+      ],
+      "sources": [
+        {
+          "sourceId": "nongsaro-garden",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=19715&menuId=PS00376",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:90845-1",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/schefflera-arboricola/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/schefflera/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/schefflera",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "toxicity"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로 겨울 최저 7℃, 클렘슨대는 10℃ 이상 권장 → 수치는 농사로, 10℃ 주의는 문구로 알림. 비료 간격: RHS 실내식물 일반 안내(월 1~2회)에서 적은 쪽. 분갈이 햇수·시기: RHS 실내식물 일반 안내(2~3년마다 봄)."
+      }
+    },
+    {
+      "id": "strelitzia-nicolai",
+      "nameKo": "여인초",
+      "aliasesKo": [
+        "큰잎극락조화",
+        "큰극락조화"
+      ],
+      "nameEn": [
+        "White bird of paradise",
+        "Giant bird of paradise"
+      ],
+      "scientificName": "Strelitzia nicolai",
+      "scientificNameAuthorship": "Regel & Körn.",
+      "synonyms": [],
+      "genus": "Strelitzia",
+      "genusSynonyms": [],
+      "family": "Strelitziaceae",
+      "familyKo": "극락조화과",
+      "category": "foliage",
+      "difficulty": "medium",
+      "summary": "바나나 잎처럼 크고 시원한 잎. 집에서 가장 밝은 자리를 좋아해요.",
+      "features": [
+        "잎이 크게 자람",
+        "잎이 옆으로 갈라지는 것은 자연스러운 모습",
+        "오래 자라면 키가 많이 큼"
+      ],
+      "light": {
+        "level": "high",
+        "text": "밝은 창가에서 잘 자라요. 한여름 뜨거운 직사광은 커튼으로 걸러 줘요."
+      },
+      "water": {
+        "spring": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "summer": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "autumn": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "winter": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 18,
+        "optimalMax": 29,
+        "winterMin": 10,
+        "text": "10℃ 아래로 내려가지 않게 해요."
+      },
+      "humidity": {
+        "level": "high",
+        "text": "촉촉한 공기를 좋아해요. 건조한 날에는 잎을 닦거나 분무해 줘요."
+      },
+      "soil": {
+        "text": "물이 잘 빠지는 흙. 흙 기반 상토에 굵은 모래(마사)를 섞어요."
+      },
+      "repot": {
+        "intervalYears": [
+          2,
+          2
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "뿌리가 화분에 꽉 차면 봄에 옮겨요. 보통 2년에 한 번이에요."
+      },
+      "fertilizer": {
+        "months": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "intervalDays": 30,
+        "text": "3~8월에 묽은 비료를 한 달에 한 번 줘요."
+      },
+      "toxicity": {
+        "pets": "toxic",
+        "humans": "caution",
+        "text": "먹으면 개·고양이와 사람 모두 배탈이 날 수 있어요. 미국 대학 자료는 독성이 낮은 편이라고 해요."
+      },
+      "cautions": [
+        "잎이 넓어 먼지가 잘 앉아요. 젖은 천으로 가끔 닦아 줘요."
+      ],
+      "sources": [
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/strelitzia-nicolai/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity",
+            "fertilizer",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:798185-1",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/82161/strelitzia-nicolai/details",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "fertilizer",
+            "repot",
+            "water"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/strelitzia/how-to-grow-strelitzia",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "repot",
+            "temperature",
+            "humidity"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로 정원식물 자료는 0℃ 이상이라 하나 NC State·RHS가 모두 10℃ 이상을 권해 더 안전한 값을 씀. RHS는 봄·여름에 흙을 촉촉하게, NC State는 겉흙이 마르면 → 과습을 피하는 쪽을 따름. ASPCA에 이 종 없음(이름이 같은 bird of paradise는 다른 식물) → NC State 기준."
+      }
+    },
+    {
+      "id": "olea-europaea",
+      "nameKo": "올리브나무",
+      "aliasesKo": [
+        "올리브",
+        "올리브 나무"
+      ],
+      "nameEn": [
+        "Olive tree"
+      ],
+      "scientificName": "Olea europaea",
+      "scientificNameAuthorship": "L.",
+      "synonyms": [
+        "Olea sativa"
+      ],
+      "genus": "Olea",
+      "genusSynonyms": [],
+      "family": "Oleaceae",
+      "familyKo": "물푸레나무과",
+      "category": "foliage",
+      "difficulty": "medium",
+      "summary": "은빛 잎이 멋진 지중해 나무. 햇빛을 많이 받고 바람이 잘 통해야 해요.",
+      "features": [
+        "잎 뒷면이 은빛",
+        "건조에 강함",
+        "천천히 자람"
+      ],
+      "light": {
+        "level": "high",
+        "text": "하루 종일 해가 드는 자리. 실내에서는 빛이 부족하기 쉬워요."
+      },
+      "water": {
+        "spring": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "summer": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "autumn": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "winter": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 15,
+        "optimalMax": 25,
+        "winterMin": 0,
+        "text": "화분은 얼지 않는 곳에 둬요. ※ 생육 범위 15~25℃는 원문 수치가 없어 추정."
+      },
+      "humidity": {
+        "level": "low",
+        "text": "건조한 공기도 잘 견뎌요. 바람이 잘 통하게 해요."
+      },
+      "soil": {
+        "text": "물이 아주 잘 빠지는 흙. 흙 기반 상토에 굵은 모래(마사)를 5분의 1쯤 섞어요."
+      },
+      "repot": {
+        "intervalYears": [
+          3,
+          5
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 3~5년에 한 번이에요."
+      },
+      "fertilizer": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 30,
+        "text": "4~9월에 묽은 비료를 한 달에 한 번 줘요."
+      },
+      "toxicity": {
+        "pets": "unknown",
+        "humans": "unknown",
+        "text": "ASPCA에서 이 식물을 찾지 못해 독성 정보가 확인되지 않았어요(미확인). 반려동물이 씹지 않게 해요."
+      },
+      "cautions": [
+        "겨울에는 흙이 거의 마른 상태로 둬요.",
+        "꽃을 보려면 겨울에 두 달쯤 4~10℃의 서늘한 기간이 필요해요."
+      ],
+      "sources": [
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/olives/how-to-grow-olives",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "soil"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:610675-1",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/olea-europaea/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "humidity",
+            "temperature",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/fruit/olives/grow-your-own",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "fertilizer",
+            "water"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/container-gardening/how-to-repot-a-plant",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "repot"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 습도는 \"덥고 건조한 여름에 잘 자람\"(NC State)을 옮긴 판단. 겨울 최저 0℃는 RHS \"화분은 얼지 않는 곳\"을 수치로 옮김(땅에 심은 나무는 -5~-10℃까지). 독성: NC State에 독성 표시가 없고 ASPCA에서 찾지 못함 → unknown. 분갈이 햇수: RHS 분갈이 일반 안내."
+      }
+    },
+    {
+      "id": "aloe-vera",
+      "nameKo": "알로에 베라",
+      "aliasesKo": [
+        "알로에",
+        "알로에베라"
+      ],
+      "nameEn": [
+        "Aloe vera"
+      ],
+      "scientificName": "Aloe vera",
+      "scientificNameAuthorship": "(L.) Burm.f.",
+      "synonyms": [
+        "Aloe barbadensis",
+        "Aloe vulgaris"
+      ],
+      "genus": "Aloe",
+      "genusSynonyms": [],
+      "family": "Asphodelaceae",
+      "familyKo": "아스포델루스과",
+      "category": "succulent",
+      "difficulty": "easy",
+      "summary": "두툼한 잎에 물을 저장하는 다육식물. 물을 아끼는 것이 비결이에요.",
+      "features": [
+        "잎에 물을 저장함",
+        "옆에 새끼 포기가 생김",
+        "초보자에게 알맞음"
+      ],
+      "light": {
+        "level": "high",
+        "text": "밝은 창가. 한여름 강한 직사광은 잎이 갈색으로 탈 수 있어 살짝 가려요."
+      },
+      "water": {
+        "spring": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "summer": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "autumn": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "winter": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            21,
+            30
+          ],
+          "text": "겨울에는 거의 자라지 않아요. 흙이 속까지 마른 뒤 며칠 더 기다렸다가 조금만 줘요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 13,
+        "optimalMax": 27,
+        "winterMin": 5,
+        "text": "5℃ 아래로 내려가지 않게 해요."
+      },
+      "humidity": {
+        "level": "low",
+        "text": "건조한 공기에도 잘 자라요. 잎에 분무하지 않아요."
+      },
+      "soil": {
+        "text": "물 빠짐이 아주 좋은 다육식물용 흙."
+      },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
+      "fertilizer": {
+        "months": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "intervalDays": 30,
+        "text": "5~8월에 묽은 비료를 한 달에 한 번 줘요. 안 줘도 잘 자라요."
+      },
+      "toxicity": {
+        "pets": "toxic",
+        "humans": "caution",
+        "text": "잎 껍질 쪽 노란 즙이 문제예요. 개·고양이가 먹으면 토하거나 설사할 수 있고, 사람도 집에서 키운 잎은 먹지 않아요.",
+        "aspcaUrl": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/aloe"
+      },
+      "cautions": [
+        "겨울에는 물을 거의 주지 않아요."
+      ],
+      "sources": [
+        {
+          "sourceId": "nongsaro-other",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=204860&menuId=PS04099",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:530017-1",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/aloe-vera/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/shows-events/rhs-urban-show/houseplant-profiles/houseplants-for-sunlight",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity",
+            "repot",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/981/aloe-vera/details",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "fertilizer",
+            "water"
+          ]
+        },
+        {
+          "sourceId": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/aloe",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "toxicity"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 겨울 최저 5℃는 농사로 알로에 속 값, 생육 온도 13~27℃는 RHS. RHS 안내끼리 비료 횟수가 다름(5~8월 월 1회 / 봄·늦여름 2회) → 종 안내를 따르고 \"안 줘도 됨\"을 함께 적음."
+      }
+    },
+    {
+      "id": "peperomia-obtusifolia",
+      "nameKo": "청페페",
+      "aliasesKo": [
+        "페페로미아",
+        "페페",
+        "페페로미아 오브투시폴리아"
+      ],
+      "nameEn": [
+        "Baby rubber plant",
+        "Blunt-leaf peperomia"
+      ],
+      "scientificName": "Peperomia obtusifolia",
+      "scientificNameAuthorship": "(L.) A.Dietr.",
+      "synonyms": [
+        "Piper obtusifolium"
+      ],
+      "genus": "Peperomia",
+      "genusSynonyms": [],
+      "family": "Piperaceae",
+      "familyKo": "후추과",
+      "category": "foliage",
+      "difficulty": "easy",
+      "summary": "도톰하고 윤기 나는 둥근 잎. 작게 자라 책상 위에 두기 좋아요.",
+      "features": [
+        "잎이 두껍고 윤기가 남",
+        "작게 자람",
+        "무늬 품종이 있음"
+      ],
+      "light": {
+        "level": "medium",
+        "luxMin": 800,
+        "luxMax": 10000,
+        "text": "밝고 직사광이 들지 않는 곳. 한여름 직사광에는 잎이 탈 수 있어요."
+      },
+      "water": {
+        "spring": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "summer": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "autumn": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "winter": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 21,
+        "optimalMax": 25,
+        "winterMin": 13
+      },
+      "humidity": {
+        "level": "medium",
+        "minPercent": 40,
+        "maxPercent": 70,
+        "text": "보통 실내 습도(40~70%)에서 잘 자라요."
+      },
+      "soil": {
+        "text": "물이 잘 빠지는 실내식물용 흙에 펄라이트를 섞어요."
+      },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "천천히 자라요. 뿌리가 꽉 차면 봄에 조금만 큰 화분으로 옮겨요. 보통 2~3년에 한 번이에요."
+      },
+      "fertilizer": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "intervalDays": 14,
+        "text": "4~10월에 절반으로 묽힌 비료를 2주에 한 번 줘요."
+      },
+      "toxicity": {
+        "pets": "non_toxic",
+        "humans": "unknown",
+        "text": "ASPCA는 개·고양이에게 독성이 없다고 분류해요. 사람 독성은 확인하지 못했어요.",
+        "aspcaUrl": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/blunt-leaf-peperomia"
+      },
+      "cautions": [
+        "물을 너무 자주 주면 잎이 떨어지고 뿌리가 썩어요."
+      ],
+      "sources": [
+        {
+          "sourceId": "nongsaro-garden",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=13240&menuId=PS00376",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:679269-1",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/peperomia-obtusifolia/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/peperomia/how-to-grow-peperomia",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "fertilizer",
+            "repot",
+            "water",
+            "soil"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/peperomia/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water"
+          ]
+        },
+        {
+          "sourceId": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/blunt-leaf-peperomia",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "toxicity"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 비료: RHS는 2주에 한 번, 클렘슨대는 가끔 → 묽게 준다는 조건과 함께 RHS를 따름."
+      }
+    },
+    {
+      "id": "peperomia-argyraea",
+      "nameKo": "수박페페로미아",
+      "aliasesKo": [
+        "수박페페",
+        "수박 페페로미아"
+      ],
+      "nameEn": [
+        "Watermelon peperomia"
+      ],
+      "scientificName": "Peperomia argyraea",
+      "scientificNameAuthorship": "W.Bull",
+      "synonyms": [
+        "Peperomia argyreia",
+        "Peperomia sandersii"
+      ],
+      "genus": "Peperomia",
+      "genusSynonyms": [],
+      "family": "Piperaceae",
+      "familyKo": "후추과",
+      "category": "foliage",
+      "difficulty": "easy",
+      "summary": "수박 껍질 같은 줄무늬 잎과 붉은 잎자루. 물은 아껴 주는 편이 좋아요.",
+      "features": [
+        "수박 껍질 같은 은빛 줄무늬",
+        "붉은 잎자루",
+        "작게 자람"
+      ],
+      "light": {
+        "level": "medium",
+        "luxMin": 800,
+        "luxMax": 10000,
+        "text": "밝고 직사광이 들지 않는 곳. 한여름 직사광에는 잎이 탈 수 있어요."
+      },
+      "water": {
+        "spring": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "summer": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "autumn": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "winter": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 21,
+        "optimalMax": 25,
+        "winterMin": 13
+      },
+      "humidity": {
+        "level": "medium",
+        "minPercent": 40,
+        "maxPercent": 70,
+        "text": "보통 실내 습도(40~70%)에서 잘 자라요."
+      },
+      "soil": {
+        "text": "물이 잘 빠지는 실내식물용 흙에 펄라이트를 섞어요."
+      },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "천천히 자라요. 뿌리가 꽉 차면 봄에 조금만 큰 화분으로 옮겨요. 보통 2~3년에 한 번이에요."
+      },
+      "fertilizer": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "intervalDays": 14,
+        "text": "4~10월에 절반으로 묽힌 비료를 2주에 한 번 줘요."
+      },
+      "toxicity": {
+        "pets": "non_toxic",
+        "humans": "unknown",
+        "text": "ASPCA는 개·고양이에게 독성이 없다고 분류해요. 사람 독성은 확인하지 못했어요.",
+        "aspcaUrl": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/watermelon-peperomia"
+      },
+      "cautions": [
+        "물을 너무 자주 주면 잎이 떨어지고 뿌리가 썩어요."
+      ],
+      "sources": [
+        {
+          "sourceId": "nongsaro-garden",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=19706&menuId=PS00376",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:678020-1",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/peperomia-argyreia/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/peperomia/how-to-grow-peperomia",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "fertilizer",
+            "repot",
+            "water",
+            "soil"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/peperomia/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water"
+          ]
+        },
+        {
+          "sourceId": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/watermelon-peperomia",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "toxicity"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 비료: RHS는 2주에 한 번, 클렘슨대는 가끔 → 묽게 준다는 조건과 함께 RHS를 따름. 학명: POWO는 P. argyraea를 정명으로, P. argyreia를 동의어로 봄."
+      }
+    },
+    {
+      "id": "syngonium-podophyllum",
+      "nameKo": "싱고니움",
+      "aliasesKo": [
+        "싱고늄"
+      ],
+      "nameEn": [
+        "Arrowhead vine"
+      ],
+      "scientificName": "Syngonium podophyllum",
+      "scientificNameAuthorship": "Schott",
+      "synonyms": [],
+      "genus": "Syngonium",
+      "genusSynonyms": [],
+      "family": "Araceae",
+      "familyKo": "천남성과",
+      "category": "foliage",
+      "difficulty": "easy",
+      "summary": "화살촉 모양 잎이 자라며 덩굴로 변해요. 지지대를 세우거나 늘어뜨려요.",
+      "features": [
+        "어린잎은 화살촉 모양",
+        "자라면서 덩굴이 됨",
+        "분홍·흰 무늬 품종이 많음"
+      ],
+      "light": {
+        "level": "medium",
+        "luxMin": 800,
+        "luxMax": 10000,
+        "text": "밝고 직사광이 들지 않는 곳. 무늬 품종은 더 밝게 둬야 색이 유지돼요."
+      },
+      "water": {
+        "spring": {
+          "code": "keep_moist",
+          "intervalDays": [
+            5,
+            7
+          ],
+          "text": "흙이 고르게 촉촉하도록 겉이 막 마르려 할 때 줘요. 받침에 고인 물은 버려요."
+        },
+        "summer": {
+          "code": "keep_moist",
+          "intervalDays": [
+            5,
+            7
+          ],
+          "text": "흙이 고르게 촉촉하도록 겉이 막 마르려 할 때 줘요. 받침에 고인 물은 버려요."
+        },
+        "autumn": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "winter": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 21,
+        "optimalMax": 25,
+        "winterMin": 10,
+        "text": "겨울에도 따뜻할수록 좋아요. 15℃ 이상이면 안심이에요."
+      },
+      "humidity": {
+        "level": "medium",
+        "minPercent": 40,
+        "maxPercent": 70,
+        "text": "보통 실내 습도(40~70%)에서 잘 자라요."
+      },
+      "soil": {
+        "text": "물이 잘 빠지면서 촉촉함을 머금는 실내식물용 흙."
+      },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
+      "fertilizer": {
+        "months": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "intervalDays": 30,
+        "text": "3~8월에 묽은 비료를 한 달에 한 번 줘요."
+      },
+      "toxicity": {
+        "pets": "toxic",
+        "humans": "caution",
+        "text": "수산칼슘 결정이 있어 씹으면 입·혀가 따갑고 침을 흘리거나 토할 수 있어요. 개·고양이에게 독성.",
+        "aspcaUrl": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/arrow-head-vine"
+      },
+      "cautions": [
+        "즙이 피부에 닿으면 따가울 수 있어요. 자를 때 장갑을 껴요."
+      ],
+      "sources": [
+        {
+          "sourceId": "nongsaro-garden",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=19714&menuId=PS00376",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:89152-1",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/syngonium-podophyllum/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/arrowhead-vine-syngonium-spp-indoor-care-growing-tips-plant-guide/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "humidity",
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/17899/syngonium-podophyllum/details",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "temperature"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/arrow-head-vine",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "toxicity"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 봄·여름은 농사로 \"흙을 촉촉하게\", 클렘슨대는 \"살짝 마른 뒤\" → 촉촉하게를 따르되 간격을 5~7일로 넉넉히 잡음. 겨울 최저: 농사로 10℃, RHS 15℃ → 15℃는 문구로 알림. 분갈이 햇수·시기: RHS 실내식물 일반 안내(2~3년마다 봄)."
+      }
+    },
+    {
+      "id": "alocasia-x-mortfontanensis",
+      "nameKo": "알로카시아 아마조니카",
+      "aliasesKo": [
+        "알로카시아",
+        "알로카시아 폴리",
+        "아마조니카"
+      ],
+      "nameEn": [
+        "African mask plant",
+        "Alocasia Polly"
+      ],
+      "scientificName": "Alocasia × mortfontanensis",
+      "scientificNameAuthorship": "André",
+      "synonyms": [
+        "Alocasia × amazonica"
+      ],
+      "genus": "Alocasia",
+      "genusSynonyms": [],
+      "family": "Araceae",
+      "familyKo": "천남성과",
+      "category": "foliage",
+      "difficulty": "hard",
+      "summary": "짙은 잎에 흰 잎맥이 또렷한 식물. 따뜻하고 촉촉한 공기가 필요해요.",
+      "features": [
+        "방패 모양 잎에 흰 잎맥",
+        "여름에 빨리 자람",
+        "겨울에는 잎이 줄며 쉬기도 함"
+      ],
+      "light": {
+        "level": "medium",
+        "luxMin": 800,
+        "luxMax": 10000,
+        "text": "밝고 직사광이 들지 않는 곳. 강한 햇빛에는 잎이 타요."
+      },
+      "water": {
+        "spring": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "summer": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "autumn": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "winter": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 21,
+        "optimalMax": 25,
+        "winterMin": 13,
+        "text": "자라는 봄~가을에는 16℃ 이상으로 따뜻하게 해요."
+      },
+      "humidity": {
+        "level": "high",
+        "text": "촉촉한 공기를 좋아해요. 화분을 물 담은 자갈 받침 위에 올리거나 가습기를 써요."
+      },
+      "soil": {
+        "text": "물이 잘 빠지는 흙. 실내식물용 흙에 굵은 모래나 펄라이트를 4분의 1쯤 섞어요."
+      },
+      "repot": {
+        "intervalYears": [
+          2,
+          2
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "뿌리가 꽉 차면 봄에 조금 큰 화분으로 옮겨요. 보통 2년에 한 번이에요."
+      },
+      "fertilizer": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "intervalDays": 30,
+        "text": "4~10월에 묽은 비료를 한 달에 한 번 줘요."
+      },
+      "toxicity": {
+        "pets": "toxic",
+        "humans": "caution",
+        "text": "수산칼슘 결정이 있어 씹으면 입·혀가 따갑고 침을 흘리거나 토할 수 있어요. 개·고양이에게 독성.",
+        "aspcaUrl": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/alocasia"
+      },
+      "cautions": [
+        "겨울에 잎이 줄어도 뿌리가 살아 있으면 봄에 다시 나와요. 이때 물을 많이 주지 않아요.",
+        "즙이 피부를 자극해요. 만질 때 장갑을 껴요."
+      ],
+      "sources": [
+        {
+          "sourceId": "nongsaro-garden",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=18658&menuId=PS00376",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://powo.science.kew.org/taxon/84211-1",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/alocasia-x-amazonica/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "humidity",
+            "temperature",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/alocasia/growing-guide",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity",
+            "soil",
+            "repot",
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/alocasia",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "toxicity"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 물: 농사로는 봄~가을 \"촉촉하게\", RHS는 \"흙 위 5cm가 마른 뒤\"·겨울 최소한 → 뿌리썩음을 피하려 RHS를 따름. 비료 달은 RHS 알로카시아 안내, 간격은 RHS 실내식물 일반 안내(월 1~2회)에서 적은 쪽."
+      }
+    },
+    {
+      "id": "philodendron-hederaceum",
+      "nameKo": "하트필로덴드론",
+      "aliasesKo": [
+        "필로덴드론",
+        "필로덴드론 옥시카르디움",
+        "하트 필로덴드론",
+        "필로덴드론 스칸덴스"
+      ],
+      "nameEn": [
+        "Heartleaf philodendron",
+        "Sweetheart plant"
+      ],
+      "scientificName": "Philodendron hederaceum",
+      "scientificNameAuthorship": "(Jacq.) Schott",
+      "synonyms": [
+        "Philodendron scandens",
+        "Philodendron oxycardium"
+      ],
+      "genus": "Philodendron",
+      "genusSynonyms": [],
+      "family": "Araceae",
+      "familyKo": "천남성과",
+      "category": "foliage",
+      "difficulty": "easy",
+      "summary": "하트 모양 잎이 길게 늘어지는 덩굴. 높은 곳에 두면 멋져요.",
+      "features": [
+        "하트 모양 잎",
+        "길게 늘어지거나 지지대를 타고 오름",
+        "줄기를 잘라 물에 꽂으면 뿌리가 남"
+      ],
+      "light": {
+        "level": "medium",
+        "luxMin": 800,
+        "luxMax": 10000,
+        "text": "밝고 직사광이 들지 않는 곳. 조금 어두워도 견디지만 잎이 작아져요."
+      },
+      "water": {
+        "spring": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "summer": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "autumn": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "winter": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 21,
+        "optimalMax": 25,
+        "winterMin": 13
+      },
+      "humidity": {
+        "level": "medium",
+        "minPercent": 40,
+        "maxPercent": 70,
+        "text": "보통 실내 습도(40~70%)에서 잘 자라요."
+      },
+      "soil": {
+        "text": "물이 잘 빠지고 공기가 잘 통하는 흙. 나무껍질(바크)을 섞으면 좋아요."
+      },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
+      "fertilizer": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 30,
+        "text": "4~9월에 묽은 비료를 한 달에 한 번 줘요."
+      },
+      "toxicity": {
+        "pets": "toxic",
+        "humans": "caution",
+        "text": "수산칼슘 결정이 있어 씹으면 입·혀가 따갑고 침을 흘리거나 토할 수 있어요. 개·고양이에게 독성.",
+        "aspcaUrl": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/heartleaf-philodendron"
+      },
+      "cautions": [
+        "즙이 피부를 자극할 수 있어요. 자를 때 장갑을 껴요."
+      ],
+      "sources": [
+        {
+          "sourceId": "nongsaro-garden",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=13188&menuId=PS00376",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:87797-1",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/philodendron-hederaceum/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/philodendron/growing-guide",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "humidity",
+            "soil",
+            "repot",
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/heartleaf-philodendron",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "toxicity"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 농사로 이름은 P. oxycardium(현재 P. hederaceum의 변종). 비료 달은 RHS 필로덴드론 안내, 간격은 RHS 실내식물 일반 안내(월 1~2회)에서 적은 쪽."
+      }
+    },
+    {
+      "id": "fittonia-albivenis",
+      "nameKo": "피토니아",
+      "aliasesKo": [
+        "휘토니아",
+        "피토니아 화이트스타",
+        "피토니아 핑크스타"
+      ],
+      "nameEn": [
+        "Nerve plant",
+        "Mosaic plant"
+      ],
+      "scientificName": "Fittonia albivenis",
+      "scientificNameAuthorship": "(Lindl. ex Veitch) Brummitt",
+      "synonyms": [
+        "Fittonia verschaffeltii",
+        "Fittonia argyroneura"
+      ],
+      "genus": "Fittonia",
+      "genusSynonyms": [],
+      "family": "Acanthaceae",
+      "familyKo": "쥐꼬리망초과",
+      "category": "foliage",
+      "difficulty": "medium",
+      "summary": "그물 같은 잎맥이 선명한 작은 식물. 목이 마르면 축 처져서 알려 줘요.",
+      "features": [
+        "흰색·분홍 그물 잎맥",
+        "낮게 퍼지며 자람",
+        "유리병 정원에 잘 어울림"
+      ],
+      "light": {
+        "level": "medium",
+        "luxMin": 800,
+        "luxMax": 10000,
+        "text": "밝고 직사광이 들지 않는 곳. 북쪽이나 동쪽 창가가 좋아요."
+      },
+      "water": {
+        "spring": {
+          "code": "keep_moist",
+          "intervalDays": [
+            3,
+            5
+          ],
+          "text": "흙이 고르게 촉촉하도록 겉이 막 마르려 할 때 줘요. 받침에 고인 물은 버려요."
+        },
+        "summer": {
+          "code": "keep_moist",
+          "intervalDays": [
+            3,
+            5
+          ],
+          "text": "흙이 고르게 촉촉하도록 겉이 막 마르려 할 때 줘요. 받침에 고인 물은 버려요."
+        },
+        "autumn": {
+          "code": "keep_moist",
+          "intervalDays": [
+            3,
+            5
+          ],
+          "text": "흙이 고르게 촉촉하도록 겉이 막 마르려 할 때 줘요. 받침에 고인 물은 버려요."
+        },
+        "winter": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겨울에는 흙이 더디게 말라요. 겉흙(손가락 한 마디 깊이)이 마른 걸 확인하고 흠뻑 줘요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 21,
+        "optimalMax": 25,
+        "winterMin": 15,
+        "text": "15℃ 아래로 내려가지 않게 하고 찬바람을 피해요."
+      },
+      "humidity": {
+        "level": "high",
+        "text": "촉촉한 공기가 꼭 필요해요. 건조하면 잎 끝이 갈색으로 말라요."
+      },
+      "soil": {
+        "text": "촉촉함을 잘 머금으면서 물이 빠지는 실내식물용 흙."
+      },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
+      "fertilizer": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 75,
+        "text": "4~9월에 절반으로 묽힌 비료를 두세 달에 한 번 줘요."
+      },
+      "toxicity": {
+        "pets": "non_toxic",
+        "humans": "unknown",
+        "text": "ASPCA는 개·고양이에게 독성이 없다고 분류해요. 사람 독성은 확인하지 못했어요.",
+        "aspcaUrl": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/nerve-plant"
+      },
+      "cautions": [
+        "축 처졌을 때 바로 물을 주면 대개 되살아나요. 자주 반복되면 약해져요."
+      ],
+      "sources": [
+        {
+          "sourceId": "nongsaro-garden",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=13197&menuId=PS00376",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "temperature",
+            "humidity"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:105033-2",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/fittonia-albivenis/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/fittonia/how-to-grow-fittonia",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity",
+            "repot",
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/77753/fittonia-albivenis-verschaffeltii-group/details",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water"
+          ]
+        },
+        {
+          "sourceId": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/nerve-plant",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "toxicity"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 물: 농사로는 \"겉흙이 마르면\", RHS는 \"촉촉하게 자주\", NC State는 주 2회 → 두 기관이 같은 촉촉하게를 따르고 날수는 주 2회에 맞춤. 겨울 최저: 농사로 13℃, RHS 15℃ → 더 안전한 15℃. 습도: 농사로 40~70%, RHS는 높은 습도 필수 → 높음. 분갈이 \"몇 년마다\"는 2~3년으로 옮김."
+      }
+    },
+    {
+      "id": "chlorophytum-comosum",
+      "nameKo": "접란",
+      "aliasesKo": [
+        "나비란",
+        "스파이더 플랜트",
+        "스파이더플랜트"
+      ],
+      "nameEn": [
+        "Spider plant"
+      ],
+      "scientificName": "Chlorophytum comosum",
+      "scientificNameAuthorship": "(Thunb.) Jacques",
+      "synonyms": [],
+      "genus": "Chlorophytum",
+      "genusSynonyms": [],
+      "family": "Asparagaceae",
+      "familyKo": "아스파라거스과",
+      "category": "foliage",
+      "difficulty": "easy",
+      "summary": "가는 줄기 끝에 새끼 포기가 주렁주렁. 떼어 심으면 새 화분이 돼요.",
+      "features": [
+        "줄기 끝에 새끼 포기가 달림",
+        "흰 줄무늬 잎",
+        "초보자에게 알맞음"
+      ],
+      "light": {
+        "level": "medium",
+        "luxMin": 800,
+        "luxMax": 10000,
+        "text": "밝고 직사광이 들지 않는 곳. 한낮 햇빛에는 잎이 타요."
+      },
+      "water": {
+        "spring": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "summer": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "autumn": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "winter": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 16,
+        "optimalMax": 20,
+        "winterMin": 10
+      },
+      "humidity": {
+        "level": "medium",
+        "minPercent": 40,
+        "maxPercent": 70,
+        "text": "보통 실내 습도(40~70%)에서 잘 자라요."
+      },
+      "soil": {
+        "text": "물이 잘 빠지는 일반 실내식물용 흙."
+      },
+      "repot": {
+        "intervalYears": [
+          1,
+          2
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "뿌리가 굵고 빨리 자라요. 보통 1~2년에 한 번 봄에 옮겨 심어요."
+      },
+      "fertilizer": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 60,
+        "text": "4~9월에 묽은 비료를 두 달에 한 번 줘요."
+      },
+      "toxicity": {
+        "pets": "non_toxic",
+        "humans": "unknown",
+        "text": "ASPCA는 개·고양이에게 독성이 없다고 분류해요. 사람 독성은 확인하지 못했어요.",
+        "aspcaUrl": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/spider-plant"
+      },
+      "cautions": [
+        "잎 끝이 갈색으로 마르면 하루 받아 둔 물이나 빗물을 써 봐요."
+      ],
+      "sources": [
+        {
+          "sourceId": "nongsaro-garden",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=16447&menuId=PS00376",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:532810-1",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/chlorophytum-comosum/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "temperature"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/spider-plants/growing-guide",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "repot",
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/spider-plant/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/spider-plant",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "toxicity"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. RHS는 분갈이를 자주 하면 비료가 거의 필요 없다고 함 → 두 달에 한 번은 상한에 가까움. 분갈이 달(봄)은 RHS 실내식물 일반 안내."
+      }
+    },
+    {
+      "id": "nephrolepis-exaltata",
+      "nameKo": "보스톤고사리",
+      "aliasesKo": [
+        "보스턴고사리",
+        "보스톤 고사리",
+        "네프롤레피스"
+      ],
+      "nameEn": [
+        "Boston fern",
+        "Sword fern"
+      ],
+      "scientificName": "Nephrolepis exaltata",
+      "scientificNameAuthorship": "(L.) Schott",
+      "synonyms": [],
+      "genus": "Nephrolepis",
+      "genusSynonyms": [],
+      "family": "Polypodiaceae",
+      "familyKo": "고란초과",
+      "category": "fern",
+      "difficulty": "medium",
+      "summary": "풍성하게 늘어지는 깃털 잎. 흙도 공기도 촉촉하게 해 주면 좋아해요.",
+      "features": [
+        "깃털 같은 긴 잎이 늘어짐",
+        "걸이 화분에 잘 어울림",
+        "반려동물에게 안전"
+      ],
+      "light": {
+        "level": "medium",
+        "luxMin": 800,
+        "luxMax": 10000,
+        "text": "밝고 직사광이 들지 않는 곳."
+      },
+      "water": {
+        "spring": {
+          "code": "keep_moist",
+          "intervalDays": [
+            3,
+            5
+          ],
+          "text": "흙이 고르게 촉촉하도록 겉이 막 마르려 할 때 줘요. 받침에 고인 물은 버려요."
+        },
+        "summer": {
+          "code": "keep_moist",
+          "intervalDays": [
+            3,
+            5
+          ],
+          "text": "흙이 고르게 촉촉하도록 겉이 막 마르려 할 때 줘요. 받침에 고인 물은 버려요."
+        },
+        "autumn": {
+          "code": "keep_moist",
+          "intervalDays": [
+            3,
+            5
+          ],
+          "text": "흙이 고르게 촉촉하도록 겉이 막 마르려 할 때 줘요. 받침에 고인 물은 버려요."
+        },
+        "winter": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겨울에는 흙이 더디게 말라요. 겉흙(손가락 한 마디 깊이)이 마른 걸 확인하고 흠뻑 줘요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 16,
+        "optimalMax": 20,
+        "winterMin": 13
+      },
+      "humidity": {
+        "level": "high",
+        "minPercent": 70,
+        "text": "습도 70% 이상의 촉촉한 공기를 좋아해요. 건조하면 잎 끝이 갈색으로 말라요."
+      },
+      "soil": {
+        "text": "촉촉함을 머금으면서 물이 빠지는 흙. 부엽토를 섞으면 좋아요."
+      },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
+      "fertilizer": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 30,
+        "text": "4~9월에 절반으로 묽힌 비료를 한 달에 한 번 줘요."
+      },
+      "toxicity": {
+        "pets": "non_toxic",
+        "humans": "unknown",
+        "text": "ASPCA는 개·고양이에게 독성이 없다고 분류해요. 사람 독성은 확인하지 못했어요.",
+        "aspcaUrl": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/boston-fern"
+      },
+      "cautions": [
+        "진한 비료를 주면 잎 끝이 타요."
+      ],
+      "sources": [
+        {
+          "sourceId": "nongsaro-garden",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=16037&menuId=PS00376",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:17160830-1",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/nephrolepis-exaltata/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "temperature"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/indoor-ferns/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/11508/nephrolepis-exaltata/details",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "humidity",
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/boston-fern",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "toxicity"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 비료: 농사로는 새잎 날 때 주 1회 묽게, RHS·클렘슨대는 월 1회 → 두 기관이 같은 월 1회. 과 분류는 POWO 분류를 따름(ASPCA 표기는 Dryopteridaceae). 분갈이 햇수·시기: RHS 실내식물 일반 안내(2~3년마다 봄)."
+      }
+    },
+    {
+      "id": "platycerium-bifurcatum",
+      "nameKo": "박쥐란",
+      "aliasesKo": [
+        "박쥐란 비푸카툼"
+      ],
+      "nameEn": [
+        "Staghorn fern",
+        "Elkhorn fern"
+      ],
+      "scientificName": "Platycerium bifurcatum",
+      "scientificNameAuthorship": "(Cav.) C.Chr.",
+      "synonyms": [],
+      "genus": "Platycerium",
+      "genusSynonyms": [],
+      "family": "Polypodiaceae",
+      "familyKo": "고란초과",
+      "category": "fern",
+      "difficulty": "medium",
+      "summary": "사슴뿔처럼 갈라진 잎이 늘어지는 고사리. 나무판에 붙여 걸어 두기도 해요.",
+      "features": [
+        "사슴뿔 모양의 긴 잎",
+        "밑동의 둥근 잎은 갈색이 되어도 정상",
+        "벽에 걸어 키울 수 있음"
+      ],
+      "light": {
+        "level": "medium",
+        "luxMin": 800,
+        "luxMax": 10000,
+        "text": "밝고 직사광이 들지 않는 곳."
+      },
+      "water": {
+        "spring": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "뿌리를 감싼 이끼나 흙이 거의 마르면 물에 푹 담갔다가 물기를 빼 줘요."
+        },
+        "summer": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "뿌리를 감싼 이끼나 흙이 거의 마르면 물에 푹 담갔다가 물기를 빼 줘요."
+        },
+        "autumn": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "뿌리를 감싼 이끼나 흙이 거의 마르면 물에 푹 담갔다가 물기를 빼 줘요."
+        },
+        "winter": {
+          "code": "surface_dry",
+          "intervalDays": [
+            10,
+            14
+          ],
+          "text": "겨울에는 덜 마셔요. 이끼나 흙이 마른 걸 확인하고 물에 담갔다가 물기를 빼 줘요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 16,
+        "optimalMax": 20,
+        "winterMin": 13
+      },
+      "humidity": {
+        "level": "high",
+        "text": "촉촉한 공기를 좋아해요. 자주 분무하고 바람이 통하게 해요."
+      },
+      "soil": {
+        "text": "수태(물이끼)나 난초용 배합토. 일반 흙은 물이 고여 뿌리가 썩기 쉬워요."
+      },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분이면 뿌리가 꽉 찼을 때 봄에 옮겨요. 보통 2~3년에 한 번이에요."
+      },
+      "fertilizer": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "intervalDays": 30,
+        "text": "4~10월에 묽은 비료를 한 달에 한 번 줘요."
+      },
+      "toxicity": {
+        "pets": "non_toxic",
+        "humans": "unknown",
+        "text": "미국 대학 자료는 개·고양이에게 독성이 없다고 해요. ASPCA와 사람 독성은 확인하지 못했어요."
+      },
+      "cautions": [
+        "밑동의 갈색 잎은 떼지 않아요. 뿌리를 보호하고 물을 머금어요.",
+        "잎의 하얀 털은 닦아 내지 않아요."
+      ],
+      "sources": [
+        {
+          "sourceId": "nongsaro-garden",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=18659&menuId=PS00376",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:17177460-1",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/platycerium-bifurcatum/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water",
+            "soil",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/epiphytic-ferns/how-to-grow-epiphytic-ferns",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity",
+            "repot",
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/13234/platycerium-bifurcatum/details",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "fertilizer"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 물: 농사로는 봄~가을 \"촉촉하게\", RHS·NC State는 \"살짝 마른 뒤\" → 과습에 약해 뒤쪽을 따름. ASPCA에서 찾지 못해 NC State 표시(개·고양이·말 무독)를 씀. 분갈이 \"몇 년마다\"는 2~3년으로 옮김."
+      }
+    },
+    {
+      "id": "crassula-ovata",
+      "nameKo": "염자",
+      "aliasesKo": [
+        "화월",
+        "크라슐라"
+      ],
+      "nameEn": [
+        "Jade plant"
+      ],
+      "scientificName": "Crassula ovata",
+      "scientificNameAuthorship": "(Mill.) Druce",
+      "synonyms": [
+        "Crassula argentea",
+        "Crassula portulacea",
+        "Crassula obliqua"
+      ],
+      "genus": "Crassula",
+      "genusSynonyms": [],
+      "family": "Crassulaceae",
+      "familyKo": "돌나물과",
+      "category": "succulent",
+      "difficulty": "easy",
+      "summary": "통통한 잎과 굵은 줄기가 작은 나무 같아요. 물은 말린 뒤 흠뻑 줘요.",
+      "features": [
+        "잎이 두껍고 윤기가 남",
+        "햇빛을 받으면 잎 가장자리가 붉어짐",
+        "오래 키우면 나무처럼 굵어짐"
+      ],
+      "light": {
+        "level": "high",
+        "text": "하루 네 시간 넘게 해가 드는 창가가 좋아요."
+      },
+      "water": {
+        "spring": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "summer": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "autumn": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "winter": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            21,
+            30
+          ],
+          "text": "겨울에는 거의 자라지 않아요. 흙이 속까지 마른 뒤 며칠 더 기다렸다가 조금만 줘요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 18,
+        "optimalMax": 24,
+        "winterMin": 7,
+        "text": "겨울에는 7~13℃의 서늘한 곳에서도 잘 쉬어요."
+      },
+      "humidity": {
+        "level": "low",
+        "text": "건조한 공기에도 잘 자라요. 분무하지 않아요."
+      },
+      "soil": {
+        "text": "물 빠짐이 아주 좋은 다육식물용 흙."
+      },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
+      "fertilizer": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 30,
+        "text": "4~9월에 묽은 비료를 한 달에 한 번 줘요. 겨울에는 쉬어요."
+      },
+      "toxicity": {
+        "pets": "toxic",
+        "humans": "unknown",
+        "text": "개·고양이가 먹으면 토하거나 기운이 없고 비틀거릴 수 있어요. 사람 독성은 확인하지 못했어요.",
+        "aspcaUrl": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/jade-plant"
+      },
+      "cautions": [
+        "한여름 장마철에는 물을 더 아끼고 바람이 통하게 해요."
+      ],
+      "sources": [
+        {
+          "sourceId": "nongsaro-other",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=204845&menuId=PS04099",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "temperature",
+            "water"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:273350-1",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "water",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/shows-events/rhs-urban-show/houseplant-profiles/houseplants-for-sunlight",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity",
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/4739/crassula-ovata/details",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/jade-plant/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light"
+          ]
+        },
+        {
+          "sourceId": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/jade-plant",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "toxicity"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 겨울 최저: 농사로 월동 3℃·겨울 권장 7~13℃, RHS 10℃ → 권장 범위의 아래 끝 7℃를 씀. 비료: RHS 월 1회, 클렘슨대 서너 달에 한 번, 농사로 격주 → 중간인 월 1회."
+      }
+    },
+    {
+      "id": "curio-rowleyanus",
+      "nameKo": "녹영",
+      "aliasesKo": [
+        "콩란",
+        "콩선인장"
+      ],
+      "nameEn": [
+        "String of pearls",
+        "String of beads"
+      ],
+      "scientificName": "Curio rowleyanus",
+      "scientificNameAuthorship": "(H.Jacobsen) P.V.Heath",
+      "synonyms": [
+        "Senecio rowleyanus",
+        "Kleinia rowleyana"
+      ],
+      "genus": "Curio",
+      "genusSynonyms": [],
+      "family": "Asteraceae",
+      "familyKo": "국화과",
+      "category": "succulent",
+      "difficulty": "medium",
+      "summary": "완두콩 같은 잎이 목걸이처럼 늘어져요. 물이 많으면 금방 무르니 아껴요.",
+      "features": [
+        "동그란 잎에 물을 저장함",
+        "길게 늘어져 걸어 두기 좋음",
+        "작고 흰 꽃이 핌"
+      ],
+      "light": {
+        "level": "high",
+        "luxMin": 800,
+        "luxMax": 10000,
+        "text": "밝은 창가. 여름 한낮의 직사광은 피해요."
+      },
+      "water": {
+        "spring": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "summer": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "autumn": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "winter": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            21,
+            30
+          ],
+          "text": "겨울에는 거의 자라지 않아요. 흙이 속까지 마른 뒤 며칠 더 기다렸다가 조금만 줘요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 16,
+        "optimalMax": 25,
+        "winterMin": 13
+      },
+      "humidity": {
+        "level": "low",
+        "text": "건조한 공기를 좋아해요. 분무하지 않아요."
+      },
+      "soil": {
+        "text": "물 빠짐이 아주 좋은 다육식물용 흙. 얕은 화분이 좋아요."
+      },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
+      "fertilizer": {
+        "months": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "intervalDays": 90,
+        "text": "4월과 7월, 한 해 두 번이면 충분해요."
+      },
+      "toxicity": {
+        "pets": "toxic",
+        "humans": "toxic",
+        "text": "사람과 반려동물 모두 먹으면 안 돼요. 구토·설사를 일으킬 수 있고 즙이 피부를 자극해요. 손이 닿지 않는 곳에 걸어요."
+      },
+      "cautions": [
+        "잎이 쪼글쪼글해지면 목마르다는 신호예요.",
+        "동그란 잎을 아이나 반려동물이 삼키지 않게 해요."
+      ],
+      "sources": [
+        {
+          "sourceId": "nongsaro-garden",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=13210&menuId=PS00376",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "fertilizer",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:1011412-1",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/curio-rowleyanus/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/string-of-beads/how-to-grow-string-of-beads",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity",
+            "soil",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "repot"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 생육 온도: 농사로 16~20℃, RHS 10~25℃ → 16~25℃로 합침. 독성: 농사로 \"복용 시 치명적\", RHS \"독성\", NC State \"낮음\"으로 다름 → 안전한 쪽을 따라 toxic. 비료: 농사로 연 2회(4·7월)를 4~7월·90일로 옮김. 분갈이 햇수·시기: RHS 실내식물 일반 안내(2~3년마다 봄)."
+      }
+    },
+    {
+      "id": "lavandula-angustifolia",
+      "nameKo": "라벤더",
+      "aliasesKo": [
+        "잉글리시 라벤더",
+        "라벤다"
+      ],
+      "nameEn": [
+        "English lavender"
+      ],
+      "scientificName": "Lavandula angustifolia",
+      "scientificNameAuthorship": "Mill.",
+      "synonyms": [
+        "Lavandula officinalis",
+        "Lavandula vera"
+      ],
+      "genus": "Lavandula",
+      "genusSynonyms": [],
+      "family": "Lamiaceae",
+      "familyKo": "꿀풀과",
+      "category": "herb",
+      "difficulty": "medium",
+      "summary": "보라색 꽃과 은은한 향의 허브. 햇빛과 바람, 마른 흙을 좋아해요.",
+      "features": [
+        "꽃과 잎에서 향이 남",
+        "여름에 보라색 꽃이 핌",
+        "건조에 강함"
+      ],
+      "light": {
+        "level": "high",
+        "text": "하루 종일 해가 드는 자리. 실내보다 발코니나 바깥이 좋아요."
+      },
+      "water": {
+        "spring": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "summer": {
+          "code": "surface_dry",
+          "intervalDays": [
+            5,
+            7
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "autumn": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "winter": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 15,
+        "optimalMax": 25,
+        "winterMin": 0,
+        "text": "추위에 강하지만 화분은 얼지 않게 해요. ※ 생육 범위 15~25℃는 원문 수치가 없어 추정."
+      },
+      "humidity": {
+        "level": "low",
+        "text": "건조한 공기를 좋아해요. 바람이 잘 통해야 잎에 병이 덜 생겨요."
+      },
+      "soil": {
+        "text": "물이 아주 잘 빠지는 흙. 상토에 굵은 모래(마사)를 4분의 1쯤 섞어요."
+      },
+      "repot": {
+        "intervalYears": [
+          3,
+          5
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 3~5년에 한 번이에요."
+      },
+      "fertilizer": {
+        "text": "기름지지 않은 흙을 좋아해 비료는 거의 필요 없어요."
+      },
+      "toxicity": {
+        "pets": "toxic",
+        "humans": "caution",
+        "text": "개·고양이가 먹으면 속이 메스껍고 토할 수 있어요. 사람은 많이 먹지 않게 해요.",
+        "aspcaUrl": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/lavender"
+      },
+      "cautions": [
+        "겨울에 흙이 젖어 있으면 뿌리가 썩어요.",
+        "꽃이 진 뒤 꽃대를 잘라 줘요."
+      ],
+      "sources": [
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/lavender/growing-guide",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "soil",
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:449008-1",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/lavandula-angustifolia/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "humidity",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/container-gardening/how-to-repot-a-plant",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/lavender",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "toxicity"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 여름 간격은 RHS \"더운 여름, 흙이 마르기 시작하면 주 1~2회\"를 넉넉한 쪽(5~7일)으로 옮김. 겨울 최저 0℃는 화분 뿌리가 얼지 않게 하려는 판단(땅에 심으면 더 강함). 습도는 NC State \"통풍이 잎 병을 막음\"을 옮긴 판단. 비료 알림은 필요 없음. 분갈이 햇수: RHS 분갈이 일반 안내."
+      }
+    },
+    {
+      "id": "ocimum-basilicum",
+      "nameKo": "바질",
+      "aliasesKo": [
+        "스위트바질",
+        "스위트 바질"
+      ],
+      "nameEn": [
+        "Basil",
+        "Sweet basil"
+      ],
+      "scientificName": "Ocimum basilicum",
+      "scientificNameAuthorship": "L.",
+      "synonyms": [],
+      "genus": "Ocimum",
+      "genusSynonyms": [],
+      "family": "Lamiaceae",
+      "familyKo": "꿀풀과",
+      "category": "herb",
+      "difficulty": "easy",
+      "summary": "따서 바로 요리에 쓰는 허브. 줄기 끝을 자주 따 주면 더 풍성해져요.",
+      "features": [
+        "잎을 요리에 씀",
+        "줄기 끝을 따면 옆 가지가 남",
+        "한 해 살고 지는 식물"
+      ],
+      "light": {
+        "level": "high",
+        "text": "하루 여섯 시간 넘게 해가 드는 창가."
+      },
+      "water": {
+        "spring": {
+          "code": "keep_moist",
+          "intervalDays": [
+            3,
+            5
+          ],
+          "text": "흙이 고르게 촉촉하도록 겉이 막 마르려 할 때 줘요. 받침에 고인 물은 버려요."
+        },
+        "summer": {
+          "code": "keep_moist",
+          "intervalDays": [
+            3,
+            5
+          ],
+          "text": "흙이 고르게 촉촉하도록 겉이 막 마르려 할 때 줘요. 받침에 고인 물은 버려요."
+        },
+        "autumn": {
+          "code": "keep_moist",
+          "intervalDays": [
+            3,
+            5
+          ],
+          "text": "흙이 고르게 촉촉하도록 겉이 막 마르려 할 때 줘요. 받침에 고인 물은 버려요."
+        },
+        "winter": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겨울에는 흙이 더디게 말라요. 겉흙(손가락 한 마디 깊이)이 마른 걸 확인하고 흠뻑 줘요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 21,
+        "optimalMax": 27,
+        "winterMin": 10,
+        "text": "추위에 약해요. 밤에도 10℃ 아래로 내려가지 않게 해요."
+      },
+      "humidity": {
+        "level": "medium",
+        "text": "보통 실내 습도면 충분해요."
+      },
+      "soil": {
+        "text": "물이 잘 빠지면서 촉촉함을 머금는 상토."
+      },
+      "repot": {
+        "text": "한 해 살고 지는 식물이라 정해진 분갈이 때는 없어요. 뿌리가 꽉 차면 큰 화분으로 옮기고, 봄마다 새로 심어요."
+      },
+      "fertilizer": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "intervalDays": 35,
+        "text": "4~8월에 절반으로 묽힌 비료를 4~6주에 한 번 줘요."
+      },
+      "toxicity": {
+        "pets": "non_toxic",
+        "humans": "non_toxic",
+        "text": "ASPCA는 개·고양이에게 독성이 없다고 분류해요. 요리용 허브예요.",
+        "aspcaUrl": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/basil"
+      },
+      "cautions": [
+        "물은 아침에 흙에만 줘요. 밤새 뿌리가 젖어 있는 것을 싫어해요.",
+        "꽃대가 올라오면 잘라야 잎이 계속 나요."
+      ],
+      "sources": [
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/herbs/basil/grow-your-own",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "soil"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:452874-1",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/shows-events/rhs-urban-show/houseplant-profiles/houseplants-for-sunlight",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity",
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/ocimum-basilicum/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "soil"
+          ]
+        },
+        {
+          "sourceId": "umn-extension",
+          "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-problems/growing-basil",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/basil",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "toxicity"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 비료 달은 RHS(4~8월), 간격은 미네소타대 실내 재배 4~6주. 겨울 물 주기는 자라는 속도가 느려지는 것을 고려한 판단. 사람 non_toxic은 요리용 허브라는 일반 사실에 근거(판단)."
+      }
+    },
+    {
+      "id": "gardenia-jasminoides",
+      "nameKo": "치자나무",
+      "aliasesKo": [
+        "치자",
+        "꽃치자"
+      ],
+      "nameEn": [
+        "Gardenia",
+        "Cape jasmine"
+      ],
+      "scientificName": "Gardenia jasminoides",
+      "scientificNameAuthorship": "J.Ellis",
+      "synonyms": [
+        "Gardenia augusta",
+        "Gardenia florida",
+        "Gardenia radicans"
+      ],
+      "genus": "Gardenia",
+      "genusSynonyms": [],
+      "family": "Rubiaceae",
+      "familyKo": "꼭두서니과",
+      "category": "flowering",
+      "difficulty": "medium",
+      "summary": "향이 진한 흰 꽃이 피는 나무. 산성 흙과 촉촉한 공기를 좋아해요.",
+      "features": [
+        "향이 진한 흰 꽃",
+        "윤기 나는 상록 잎",
+        "산성 흙을 좋아함"
+      ],
+      "light": {
+        "level": "medium",
+        "luxMin": 800,
+        "luxMax": 10000,
+        "text": "밝고 강한 직사광이 들지 않는 곳. 겨울에는 가장 밝은 창가로 옮겨요."
+      },
+      "water": {
+        "spring": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "summer": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "autumn": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "winter": {
+          "code": "surface_dry",
+          "intervalDays": [
+            10,
+            14
+          ],
+          "text": "겨울에는 흙이 더디게 말라요. 겉흙(손가락 한 마디 깊이)이 마른 걸 확인하고 흠뻑 줘요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 21,
+        "optimalMax": 25,
+        "winterMin": 10,
+        "text": "온도가 크게 바뀌면 꽃봉오리가 떨어져요."
+      },
+      "humidity": {
+        "level": "high",
+        "text": "촉촉한 공기를 좋아해요. 꽃이 피었을 때는 꽃잎에 물이 닿지 않게 해요."
+      },
+      "soil": {
+        "text": "산성 흙(철쭉·블루베리용 상토)에 물이 잘 빠지게 심어요."
+      },
+      "repot": {
+        "intervalYears": [
+          1,
+          2
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "뿌리가 빽빽한 것을 싫어해요. 보통 1~2년에 한 번 봄에 옮겨 심어요."
+      },
+      "fertilizer": {
+        "months": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "intervalDays": 14,
+        "text": "3~8월에 산성 식물용 비료를 묽게 2주에 한 번 줘요. 가을에는 주지 않아요."
+      },
+      "toxicity": {
+        "pets": "toxic",
+        "humans": "caution",
+        "text": "개·고양이가 먹으면 가벼운 구토·설사나 두드러기가 생길 수 있어요. 사람도 먹지 않게 해요.",
+        "aspcaUrl": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/gardenia"
+      },
+      "cautions": [
+        "잎이 누렇게 되면 흙이 산성이 아닐 수 있어요. 빗물이나 받아 둔 물을 써 봐요."
+      ],
+      "sources": [
+        {
+          "sourceId": "nongsaro-garden",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=12989&menuId=PS00376",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:751073-1",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/gardenia-jasminoides/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "soil",
+            "fertilizer",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/gardenia/how-to-grow",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity",
+            "soil",
+            "repot",
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/gardenia/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "soil",
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/gardenia",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "toxicity"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 물: 농사로는 봄·겨울 \"대부분 마르면\", RHS는 봄·여름 \"늘 촉촉\"·겨울 \"말리지는 않기\" → 그 사이인 \"겉흙이 마르면\"으로 통일. 겨울 최저: 농사로 5℃, RHS 10℃ → 더 안전한 10℃. 비료: RHS 치자 안내는 주 1회, 클렘슨대는 봄에 가볍게 → RHS 실내식물 일반 안내의 월 2회로 낮춤. 분갈이: RHS \"해마다 봄\"을 1~2년으로 넓힘."
+      }
+    },
+    {
+      "id": "aglaonema-commutatum",
+      "nameKo": "아글라오네마",
+      "aliasesKo": [
+        "아글레오네마",
+        "아그라오네마"
+      ],
+      "nameEn": [
+        "Chinese evergreen"
+      ],
+      "scientificName": "Aglaonema commutatum",
+      "scientificNameAuthorship": "Schott",
+      "synonyms": [],
+      "genus": "Aglaonema",
+      "genusSynonyms": [],
+      "family": "Araceae",
+      "familyKo": "천남성과",
+      "category": "foliage",
+      "difficulty": "easy",
+      "summary": "은빛 무늬 잎이 차분한 식물. 빛이 적은 실내에서도 잘 견뎌요.",
+      "features": [
+        "은빛·분홍 무늬 품종이 많음",
+        "어두운 실내도 견딤",
+        "천천히 자람"
+      ],
+      "light": {
+        "level": "low",
+        "luxMin": 300,
+        "luxMax": 10000,
+        "text": "조금 어두운 실내부터 밝은 곳까지 잘 적응해요. 직사광은 피하고, 색이 화려한 품종은 더 밝게 둬요."
+      },
+      "water": {
+        "spring": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "summer": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "autumn": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "winter": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 21,
+        "optimalMax": 25,
+        "winterMin": 13,
+        "text": "찬바람에 약해요."
+      },
+      "humidity": {
+        "level": "medium",
+        "minPercent": 40,
+        "maxPercent": 70,
+        "text": "보통 실내 습도(40~70%)에서 잘 자라요."
+      },
+      "soil": {
+        "text": "물이 잘 빠지는 실내식물용 흙."
+      },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "화분에 뿌리가 꽉 차면 봄에 옮겨 심어요. 보통 2~3년에 한 번이에요."
+      },
+      "fertilizer": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "intervalDays": 30,
+        "text": "4~9월에 절반으로 묽힌 비료를 한 달에 한 번 줘요."
+      },
+      "toxicity": {
+        "pets": "toxic",
+        "humans": "caution",
+        "text": "수산칼슘 결정이 있어 씹으면 입·혀가 따갑고 침을 흘리거나 토할 수 있어요. 개·고양이에게 독성.",
+        "aspcaUrl": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/chinese-evergreen"
+      },
+      "cautions": [
+        "즙이 피부와 눈을 자극할 수 있어요. 자른 뒤에는 손을 씻어요."
+      ],
+      "sources": [
+        {
+          "sourceId": "nongsaro-garden",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=19469&menuId=PS00376",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:84050-1",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/chinese-evergreen/",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/shows-events/rhs-urban-show/houseplant-profiles/houseplants-for-shade",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "light",
+            "water",
+            "repot",
+            "fertilizer",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/707/aglaonema-modestum/details",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "fertilizer",
+            "repot"
+          ]
+        },
+        {
+          "sourceId": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/chinese-evergreen",
+          "checkedAt": "2026-12-25",
+          "fields": [
+            "toxicity"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-25",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 독성: ASPCA는 같은 속 A. modestum을 수록, 클렘슨대는 아글라오네마 속 전체를 주의 대상으로 봄 → 속 단위로 toxic. 비료 간격은 같은 속 A. modestum(RHS) 값."
+      }
     }
   ]
 }

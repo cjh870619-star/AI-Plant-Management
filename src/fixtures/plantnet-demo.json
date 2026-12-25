@@ -33,12 +33,12 @@
     {
       "score": 0.08,
       "species": {
-        "scientificNameWithoutAuthor": "Alocasia macrorrhizos",
+        "scientificNameWithoutAuthor": "Xanthosoma sagittifolium",
         "scientificNameAuthorship": "(L.) G.Don",
-        "genus": { "scientificNameWithoutAuthor": "Alocasia", "scientificNameAuthorship": "(Schott) G.Don", "scientificName": "Alocasia (Schott) G.Don" },
+        "genus": { "scientificNameWithoutAuthor": "Xanthosoma", "scientificNameAuthorship": "Schott", "scientificName": "Xanthosoma Schott" },
         "family": { "scientificNameWithoutAuthor": "Araceae", "scientificNameAuthorship": "", "scientificName": "Araceae" },
-        "commonNames": ["Giant taro", "Elephant ear"],
-        "scientificName": "Alocasia macrorrhizos (L.) G.Don"
+        "commonNames": ["Arrowleaf elephant ear"],
+        "scientificName": "Xanthosoma sagittifolium (L.) Schott"
       },
       "gbif": { "id": "2868323" }
     },

@@ -16,14 +16,14 @@ async function findWith(page, results) {
 }
 
 test('도감 밖 종: 한국 이름이 제목, 학명은 아래 작게 / 표에 없는 종: 학명 + 한국 이름 없음', async ({ page }) => {
-  await findWith(page, [sp('Chlorophytum comosum', 0.7), sp('Gardenia jasminoides', 0.3), sp('Nonexistus fakeus', 0.25)]);
+  await findWith(page, [sp('Cycas revoluta', 0.7), sp('Ardisia crenata', 0.3), sp('Nonexistus fakeus', 0.25)]);
   const c0 = page.locator('.cand').nth(0);
-  await expect(c0.locator('.name')).toHaveText('접란');
-  await expect(c0.locator('.sci')).toHaveText('Chlorophytum comosum');
+  await expect(c0.locator('.name')).toHaveText('소철');
+  await expect(c0.locator('.sci')).toHaveText('Cycas revoluta');
   const nameSize = await c0.locator('.name').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   const sciSize = await c0.locator('.sci').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   expect(nameSize).toBeGreaterThan(sciSize);
-  await expect(page.locator('.cand').nth(1).locator('.name')).toHaveText('치자나무');
+  await expect(page.locator('.cand').nth(1).locator('.name')).toHaveText('백량금');
   const c2 = page.locator('.cand').nth(2);
   await expect(c2.getByTestId('no-ko')).toHaveText('한국 이름 없음');
   await expect(c2.locator('.name')).toHaveText('Nonexistus fakeus');
@@ -37,10 +37,10 @@ test('도감 종(몬스테라)은 도감 이름, 같은 속이지만 도감 밖 
 });
 
 test('한국 이름 있는 도감 밖 후보로 등록 → 애칭·koName이 한국 이름, 상세에 학명', async ({ page }) => {
-  await findWith(page, [sp('Chlorophytum comosum', 0.7)]);
+  await findWith(page, [sp('Cycas revoluta', 0.7)]);
   await page.locator('.cand').nth(0).getByRole('button', { name: '이 이름으로 등록' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: '접란' })).toBeVisible();
-  await expect(page.locator('.hero .sci')).toHaveText('Chlorophytum comosum');
+  await expect(page.getByRole('heading', { level: 1, name: '소철' })).toBeVisible();
+  await expect(page.locator('.hero .sci')).toHaveText('Cycas revoluta');
   const plants = await readStore(page, 'plants');
-  expect(plants[0]).toMatchObject({ nickname: '접란', koName: '접란', scientificName: 'Chlorophytum comosum', nameStatus: 'not_in_catalog' });
+  expect(plants[0]).toMatchObject({ nickname: '소철', koName: '소철', scientificName: 'Cycas revoluta', nameStatus: 'not_in_catalog' });
 });

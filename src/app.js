@@ -5,7 +5,7 @@ import { openDb, requestPersist, storageEstimate } from './lib/db.js';
 import { todayKst, kstDateOf, addDays, diffDays, fmtMonthDay, fmtMonthDayDow, fmtFull, fmtTime, isYmd } from './lib/dates.js';
 import { computeWater, todayList, applyWatered, applyStillWet, seasonOf, SEASON_KO, intervalFor, TEMP_INTERVAL, SNOOZE_DAYS, suggestInterval, withSeasonInterval } from './lib/water.js';
 import { CARE_KINDS, careOfPlant, skipCareUntil } from './lib/care.js';
-import { buildCandidates, norm } from './lib/match.js';
+import { buildCandidates, catalogFor, norm } from './lib/match.js';
 import { identify, MAX_PHOTOS, ORGANS } from './lib/plantnet.js';
 import { processPhoto, PhotoError } from './lib/photo.js';
 import { exportBackup, serializeBackup, parseBackup, importBackup, backupFileName, reencodeBackupPhotos, MAX_FILE_CHARS } from './lib/backup.js';
@@ -339,6 +339,7 @@ V.plant = (id) => {
   const p = id ? st.plants.find((x) => x.id === id) : null;
   if (!p) return html`${nav('뒤로')}<div class="empty"><div class="h-display">식물을 찾을 수 없어요</div></div>`;
   const e = entryOf(p);
+  const now = e ? null : catalogFor(p, CAT);
   const w = waterOf(p);
   const season = seasonOf(today());
   const cyc = intervalFor(p, e, season);
@@ -370,7 +371,9 @@ V.plant = (id) => {
     : p.nameStatus === 'unknown' ? html`<div class="unknown-banner"><div class="t">${T.U03t}</div><p>${T.U03}</p>
       <div class="acts"><button class="btn btn-primary" data-act="find-for" data-arg="${p.id}">${icon('i-camera')}${T.U03btn}</button></div>
       ${lensClosed('margin:12px 0 0')}</div>`
-      : html`<div class="unknown-banner"><p>${T.K03}</p></div>`}
+      : now ? html`<div class="unknown-banner" data-testid="now-in-catalog"><div class="t">${T.K08}</div><p>${T.K08s(now.nameKo)}</p>
+      <div class="acts"><button class="btn btn-primary" data-act="link-catalog" data-arg="${p.id}">${T.K08btn}</button></div></div>`
+        : html`<div class="unknown-banner"><p>${T.K03}</p></div>`}
   <div class="card cycle">
     <div><div class="t">${cyc.source === 'temp' ? T.U04t(cyc.days) : T.C01(cyc.days)}</div><div class="s">${cyc.source === 'user' ? T.C02s : cyc.source === 'temp' ? T.U04 : T.C01s(SEASON_KO[season])}</div></div>
     <button class="btn btn-soft" data-act="sheet-cycle" data-arg="${p.id}">바꾸기</button>
@@ -1247,6 +1250,12 @@ const A = {
     if (name) return register({ koName: name, nameStatus: 'not_in_catalog' }, { withPhoto: st.carryPhoto });
   },
   'choose-catalog': (id) => register({ catalogId: id, nameStatus: 'confirmed' }, { withPhoto: false }),
+  'link-catalog': (id) => {
+    const e = catalogFor(st.plants.find((p) => p.id === id), CAT);
+    if (!e) return;
+    st.renameTarget = id;
+    return register({ catalogId: e.id, nameStatus: 'confirmed' }, { withPhoto: false });
+  },
   'register-unknown': () => register({ nameStatus: 'unknown' }, { withPhoto: false }),
   'register-unknown-photo': () => {
     if (st.find.forPlantId) { const id = st.find.forPlantId; clearFind(); go(`#/plant/${id}`); return; }

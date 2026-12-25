@@ -11,14 +11,14 @@ const IX = buildKoIndex(KO);
 
 describe('ko-names.json 데이터', () => {
   it('항목마다 학명과 표시 이름(유통명 ?? 국명)이 있고 display 규칙이 맞음', () => {
-    expect(KO.entries.length).toBeGreaterThanOrEqual(200);
+    expect(KO.entries.length).toBeGreaterThanOrEqual(190);
     for (const e of KO.entries) {
       expect(typeof e.sci).toBe('string');
       expect(e.display).toBe(e.trade ?? e.standard);
       expect(e.src.length).toBeGreaterThan(0);
     }
   });
-  it('학명(동의어 포함) 중복 없음, 도감 30종과 겹치지 않음', () => {
+  it('학명(동의어 포함) 중복 없음, 도감 식물과 겹치지 않음', () => {
     const seen = new Set();
     const cat = new Set(CAT.flatMap((p) => [p.scientificName, ...p.synonyms]).map(norm));
     for (const e of KO.entries) for (const n of [e.sci, ...e.synonyms]) {

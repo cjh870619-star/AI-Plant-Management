@@ -43,10 +43,10 @@ test('이름 다시 정하기에서도 도감 밖 이름을 고를 수 있고 �
   await page.goto(APP + '#/plant/p1');
   await page.getByRole('button', { name: '정보 바꾸기' }).click();
   await page.getByRole('button', { name: '식물 이름 다시 정하기' }).click();
-  await page.locator('#catSearch').fill('올리브');
+  await page.locator('#catSearch').fill('백량금');
   await page.getByTestId('byname').getByRole('button', { name: /정하기$/ }).first().click();
   await expect(page.getByRole('heading', { level: 1, name: '초록이' })).toBeVisible();
-  await expect(page.locator('.hero .ko')).toContainText('올리브');
+  await expect(page.locator('.hero .ko')).toContainText('백량금');
   await expect(page.locator('.timeline')).toContainText('물 줬어요');
 });
 
@@ -137,4 +137,15 @@ test.describe('홈 화면 추가 안내', () => {
     expect(await page.evaluate(() => window.__asked)).toBe(true);
     await ctx.close();
   });
+});
+
+test('이름만 등록해 둔 식물이 도감에 들어오면 한 번에 연결, 기록·애칭은 그대로', async ({ page }) => {
+  await seed(page, { plants: [plant({ id: 'p1', nickname: '창가 나무', catalogId: null, nameStatus: 'not_in_catalog', scientificName: 'Olea europaea', koName: '올리브나무' })], records: [rec('p1', 2)] });
+  await page.goto(APP + '#/plant/p1');
+  await page.getByTestId('now-in-catalog').getByRole('button', { name: '도감과 연결하기' }).click();
+  await expect(page.getByTestId('care-summary')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: '창가 나무' })).toBeVisible();
+  await expect(page.locator('.hero .ko')).toHaveText('올리브나무');
+  await expect(page.locator('.timeline')).toContainText('물 줬어요');
+  await expect(page.getByTestId('now-in-catalog')).toHaveCount(0);
 });
