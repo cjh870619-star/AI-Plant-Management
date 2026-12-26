@@ -72,16 +72,17 @@ function encode(src, { w, h }, quality) {
 
 /**
  * 고른 사진 1장 → { identify, main, thumb } (모두 EXIF 없는 JPEG Blob)
+ * growth: 판별용 없이 작은 저장용만 / small: 판별용 + 작은 저장용(여러 장을 한꺼번에 등록할 때)
  * 실패(HEIC 해독 불가 등) → PhotoError
  */
-export async function processPhoto(file, { growth = false } = {}) {
+export async function processPhoto(file, { growth = false, small = false } = {}) {
   const src = await decode(file);
   const w = src.width || src.naturalWidth;
   const h = src.height || src.naturalHeight;
   if (!w || !h) throw new PhotoError();
   const [identify, main, thumb] = await Promise.all([
     growth ? null : encode(src, sizeForIdentify(w, h), PHOTO.identify.quality),
-    growth ? encode(src, sizeForGrowth(w, h), PHOTO.growth.quality) : encode(src, sizeForMain(w, h), PHOTO.main.quality),
+    growth || small ? encode(src, sizeForGrowth(w, h), PHOTO.growth.quality) : encode(src, sizeForMain(w, h), PHOTO.main.quality),
     encode(src, sizeForThumb(w, h), PHOTO.thumb.quality),
   ]);
   src.close?.();

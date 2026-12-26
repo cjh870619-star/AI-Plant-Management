@@ -229,10 +229,12 @@ test.describe('이름 찾기 오류·설정 없음(2-6)', () => {
     await ch.setFiles([FIX + 'not-image.jpg']);
     await expect(page.getByRole('heading', { name: '이 사진은 읽을 수 없어요' })).toBeVisible();
   });
-  test('사진 6장 → 앞 5장만, 안내 문구', async ({ page }) => {
+  test('한 식물에 사진을 더해 5장을 넘으면 → 앞 5장만, 안내 문구', async ({ page }) => {
     await seed(page, { settings: DEMO });
     const [ch] = await Promise.all([page.waitForEvent('filechooser'), page.locator('.finder').click()]);
-    await ch.setFiles(Array(6).fill(PHOTO));
+    await ch.setFiles(Array(4).fill(PHOTO));
+    const [more] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: '사진 더하기' }).click()]);
+    await more.setFiles(Array(3).fill(PHOTO));
     await expect(page.getByText('5장까지 쓸 수 있어요. 앞의 5장만 담았어요.')).toBeVisible();
     await expect(page.locator('.thumbs img')).toHaveCount(5);
   });

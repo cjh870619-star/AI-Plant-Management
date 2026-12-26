@@ -253,3 +253,42 @@ html.scrolled .nav { box-shadow: 0 1px 0 var(--line); }
   :root[data-text="large"] .today-head h1 { font-size: 32px; }
   :root[data-text="large"] .seasons { grid-template-columns: 1fr 1fr; }
 }
+
+/* ---------- 여러 식물 한꺼번에 등록 ---------- */
+.split { display: flex; width: calc(100% - 32px); margin: 12px 16px 0; }
+.bulk-h { padding-top: 8px; }
+.bulk-h h1 { font-size: calc(28px*var(--fs)); }
+.bulk-h p { margin-top: 6px; font-size: calc(16px*var(--fs)); line-height: 1.5; text-wrap: pretty; }
+.bulk-h .small { font-size: calc(14px*var(--fs)); }
+.bulk-bar { height: 8px; margin-top: 10px; border-radius: 4px; background: var(--sunken); overflow: hidden; }
+.bulk-bar i { display: block; height: 100%; border-radius: 4px; background: var(--leaf); transition: width .3s; }
+.bulk-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 14px 16px 0; }
+.bulk-grid.in { margin: 12px 0 0; }
+.bt { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--sunken); }
+.bt img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bt.busy { box-shadow: inset 0 0 0 2px var(--leaf); }
+.bt.busy img, .bt.wait img { opacity: .55; }
+.bt .ic, .bt b { position: absolute; right: 4px; bottom: 4px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 11px; font-size: 14px; }
+.bt .ic { padding: 4px; background: var(--leaf-soft); color: var(--leaf); }
+.bt b { background: var(--ochre-soft); color: var(--ochre); }
+.bg { margin: 12px 16px 0; padding: 16px; }
+.bg-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bg-h > div { min-width: 0; }
+.bg-h h2 { font-size: calc(20px*var(--fs)); line-height: 1.35; overflow-wrap: anywhere; }
+.bg-h h2 span { font-size: calc(16px*var(--fs)); font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.bg-h .sci { font-size: calc(14px*var(--fs)); color: var(--ink-2); }
+.bg-h .btn { flex: none; height: 44px; padding: 0 14px; font-size: calc(15px*var(--fs)); }
+.bg .s { margin-top: 6px; font-size: calc(15px*var(--fs)); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.bg .more { width: 100%; min-height: 44px; font-size: calc(15px*var(--fs)); font-weight: 700; color: var(--indigo-text); }
+.bg .seg { margin-top: 12px; }
+.bg .more + .seg { margin-top: 4px; }
+.bg .seg button { white-space: nowrap; }
+.bulk-off { margin: 14px 16px 0; font-size: calc(15px*var(--fs)); color: var(--ink-2); }
+.bulk-off .link { min-height: 44px; padding: 0 6px; }
+.bigpic.small img { max-height: 30vh; }
+.bulk-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.bulk-opts button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border-radius: 22px; font-size: calc(16px*var(--fs)); font-weight: 600; text-align: left; box-shadow: inset 0 0 0 1.5px var(--line); }
+.bulk-opts .on { background: var(--indigo-soft); color: var(--indigo-text); box-shadow: none; }
+.bulk-opts .ic { width: 18px; height: 18px; }
+select.box { width: 100%; min-height: 48px; border: 0; background: var(--surface); color: var(--ink); font-family: inherit; }
+.nav .right .link { min-height: 44px; padding: 0 8px; white-space: nowrap; }
