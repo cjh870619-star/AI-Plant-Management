@@ -44,3 +44,13 @@ test('한국 이름 있는 도감 밖 후보로 등록 → 애칭·koName이 한
   const plants = await readStore(page, 'plants');
   expect(plants[0]).toMatchObject({ nickname: '소철', koName: '소철', scientificName: 'Cycas revoluta', nameStatus: 'not_in_catalog' });
 });
+
+test('도감에도 이름표에도 없는 종은 속 이름으로, 같은 무리에서 이름을 아는 종은 따로', async ({ page }) => {
+  await findWith(page, [sp('Euphorbia trigona', 0.4), sp('Euphorbia milii', 0.3), sp('Nepenthes alata', 0.2)]);
+  await expect(page.locator('.cand').nth(0).locator('.name')).toHaveText('꽃기린·포인세티아 무리');
+  await expect(page.locator('.cand').nth(1).locator('.name')).toHaveText('꽃기린');
+  await expect(page.locator('.cand').nth(2).locator('.name')).toHaveText('네펜데스 무리');
+  await page.screenshot({ path: 'test-results/konames-genus.png', fullPage: true });
+  await page.locator('.cand').nth(2).getByRole('button', { name: '이 이름으로 등록' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: '네펜데스 무리' })).toBeVisible();
+});

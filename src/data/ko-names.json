@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-15",
+  "version": "2026-12-26",
   "entries": [
     {
       "sci": "Pteris multifida",
@@ -1978,16 +1978,6 @@
       ]
     },
     {
-      "sci": "Euphorbia milii",
-      "synonyms": [],
-      "trade": "꽃기린",
-      "standard": null,
-      "display": "꽃기린",
-      "src": [
-        "https://ko.wikipedia.org/wiki/꽃기린"
-      ]
-    },
-    {
       "sci": "Sinningia speciosa",
       "synonyms": [],
       "trade": "글록시니아",
@@ -2197,6 +2187,104 @@
         "http://www.hoji.kr/product/a36"
       ],
       "note": "'립살리스'는 속 전체 통칭이기도 함."
+    },
+    {
+      "sci": "Goeppertia insignis",
+      "synonyms": [
+        "Goeppertia lancifolia",
+        "Calathea insignis",
+        "Calathea lancifolia"
+      ],
+      "trade": "칼라데아 인시그니스",
+      "standard": null,
+      "display": "칼라데아 인시그니스",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Yucca gigantea",
+      "synonyms": [
+        "Yucca elephantipes"
+      ],
+      "trade": "유카",
+      "standard": null,
+      "display": "유카",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "농사로에는 무늬 품종(무늬유카)으로 실림."
+    },
+    {
+      "sci": "Nephrolepis cordifolia",
+      "synonyms": [],
+      "trade": "더피고사리",
+      "standard": null,
+      "display": "더피고사리",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "농사로에는 품종 'Duffii'로 실림."
+    },
+    {
+      "sci": "Dendrobium bigibbum",
+      "synonyms": [
+        "Dendrobium phalaenopsis"
+      ],
+      "trade": "덴파레",
+      "standard": null,
+      "display": "덴파레",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Tillandsia cyanea",
+      "synonyms": [
+        "Wallisia cyanea"
+      ],
+      "trade": "틸란드시아",
+      "standard": null,
+      "display": "틸란드시아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Vriesea splendens",
+      "synonyms": [
+        "Lutheria splendens"
+      ],
+      "trade": "브리세아",
+      "standard": null,
+      "display": "브리세아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "농사로에는 속(Vriesea)으로 실림."
+    },
+    {
+      "sci": "Begonia × lucerna",
+      "synonyms": [
+        "Begonia lucerna"
+      ],
+      "trade": "목베고니아",
+      "standard": null,
+      "display": "목베고니아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ]
+    },
+    {
+      "sci": "Alpinia zerumbet",
+      "synonyms": [],
+      "trade": "알피니아",
+      "standard": null,
+      "display": "알피니아",
+      "src": [
+        "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
+      ],
+      "note": "농사로에는 '무늬알피니아'로 실림."
     }
   ]
 }

@@ -15,7 +15,7 @@ const part = (v) => {
 };
 export function html(strings, ...vals) {
   let out = strings[0];
-  for (let i = 0; i < vals.length; i++) out += part(vals[i]) + strings[i + 1];
+  for (let i = 0; i < vals.length; i++) out += (typeof vals[i] === 'boolean' && /\saria-[a-z]+="$/.test(strings[i]) ? String(vals[i]) : part(vals[i])) + strings[i + 1]; // aria-…="true|false"는 글자로
   return new Safe(out);
 }
 export const icon = (id, cls = 'ic') => raw(`<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`);

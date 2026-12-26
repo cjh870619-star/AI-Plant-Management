@@ -54,7 +54,20 @@ async function pickAndIdentify(page, mock = '1', { identify = true } = {}) {
   }
 }
 
+// 한꺼번에 등록: 시연 모드에서 사진 7장
+async function pickBulk(page) {
+  const d = DATA();
+  await seed(page, { ...d, settings: { ...d.settings, ...DEMO } });
+  const [ch] = await Promise.all([page.waitForEvent('filechooser'), page.locator('.finder').click()]);
+  await ch.setFiles(Array(7).fill(PHOTO));
+  await page.getByRole('button', { name: '사진 7장 이름 찾기' }).waitFor();
+}
+
 const SCREENS = {
+  B1_bulk_ready: async (page) => { await pickBulk(page); },
+  B2_bulk_run: async (page) => { await pickBulk(page); await page.locator('[data-act=bulk-run]').click(); await page.waitForSelector('.bt.done'); await page.waitForTimeout(350); },
+  B3_bulk_review: async (page) => { await pickBulk(page); await page.locator('[data-act=bulk-run]').click(); await page.waitForURL(/bulk\/review/); },
+  B4_bulk_sheet: async (page) => { await pickBulk(page); await page.locator('[data-act=bulk-run]').click(); await page.waitForURL(/bulk\/review/); await page.locator('.bg .bt').first().click(); await page.waitForTimeout(350); },
   S1_today: async (page) => { await seed(page, DATA()); },
   S1_today_empty: async (page) => { await seed(page, { plants: [plant({ id: 'p1' })], records: [rec('p1', 1)] }); },
   S2_plants: async (page) => { await seed(page, DATA()); await page.goto(APP + '#/plants'); },

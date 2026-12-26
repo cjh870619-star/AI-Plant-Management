@@ -8,6 +8,7 @@ import { CARE_KINDS, careOfPlant, skipCareUntil } from './lib/care.js';
 import { buildCandidates, catalogFor, norm } from './lib/match.js';
 import { identify, MAX_PHOTOS, ORGANS } from './lib/plantnet.js';
 import { processPhoto, PhotoError } from './lib/photo.js';
+import { BULK_MAX, CHECK, runBulk, groupItems, targetOf, entryTarget, nicknames } from './lib/bulk.js';
 import { exportBackup, serializeBackup, parseBackup, importBackup, backupFileName, reencodeBackupPhotos, MAX_FILE_CHARS } from './lib/backup.js';
 import { buildIcs } from './lib/ics.js';
 import { html, raw, icon } from './ui/html.js';
@@ -41,6 +42,7 @@ const st = {
   db: null, preview: false,
   plants: [], records: {}, photoUrls: new Map(), photoIds: new Set(), settings: {},
   find: { items: [], organs: [], sel: 0, loading: false, outcome: null, forPlantId: null },
+  bulk: null, // 여러 식물 한꺼번에 등록하는 중(등록하거나 그만두면 비움)
   catQ: '', catF: 'all',
   renameTarget: null, // 도감에서 이름을 정하는 중인 식물. 도감을 벗어나면 비움(onHashChange)
   carryPhoto: false, // 이름 찾기 결과에서 도감으로 넘어온 경우, 찍은 사진을 새 식물에 붙임
@@ -64,18 +66,22 @@ async function loadAll() {
 /** 지워진 사진의 주소를 치운다 */
 async function syncPhotos(ids) {
   st.photoIds = new Set(ids);
-  for (const [id, u] of st.photoUrls) if (!st.photoIds.has(id)) { URL.revokeObjectURL(u.thumb); URL.revokeObjectURL(u.main); st.photoUrls.delete(id); }
+  for (const [id, u] of st.photoUrls) if (!st.photoIds.has(id)) { URL.revokeObjectURL(u.thumb); if (u.main) URL.revokeObjectURL(u.main); st.photoUrls.delete(id); }
 }
 /** 사진은 아직 읽지 않은 것만 읽는다(id가 같으면 내용도 같음). 대표 사진은 처음에, 성장 사진은 그 식물을 열 때 */
-async function loadPhotos(ids) {
-  await Promise.all([...new Set(ids)].filter((id) => st.photoIds.has(id) && !st.photoUrls.has(id)).map(async (id) => {
-    const p = await st.db.get('photos', id);
-    if (!p || st.photoUrls.has(id)) return;
-    st.photoUrls.set(id, {
-      thumb: URL.createObjectURL(new Blob([p.thumb], { type: 'image/jpeg' })),
-      main: URL.createObjectURL(new Blob([p.main], { type: p.mime })),
-    });
-  }));
+async function loadPhotos(ids, { main = false } = {}) {
+  const need = [...new Set(ids)].filter((id) => st.photoIds.has(id) && (!st.photoUrls.has(id) || (main && !st.photoUrls.get(id).main)));
+  // 식물이 수백 개일 수 있어 몇 장씩 읽고, 큰 사진은 볼 때만 메모리에 올림
+  for (let i = 0; i < need.length; i += 12) {
+    await Promise.all(need.slice(i, i + 12).map(async (id) => {
+      const p = await st.db.get('photos', id);
+      if (!p) return;
+      const u = st.photoUrls.get(id) || {};
+      u.thumb ||= URL.createObjectURL(new Blob([p.thumb], { type: 'image/jpeg' }));
+      if (main) u.main ||= URL.createObjectURL(new Blob([p.main], { type: p.mime }));
+      st.photoUrls.set(id, u);
+    }));
+  }
 }
 const today = () => todayKst();
 const entryOf = (p) => (p?.catalogId ? CAT_BY_ID.get(p.catalogId) || null : null);
@@ -100,7 +106,7 @@ const entryIll = (entry, cls = '') => { const [k, bg] = illFor(entry); return il
 const noPhoto = (cls = '') => html`<div class="arch none ${cls}"><span>${T.K03none}</span></div>`;
 function plantPic(p, cls = '', big = false) {
   const u = p.photoId && st.photoUrls.get(p.photoId);
-  if (u) return html`<div class="arch photo ${cls}"><img src="${big ? u.main : u.thumb}" alt="${p.nickname} 사진"></div>`;
+  if (u) return html`<div class="arch photo ${cls}"><img src="${(big && u.main) || u.thumb}" alt="${p.nickname} 사진"></div>`;
   if (p.nameStatus === 'not_in_catalog') return noPhoto(cls);
   return entryIll(entryOf(p), cls);
 }
@@ -170,7 +176,7 @@ const recPhoto = (r) => (r.photoId && st.photoIds.has(r.photoId) ? r.photoId : n
 /** 사진이 있는 기록, 오래된 것부터 */
 const growthOf = (plantId) => (st.records[plantId] || []).filter(recPhoto).reverse();
 const recName = (r) => (r.type === 'note' && recPhoto(r) && !r.note ? T.GR06 : T.REC[r.type]);
-const recImg = (r, size = 'thumb') => { const u = st.photoUrls.get(r.photoId); return u ? html`<img src="${u[size]}" alt="${fmtMonthDay(r.date)} ${T.GR06}">` : ''; };
+const recImg = (r, size = 'thumb') => { const u = st.photoUrls.get(r.photoId); return u ? html`<img src="${u[size] || u.thumb}" alt="${fmtMonthDay(r.date)} ${T.GR06}">` : ''; };
 /** 연도가 섞이면 연도까지 */
 const growthDate = (r) => (r.date.slice(0, 4) === today().slice(0, 4) ? fmtMonthDay(r.date) : fmtFull(r.date));
 function growthSection(p) {
@@ -345,8 +351,11 @@ V.plant = (id) => {
   const cyc = intervalFor(p, e, season);
   const recs = st.records[p.id] || [];
   const sug = suggestionOf(p);
-  const need = recs.map(recPhoto).filter((x) => x && !st.photoUrls.has(x));
-  if (need.length) loadPhotos(need).then(() => { if (route().name === 'plant' && route().arg === p.id) renderKeep(); });
+  // 크게 보이는 것(대표 사진, 처음·최근 성장 사진)만 큰 사진으로, 나머지는 작은 사진으로
+  const grown = growthOf(p.id).map(recPhoto);
+  const large = [p.photoId, grown[0], grown.at(-1)].filter((x) => x && st.photoIds.has(x) && !st.photoUrls.get(x)?.main);
+  const small = grown.filter((x) => !st.photoUrls.has(x));
+  if (large.length || small.length) loadPhotos(large, { main: true }).then(() => loadPhotos(small)).then(() => { if (route().name === 'plant' && route().arg === p.id) renderKeep(); });
   const shown = st.allRecs === p.id ? recs : recs.slice(0, RECENT_RECORDS);
   const recIcon = { water: 'i-drop', check_wet: 'i-wet', fertilizer: 'i-fert', repot: 'i-pot', note: 'i-note' };
   return html`
@@ -432,6 +441,7 @@ V.find = () => {
     ${f.items.map((x, i) => html`<button class="${i === sel ? 'on' : ''}" data-act="sel-photo" data-arg="${i}" aria-label="사진 ${i + 1}"><img src="${x.url}" alt=""></button>`)}
     ${f.items.length < MAX_PHOTOS ? html`<button class="add-ph" data-act="add-photo" aria-label="사진 더하기">${icon('i-plus')}</button>` : ''}
   </div>
+  ${f.items.length > 1 && !f.forPlantId && !f.loading ? html`<button class="btn btn-line split" data-act="bulk-split">${T.BK.split}</button>` : ''}
   <div class="organ"><div class="q">${T.F04(sel + 1)} <span>${T.F04s}</span></div>
     <div class="seg" role="radiogroup">${ORGANS.map((o) => html`<button role="radio" aria-checked="${organ === o}" class="${organ === o ? 'on' : ''}" data-act="organ" data-arg="${o}">${ORGAN_KO[o]}</button>`)}</div></div>
   <p class="tip">${icon('i-leaf')}<span>${T.F03}</span></p>
@@ -459,10 +469,17 @@ function dockFind() {
     ${Number.isInteger(rem) && rem < 50 && !mock ? html`<p class="remain">${T.E05(rem)}</p>` : ''}</div>`;
 }
 
+/** 도감 밖 후보에 보여 줄 한국 이름: 종 이름표 → 속 이름('네펜데스 무리') → 없으면 null */
+function candKo(c) {
+  if (c.ko) return c.ko.name;
+  const g = GENUS_KO[c.genus] || GENUS_KO[c.sci.split(' ')[0]] || (c.kind === 'genus' ? CAT_BY_ID.get(c.catalogIds[0]).nameKo : null);
+  return g ? T.K02t(g) : null;
+}
+
 function candCard(c, i) {
   const pct = Math.round(c.score * 100);
   const pctEl = html`<span class="pct">${T.P05(pct)}</span>`;
-  const merged = c.mergedCount > 1 ? html`<p class="small muted" style="margin-top:6px">${T.K04(c.mergedCount)}</p>` : '';
+  const merged = c.mergedCount > 1 ? html`<p class="small muted" style="margin-top:6px">${(c.kind === 'genus' ? T.K04g : T.K04)(c.mergedCount)}</p>` : '';
   if (c.kind === 'species') {
     const e = CAT_BY_ID.get(c.catalogIds[0]);
     return html`<article class="card cand" data-cand="${i}" data-pct="${pct}">
@@ -473,16 +490,15 @@ function candCard(c, i) {
   }
   if (c.kind === 'genus') {
     const members = c.catalogIds.map((id) => CAT_BY_ID.get(id));
-    const gko = GENUS_KO[c.genus] || members[0].nameKo;
     return html`<article class="card cand" data-cand="${i}" data-pct="${pct}">
-      <div class="top">${entryIll(members[0])}<div>${chipLevel(c.level)}${pctEl}<div class="name">${c.ko ? c.ko.name : T.K02t(gko)}</div><div class="sci">${c.sci}</div></div></div>
+      <div class="top">${entryIll(members[0])}<div>${chipLevel(c.level)}${pctEl}<div class="name">${candKo(c)}</div><div class="sci">${c.sci}</div></div></div>
       <div class="note c-info">${T.Pline[c.level]} ${T.K02}</div>${merged}
       <p class="genus-warn" data-testid="genus-warn">${icon('i-alert')}<span>${T.K02warn}</span></p>
       <div class="members">${members.map((m) => html`<button data-act="reg-member" data-arg="${i}:${m.id}">${entryIll(m)}<span class="m">${m.nameKo}</span>${icon('i-next')}</button>`)}</div>
       <div class="acts" style="grid-template-columns:1fr"><button class="btn btn-line" data-act="reg-sci" data-arg="${i}">${T.K02sci}</button></div></article>`;
   }
   return html`<article class="card cand" data-cand="${i}" data-pct="${pct}">
-    <div class="top">${noPhoto()}<div>${chipLevel(c.level)}${pctEl}${c.ko ? html`<div class="name">${c.ko.name}</div><div class="sci">${c.sci}</div>`
+    <div class="top">${noPhoto()}<div>${chipLevel(c.level)}${pctEl}${candKo(c) ? html`<div class="name">${candKo(c)}</div><div class="sci">${c.sci}</div>`
       : html`<div class="name sci" style="font-size:calc(20px*var(--fs));color:var(--ink)">${c.sci}</div><div class="small muted" data-testid="no-ko">${T.K03noKo}</div>${c.commonNames.length ? html`<div class="sci" style="font-style:normal;font-family:var(--sans)">${T.K03ref}: ${c.commonNames[0]}</div>` : ''}`}</div></div>
     <div class="note c-low">${T.Pline[c.level]} ${T.K03}</div>${merged}
     <div class="acts" style="grid-template-columns:1fr"><button class="btn btn-line" data-act="reg-sci" data-arg="${i}">${T.K03reg}</button></div></article>`;
@@ -517,6 +533,7 @@ V.add = () => html`
   ${nav('내 식물', '', '', T.G02t)}
   <div class="pad" style="padding-top:8px"><h1 class="h-display" style="font-size:calc(28px*var(--fs))">${T.G02t}</h1><p class="muted" style="margin-top:6px;font-size:calc(16px*var(--fs));line-height:1.5">${T.G02}</p></div>
   <button class="card opt main" data-act="find-start"><span class="oi">${icon('i-camera')}</span><span><span class="t" style="display:block">사진으로 이름 찾기</span><span class="s" style="display:block">사진을 고르면 이름 후보를 보여 드려요</span></span>${icon('i-next')}</button>
+  <button class="card opt" data-act="bulk-start"><span class="oi">${icon('i-plants')}</span><span><span class="t" style="display:block">${T.BK.opt}</span><span class="s" style="display:block">${T.BK.optS}</span></span>${icon('i-next')}</button>
   <button class="card opt" data-act="go" data-arg="#/catalog"><span class="oi">${icon('i-book')}</span><span><span class="t" style="display:block">도감에서 고르기</span><span class="s" style="display:block">이름을 알면 검색해서 바로 등록해요</span></span>${icon('i-next')}</button>
   <button class="card opt" data-act="register-unknown"><span class="oi">${icon('i-leaf')}</span><span><span class="t" style="display:block">${T.U01t}</span><span class="s" style="display:block">${T.U01s}</span></span>${icon('i-next')}</button>
   ${lensClosed()}`;
@@ -646,7 +663,7 @@ function route() {
   const parts = path.split('/').filter(Boolean);
   return { name: parts[0] || 'today', arg: parts.slice(1).join('/') ? decodeURIComponent(parts.slice(1).join('/')) : null, query: h.split('?')[1] || '' };
 }
-const TAB_OF = { today: 'today', plants: 'plants', plant: 'plants', add: 'plants', check: 'plants', settings: 'plants', find: 'find', catalog: 'catalog' };
+const TAB_OF = { today: 'today', plants: 'plants', plant: 'plants', add: 'plants', check: 'plants', settings: 'plants', find: 'find', bulk: 'find', catalog: 'catalog' };
 
 // 복구 화면(보안 S2): 화면을 그리다 예외가 나도 백업·설정으로 갈 수 있게
 const recoveryView = () => html`<section class="card err" data-testid="recovery"><div class="em">${icon('i-info')}</div><h1 class="h-display">${T.R01.t}</h1><p>${T.R01.p}</p>
@@ -680,6 +697,7 @@ function renderRoute() {
   else if (r.name === 'check') body = V.check(id, r.query);
   else if (r.name === 'find' && r.arg === 'result') body = V.result();
   else if (r.name === 'find') { body = V.find(); dock = dockFind(); }
+  else if (r.name === 'bulk') { body = r.arg === 'review' ? V.bulkReview() : V.bulk(); dock = r.arg === 'review' ? dockBulkReview() : dockBulk(); }
   else if (r.name === 'add') body = V.add();
   else if (r.name === 'catalog' && r.arg) { body = V.dex(id); cta = dockDex(id); }
   else if (r.name === 'catalog') body = V.catalog();
@@ -823,7 +841,7 @@ function sheetRecord(plantId) {
 async function viewPhoto(recId) {
   const r = Object.values(st.records).flat().find((x) => x.id === recId);
   if (!r || !recPhoto(r)) return;
-  await loadPhotos([r.photoId]);
+  await loadPhotos([r.photoId], { main: true });
   const g = growthOf(r.plantId);
   const i = g.findIndex((x) => x.id === recId);
   const step = (d, label) => html`<button class="btn btn-line" data-act="view-photo" data-arg="${g[i + d]?.id || ''}" ${g[i + d] ? '' : 'disabled'}>${label}</button>`;
@@ -876,6 +894,7 @@ async function onPicked(files) {
   if (!files.length) return;
   if (mode === 'replace-photo') return replacePhoto(files[0]);
   if (mode === 'record') return attachRecPhoto(files[0]);
+  if (mode === 'bulk' || (mode === 'new' && files.length > MAX_PHOTOS && !st.pendingFor)) return startBulk(files);
   const f = st.find;
   if (mode === 'new') {
     for (const it of f.items) URL.revokeObjectURL(it.url);
@@ -952,6 +971,256 @@ async function runIdentify() {
 async function setSetting(k, v) {
   await st.db.setSetting(k, v);
   st.settings[k] = v;
+}
+
+// ---------------------------------------------------------------- 여러 식물 한꺼번에 등록
+const BULK_NAMES = { entry: (id) => CAT_BY_ID.get(id).nameKo, genus: (c) => candKo(c) };
+const bulkGroups = () => groupItems(st.bulk.items, BULK_NAMES);
+const bulkMode = (g) => st.bulk.modes[g.key] || (g.key === CHECK ? 'off' : 'each');
+const bulkLeft = () => st.bulk.items.filter((it) => !it.off && ['wait', 'busy', 'fail'].includes(it.state)).length;
+/** 이 묶음에서 새로 생길 식물 수 */
+const bulkPlants = (g) => ({ off: 0, one: 1, each: g.items.length })[g.items.length > 1 || bulkMode(g) !== 'one' ? bulkMode(g) : 'each'];
+const bulkQuit = () => html`<button class="link" data-act="bulk-quit">${T.BK.quit}</button>`;
+const bulkEmpty = () => html`${nav('뒤로', T.BK.nav)}<div class="empty" style="margin-top:20px">${friend('find', 104)}<div class="h-display">${T.BK.opt}</div><p>${T.BK.optS}</p><button class="btn btn-primary" data-act="bulk-start">${icon('i-camera')}사진 고르기</button></div>`;
+const bulkTile = (it) => html`<span class="bt ${it.state}" id="bt-${it.i}" role="img" aria-label="사진 ${it.i + 1} ${T.BK.st[it.state]}">${it.url ? html`<img src="${it.url}" alt="">` : ''}${it.state === 'done' ? icon('i-check') : ['none', 'fail', 'bad'].includes(it.state) ? html`<b>?</b>` : ''}</span>`;
+
+V.bulk = () => {
+  const b = st.bulk;
+  if (!b) return bulkEmpty();
+  const total = b.items.length;
+  if (b.phase === 'ready') {
+    return html`${nav('뒤로', T.BK.nav, bulkQuit())}
+    ${b.over ? html`<p class="warnline on" style="margin:0 16px 10px">${T.BK.over(BULK_MAX)}</p>` : ''}
+    <div class="empty" style="margin-top:20px">${friend('find', 104)}<h1 class="h-display">${T.BK.t(total)}</h1><p>${T.BK.s}</p></div>
+    <p class="tip">${icon('i-info')}<span>${T.BK.cost(total)}</span></p>`;
+  }
+  const found = total - bulkLeft();
+  const failed = b.items.filter((it) => it.state === 'fail').length;
+  const head = b.phase === 'run' ? T.BK.run : b.stop ? '' : bulkLeft() ? T.BK.paused : T.BK.rt(bulkGroups().filter((g) => g.key !== CHECK).length);
+  return html`${nav('뒤로', T.BK.nav, bulkQuit())}
+  <div class="pad bulk-h"><h1 class="h-display">${head || T.BK.paused}</h1><p class="muted" id="bulkN" role="status">${T.BK.prog(found, total)}</p>
+    <div class="bulk-bar"><i id="bulkBar" style="width:${(found / total) * 100}%"></i></div>
+    ${b.phase === 'run' ? html`<p class="small muted">${T.BK.keep}</p>` : ''}</div>
+  ${b.phase !== 'run' && b.stop ? html`<p class="tip">${icon('i-info')}<span>${T.BK.stop[b.stop] || T.BK.stop.server}</span></p>` : b.phase !== 'run' && failed ? html`<p class="tip">${icon('i-info')}<span>${T.BK.failed(failed)}</span></p>` : ''}
+  <div class="bulk-grid">${b.items.map(bulkTile)}</div>`;
+};
+function dockBulk() {
+  const b = st.bulk;
+  if (!b) return '';
+  if (b.phase === 'run') return html`<button class="btn btn-line btn-block" data-act="bulk-pause" ${b.pausing ? raw('disabled') : ''}>${T.BK.pause}</button>`;
+  const blocked = !mockMode() && st.settings.idBlockedUntil && new Date(st.settings.idBlockedUntil) > new Date();
+  const none = !PLANTNET_API_KEY && !mockMode();
+  const left = bulkLeft();
+  const any = b.items.some((it) => !['wait', 'busy'].includes(it.state));
+  const see = (cls, label) => html`<button class="btn ${cls} btn-block" data-act="bulk-review">${label}</button>`;
+  if (b.phase === 'ready' && !blocked && !none) {
+    return html`<div class="notice"><b>${T.F05b}</b> ${T.F05}</div><button class="btn btn-primary btn-block" data-act="bulk-run">${icon('i-search')}${T.BK.start(left)}</button>`;
+  }
+  if (!left) return see('btn-primary', T.BK.done);
+  if (blocked || none) {
+    const e = blocked ? T.E.limit : T.E.notConfigured;
+    return html`${b.stop ? '' : html`<div class="notice">${e.t}</div>`}${any ? see('btn-primary', T.BK.review) : html`<button class="btn btn-block" disabled>${blocked ? T.E04btn : e.t}</button>`}`;
+  }
+  return html`<button class="btn btn-primary btn-block" data-act="bulk-run">${icon('i-search')}${T.BK.resume(left)}</button>${any ? html`<div style="margin-top:8px">${see('btn-line', T.BK.review)}</div>` : ''}`;
+}
+
+const BULK_SHOWN = 10; // 묶음에서 처음 보이는 사진 수
+function bulkGroupCard(g) {
+  const n = g.items.length;
+  const check = g.key === CHECK;
+  const open = st.bulk.open.has(g.key);
+  const mode = bulkMode(g);
+  const sci = check ? null : g.items[0].target.spec.catalogId ? CAT_BY_ID.get(g.items[0].target.spec.catalogId).scientificName : new Set(g.items.map((x) => x.target.spec.scientificName)).size === 1 ? g.items[0].target.spec.scientificName : null;
+  const modes = check ? [['off', T.BK.none], ['each', T.BK.unknown]] : [['each', T.BK.each(n)], ...(n > 1 ? [['one', T.BK.one]] : []), ['off', T.BK.none]];
+  return html`<section class="card bg" data-group="${g.key}">
+    <div class="bg-h"><div><h2>${check ? T.BK.check : g.name} <span>${T.BK.n(n)}</span></h2>${sci && sci !== g.name ? html`<div class="sci">${sci}</div>` : ''}</div>${check ? '' : html`<button class="btn btn-soft" data-act="bulk-group" data-arg="${g.key}">${T.BK.rename}</button>`}</div>
+    ${check ? html`<p class="s">${T.BK.checkS}</p>` : ''}
+    <div class="bulk-grid in">${(open ? g.items : g.items.slice(0, BULK_SHOWN)).map(({ it }) => {
+      const unsure = !check && !it.assign && it.cards[0].level === 'mid';
+      return html`<button class="bt" data-act="bulk-photo" data-arg="${it.i}" aria-label="${check ? T.BK.check : g.name} 사진 ${it.i + 1}${unsure ? ', 한 번 더 확인' : ''}">${it.url ? html`<img src="${it.url}" alt="">` : ''}${unsure ? html`<b>?</b>` : ''}</button>`;
+    })}</div>
+    ${n > BULK_SHOWN ? html`<button class="more" data-act="bulk-more" data-arg="${g.key}" aria-expanded="${open}">${open ? T.BK.less : T.BK.more(n - BULK_SHOWN)}</button>` : ''}
+    <div class="seg" role="radiogroup" aria-label="등록 방법">${modes.map(([k, label]) => html`<button role="radio" aria-checked="${mode === k}" class="${mode === k ? 'on' : ''}" data-act="bulk-mode" data-arg="${k}|${g.key}">${label}</button>`)}</div>
+    ${mode === 'one' && n > 1 ? html`<p class="s">${T.BK.oneS(n - 1)}</p>` : ''}</section>`;
+}
+V.bulkReview = () => {
+  const b = st.bulk;
+  if (!b) return bulkEmpty();
+  const groups = bulkGroups();
+  const bad = b.items.filter((it) => it.state === 'bad').length;
+  const off = b.items.filter((it) => it.off).length;
+  const unsure = groups.some((g) => g.key !== CHECK && g.items.some(({ it }) => !it.assign && it.cards[0].level === 'mid'));
+  return html`${nav('사진', T.BK.nav, bulkQuit())}
+  <div class="pad bulk-h"><h1 class="h-display">${T.BK.rt(groups.filter((g) => g.key !== CHECK).length)}</h1><p class="muted">${T.BK.rs}${unsure ? ` ${T.BK.rq}` : ''}</p>
+    ${bad ? html`<p class="small muted">${T.BK.bad(bad)}</p>` : ''}</div>
+  ${groups.map(bulkGroupCard)}
+  ${off ? html`<p class="bulk-off">${T.BK.off(off)} <button class="link" data-act="bulk-undrop">${T.BK.offBack}</button></p>` : ''}
+  <p class="src">이름 판별: Pl@ntNet 제공. 사진만으로 찾은 이름이라 틀릴 수 있어요.</p>`;
+};
+function dockBulkReview() {
+  if (!st.bulk) return '';
+  const n = bulkGroups().reduce((a, g) => a + bulkPlants(g), 0);
+  const busy = st.bulk.saving;
+  return html`<button class="btn btn-primary btn-block" data-act="bulk-register" ${!n || busy ? raw('disabled') : ''}>${busy ? T.BK.saving : T.BK.reg(n)}</button>`;
+}
+/** 사진(들)의 이름 고르기: 그 사진의 후보 → 이미 나온 다른 묶음 → 도감 전체 */
+function sheetBulk(items) {
+  const b = st.bulk;
+  b.chosen = items;
+  const now = new Set(items.map((it) => bulkGroups().find((g) => g.items.some((x) => x.it === it))?.key));
+  const byKey = new Map();
+  const add = (t, score) => { const o = byKey.get(t.key) || { t, score: 0 }; o.score += score; byKey.set(t.key, o); };
+  for (const it of items) for (const c of it.cards || []) add(targetOf(c, BULK_NAMES), c.score);
+  const cands = [...byKey.values()].sort((x, y) => y.score - x.score).slice(0, 5).map((o) => o.t);
+  const others = bulkGroups().filter((g) => g.key !== CHECK && !cands.some((t) => t.key === g.key)).map((g) => g.items[0].target);
+  b.options = [...cands, ...others];
+  const one = items.length === 1 ? items[0] : null;
+  openSheet(html`<div class="grab"></div><h2>${T.BK.pick}</h2>${one ? '' : html`<p class="sub">${T.BK.pickN(items.length)}</p>`}
+    ${one?.mainUrl ? html`<div class="bigpic small"><img src="${one.mainUrl}" alt="고른 사진"></div>` : ''}
+    <div class="bulk-opts">${b.options.map((t, i) => { const on = now.size === 1 && now.has(t.key); return html`<button class="${on ? 'on' : ''}" aria-pressed="${on}" data-act="bulk-assign" data-arg="${i}"><span>${t.name}</span>${on ? icon('i-check') : ''}</button>`; })}</div>
+    <div class="field"><label for="bulkDex">${T.BK.dex}</label><select id="bulkDex" class="box"><option value="">고르세요</option>${[...CAT].sort((x, y) => x.nameKo.localeCompare(y.nameKo, 'ko')).map((e) => html`<option value="${e.id}">${e.nameKo}</option>`)}</select></div>
+    <div class="step2">${now.has(CHECK) ? '' : html`<button class="btn btn-line" data-act="bulk-later">${T.BK.later}</button>`}<button class="btn btn-line" data-act="bulk-drop">${T.BK.drop(items.length)}</button></div>`);
+}
+function assignBulk(target) {
+  for (const it of st.bulk.chosen) it.assign = target;
+  closeOverlays();
+  renderKeep();
+}
+
+function clearBulk() {
+  for (const it of st.bulk?.items || []) dropBulkUrls(it);
+  st.bulk = null;
+}
+function dropBulkUrls(it) {
+  if (it.url) URL.revokeObjectURL(it.url);
+  if (it.mainUrl) URL.revokeObjectURL(it.mainUrl);
+}
+async function startBulk(files, { replace = false } = {}) {
+  clearBulk();
+  st.bulk = { phase: 'ready', over: files.length > BULK_MAX, stop: null, pausing: false, saving: false, modes: {}, open: new Set(), chosen: [], options: [],
+    items: files.slice(0, BULK_MAX).map((file, i) => ({ i, file, state: 'wait', off: false })) };
+  await go('#/bulk', { replace });
+}
+async function findBulk() {
+  const b = st.bulk;
+  if (!b || b.phase === 'run') return;
+  Object.assign(b, { phase: 'run', stop: null, pausing: false });
+  render();
+  let lock = null; // 찾는 동안 화면이 꺼지지 않게(되는 기기만)
+  try { lock = await navigator.wakeLock?.request('screen'); } catch { /* 보조 기능 */ }
+  const gone = () => st.bulk !== b;
+  const stop = await runBulk(b.items, {
+    halted: () => gone() || b.pausing,
+    prepare: async (it) => {
+      if (it.main) return;
+      const out = await processPhoto(it.file, { small: true });
+      Object.assign(it, { file: null, identify: out.identify, main: out.main, thumb: out.thumb });
+      if (!gone()) Object.assign(it, { url: URL.createObjectURL(out.thumb), mainUrl: URL.createObjectURL(out.main) });
+    },
+    find: async (it) => {
+      const out = await identify({ images: [it.identify] }, {
+        apiKey: PLANTNET_API_KEY, lang: PLANTNET_LANG, online: navigator.onLine, mock: mockMode(),
+        blockedUntil: mockMode() ? null : st.settings.idBlockedUntil,
+      });
+      if (out.ok) {
+        it.cards = buildCandidates(out.results, CAT, (sci) => lookupKo(sci, KO_IX));
+        if (out.remaining !== null) b.remaining = Math.min(b.remaining ?? Infinity, out.remaining);
+      } else if (out.kind === 'limit' && out.blockedUntil && !mockMode()) await setSetting('idBlockedUntil', out.blockedUntil);
+      if (out.ok || out.kind === 'notfound') it.identify = null; // 판별용 큰 사진은 다 쓰면 놓아줌
+      return out;
+    },
+    onItem: (it) => { if (!gone()) tickBulk(it); },
+  });
+  lock?.release?.().catch(() => {});
+  if (gone()) return;
+  Object.assign(b, { phase: 'rest', stop, pausing: false });
+  if (Number.isFinite(b.remaining) && !mockMode()) await setSetting('lastRemaining', b.remaining);
+  if (route().name !== 'bulk') return;
+  if (!stop && !bulkLeft() && !route().arg) await go('#/bulk/review'); else renderKeep();
+}
+/** 수백 장을 찾는 동안 화면 전체를 다시 그리지 않고 바뀐 사진만 */
+function tickBulk(it) {
+  const el = $(`#bt-${it.i}`);
+  if (!el) return;
+  el.outerHTML = String(bulkTile(it));
+  const total = st.bulk.items.length;
+  const found = total - bulkLeft();
+  $('#bulkN').textContent = T.BK.prog(found, total);
+  $('#bulkBar').style.width = `${(found / total) * 100}%`;
+}
+
+async function registerBulk() {
+  const b = st.bulk;
+  if (!b || b.saving) return;
+  b.saving = true;
+  renderKeep();
+  const first = !st.plants.length;
+  const names = st.plants.map((p) => p.nickname);
+  const made = { plants: [], records: [], photos: [] };
+  const t0 = Date.now();
+  const bytes = async (it, id) => ({ id, mime: 'image/jpeg', main: await it.main.arrayBuffer(), thumb: await it.thumb.arrayBuffer() });
+  let failed = null;
+  try {
+    for (const g of bulkGroups()) {
+      const n = bulkPlants(g);
+      if (!n) continue;
+      const unknown = g.key === CHECK;
+      const nick = nicknames(unknown ? T.U02('').trim() : g.name, n, names, { always: unknown });
+      names.push(...nick);
+      for (let k = 0; k < n; k++) {
+        const mine = n === 1 ? g.items : [g.items[k]]; // '한 식물로'면 묶음 전체
+        const { it, target } = mine[0];
+        const spec = target?.spec || { nameStatus: 'unknown' };
+        const e = spec.catalogId ? CAT_BY_ID.get(spec.catalogId) : null;
+        const top = it.out?.results?.[0];
+        const at = new Date(t0 + made.plants.length).toISOString(); // 화면 순서가 묶음 순서와 같게 1ms씩
+        const photos = [];
+        // 아직 읽지 않은 사진(횟수를 다 써서 남은 것)은 여기서 읽음. 읽을 수 없으면 사진 없이 등록
+        for (const { it: x } of mine) {
+          if (!x.main) try { Object.assign(x, await processPhoto(x.file, { growth: true }), { file: null }); } catch { continue; }
+          photos.push(await bytes(x, uid()));
+        }
+        const plant = {
+          id: uid(), nickname: nick[k], nameStatus: spec.nameStatus, catalogId: e?.id || null,
+          scientificName: e ? e.scientificName : spec.scientificName || null, koName: e ? null : spec.koName || null, commonNameRef: spec.commonNameRef || null,
+          photoId: photos[0]?.id || null, location: '', acquiredAt: today(), water: { override: null, snoozeUntil: null }, memo: '',
+          idHistory: top ? [{ at, topScientificName: top.sci, score: top.score, engineVersion: it.out.version || '' }] : [], archived: false, createdAt: at, updatedAt: at,
+        };
+        const records = photos.slice(1).map((ph) => ({ id: uid(), plantId: plant.id, type: 'note', date: today(), note: '', photoId: ph.id, createdAt: at }));
+        await st.db.tx(['plants', 'photos', 'records', 'settings'], (s) => {
+          for (const ph of photos) s.photos.put(ph);
+          for (const r of records) s.records.put(r);
+          s.plants.put(plant);
+          s.settings.put({ key: 'lastChangeAt', value: at });
+        });
+        for (const x of mine) x.it.saved = true;
+        made.plants.push(plant.id);
+        made.records.push(...records.map((r) => r.id));
+        made.photos.push(...photos.map((ph) => ph.id));
+      }
+    }
+  } catch (e) {
+    console.error(e);
+    failed = e;
+  }
+  if (first && made.plants.length) requestPersist();
+  if (failed) { // 등록한 것은 빼고 나머지는 그대로 남겨 다시 시도할 수 있게
+    for (const it of b.items) if (it.saved) dropBulkUrls(it);
+    b.items = b.items.filter((it) => !it.saved).map((it, i) => Object.assign(it, { i }));
+    b.saving = false;
+    await loadAll();
+    renderKeep();
+    toast((failed.name === 'QuotaExceededError' ? T.BK.part : T.BK.partErr)(made.plants.length));
+    return;
+  }
+  clearBulk();
+  await loadAll();
+  await go('#/plants', { replace: true });
+  toast(T.BK.okS, async () => {
+    await st.db.tx(['plants', 'photos', 'records'], (s) => { for (const k of ['plants', 'photos', 'records']) for (const id of made[k]) s[k].delete(id); });
+    await loadAll();
+    render();
+  }, { mood: 'photo', title: T.BK.ok(made.plants.length) });
 }
 
 // ---------------------------------------------------------------- 등록
@@ -1195,17 +1464,36 @@ const A = {
     go(arg);
   },
   tab: (arg) => {
-    if (arg === 'find') { openPicker('new'); return; }
+    if (arg === 'find') { if (st.bulk) go('#/bulk'); else openPicker('new'); return; }
     go({ today: '#/today', plants: '#/plants', catalog: '#/catalog' }[arg]);
   },
   back: () => {
     if (st.navDepth > 0 && history.length > 1) { st.navDepth -= 1; history.back(); return; }
     const r = route();
     if (r.name === 'check' && r.arg) { go(`#/plant/${r.arg}`, { replace: true }); return; }
-    go(r.name === 'plant' || r.name === 'add' || r.name === 'settings' ? '#/plants' : r.name === 'catalog' ? '#/catalog' : r.name === 'find' && r.arg ? '#/find' : '#/today', { replace: true });
+    go(r.name === 'plant' || r.name === 'add' || r.name === 'settings' ? '#/plants' : r.name === 'catalog' ? '#/catalog' : r.name === 'find' && r.arg ? '#/find' : r.name === 'bulk' && r.arg ? '#/bulk' : '#/today', { replace: true });
   },
   'open-plant': (id) => go(`#/plant/${id}`),
   'find-start': () => openPicker('new'),
+  'bulk-start': () => { if (st.bulk) go('#/bulk'); else openPicker('bulk'); },
+  'bulk-split': () => {
+    const photos = st.find.items.map((x) => x.main);
+    clearFind();
+    return startBulk(photos, { replace: true });
+  },
+  'bulk-run': () => findBulk(),
+  'bulk-pause': () => { st.bulk.pausing = true; render(); },
+  'bulk-review': () => go('#/bulk/review'),
+  'bulk-quit': () => confirmDialog(T.BK.quitT, T.BK.quitS, T.BK.quitY, T.BK.quitN, async () => { clearBulk(); await go('#/today', { replace: true }); }),
+  'bulk-more': (key) => { const o = st.bulk.open; if (!o.delete(key)) o.add(key); renderKeep(); },
+  'bulk-mode': (arg) => { const [mode, ...key] = arg.split('|'); st.bulk.modes[key.join('|')] = mode; renderKeep(); },
+  'bulk-photo': (i) => sheetBulk([st.bulk.items[+i]]),
+  'bulk-group': (key) => sheetBulk(bulkGroups().find((g) => g.key === key).items.map((x) => x.it)),
+  'bulk-assign': (n) => assignBulk(st.bulk.options[+n]),
+  'bulk-later': () => assignBulk(null),
+  'bulk-drop': () => { for (const it of st.bulk.chosen) it.off = true; closeOverlays(); renderKeep(); },
+  'bulk-undrop': () => { for (const it of st.bulk.items) it.off = false; renderKeep(); },
+  'bulk-register': () => registerBulk(),
   'find-for': async (id) => {
     const p = st.plants.find((x) => x.id === id);
     const ph = p?.photoId && (await st.db.get('photos', p.photoId));
@@ -1239,7 +1527,7 @@ const A = {
     const k = T.K02confirm;
     confirmDialog(k.t, k.p, k.yes, k.no, () => register({ catalogId: id, nameStatus: 'confirmed' }, { withPhoto: true }));
   },
-  'reg-sci': (i) => regCandidate(+i, (c) => ({ scientificName: c.sci, nameStatus: 'not_in_catalog', koName: c.ko?.name || null, commonNameRef: c.commonNames[0] || null })),
+  'reg-sci': (i) => regCandidate(+i, (c) => ({ scientificName: c.sci, nameStatus: 'not_in_catalog', koName: c.kind === 'genus' ? c.ko?.name || null : candKo(c), commonNameRef: c.commonNames[0] || null })),
   'reg-catalog': (id) => register({ catalogId: id, nameStatus: 'confirmed' }, { withPhoto: st.carryPhoto }),
   'reg-name': (sci) => {
     const o = lookupKo(sci, KO_IX);
@@ -1516,6 +1804,7 @@ export async function start({ preview = false } = {}) {
   });
   document.addEventListener('change', async (e) => {
     if (e.target.id === 'calTime' && /^\d{2}:\d{2}$/.test(e.target.value)) { await setSetting('calendarTime', e.target.value); render(); }
+    if (e.target.id === 'bulkDex' && CAT_BY_ID.has(e.target.value)) assignBulk(entryTarget(e.target.value, CAT_BY_ID.get(e.target.value).nameKo));
     if (e.target.id === 'recDate') $('#recWarn')?.classList.toggle('on', e.target.value > today());
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeOverlays(); });
@@ -1538,6 +1827,7 @@ export async function start({ preview = false } = {}) {
     render();
     scrollTo(0, 0);
   });
+  addEventListener('beforeunload', (e) => { if (st.bulk && st.bulk.phase !== 'ready') e.preventDefault(); }); // 찾은 이름은 아직 저장 전
   addEventListener('scroll', markScrolled, { passive: true });
   addEventListener('resize', syncDockPadding);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });

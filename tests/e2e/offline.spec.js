@@ -21,7 +21,7 @@ test('서비스워커 저장 후 오프라인에서 열림(하위 경로 /plant-
   await page.locator('.tile', { hasText: '몬디' }).click();
   await expect(page.getByTestId('care-summary')).toBeVisible();
   await page.getByRole('button', { name: '도감' }).click();
-  await expect(page.locator('.cat')).toHaveCount(50);
+  await expect(page.locator('.cat')).toHaveCount(52);
   await page.locator('.cat', { hasText: '호야' }).click();
   await expect(page.getByRole('heading', { level: 1, name: '호야' })).toBeVisible();
   // 오프라인 상태에서 다른 주소로 바로 열기(새 탭)

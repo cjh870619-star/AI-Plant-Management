@@ -44,7 +44,7 @@ test('미리보기 파일: 요청은 파일 자신과 data:/blob: 뿐, 시연 �
   await page.goto(URL_ + '#/plants');
   await expect(page.getByText('스킨답서스').first()).toBeVisible();
 
-  // 도감 50종
+  // 도감 52종
   await page.goto(URL_ + '#/catalog');
   await expect(page.locator('#app')).toContainText('몬스테라');
 
