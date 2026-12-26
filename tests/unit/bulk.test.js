@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { groupItems, targetOf, entryTarget, nicknames, runBulk, CHECK, BULK_FAILS } from '../../src/lib/bulk.js';
 
-const names = { entry: (id) => ({ milii: '꽃기린', pilea: '필레아 페페' })[id], genus: (c) => (c.genus === 'Nepenthes' ? '네펜데스 무리' : null) };
+const names = { entry: (id) => ({ milii: '꽃기린', pilea: '필레아 페페' })[id], guess: (c) => (c.genus === 'Nepenthes' ? `네펜데스 ${c.sci.split(' ')[1]}` : null) };
 const sp = (id, score = 0.7) => ({ kind: 'species', catalogIds: [id], sci: id, score, level: score >= 0.5 ? 'high' : score >= 0.2 ? 'mid' : 'low', commonNames: [] });
 const none = (sci, score = 0.7, ko = null) => ({ kind: 'none', catalogIds: [], sci, genus: sci.split(' ')[0], score, level: 'high', commonNames: [], ko });
 const item = (i, card, over = {}) => ({ i, state: 'done', cards: card ? [card] : undefined, off: false, ...over });
@@ -15,11 +15,11 @@ describe('같은 종류끼리 묶기', () => {
     const g = groupItems([item(0, sp('milii'), { off: true }), item(1, null, { state: 'bad' }), item(2, sp('milii', 0.1), { assign: entryTarget('pilea', '필레아 페페') }), item(3, sp('milii'), { assign: null })], names);
     expect(g.map((x) => [x.key, x.items.map((y) => y.it.i)])).toEqual([['c:pilea', [2]], [CHECK, [3]]]);
   });
-  it('도감 밖: 한국 이름이 같은 종끼리, 속 이름만 아는 것은 속끼리, 둘 다 없으면 학명끼리', () => {
+  it('도감 밖: 한국 이름이 같은 종끼리, 이름표에 없으면 학명(종)끼리 — 같은 속이라도 섞지 않음', () => {
     const ko = { sci: 'Cycas revoluta', name: '소철' };
     const g = groupItems([item(0, none('Cycas revoluta', 0.7, ko)), item(1, none('Nepenthes alata')), item(2, none('Nepenthes ventricosa')), item(3, none('Fakeus unus'))], names);
-    expect(g.map((x) => [x.name, x.items.length])).toEqual([['네펜데스 무리', 2], ['소철', 1], ['Fakeus unus', 1]]);
-    expect(targetOf(none('Nepenthes alata'), names).spec).toMatchObject({ nameStatus: 'not_in_catalog', scientificName: 'Nepenthes alata', koName: '네펜데스 무리' });
+    expect(g.map((x) => [x.name, x.items.length])).toEqual([['소철', 1], ['네펜데스 alata', 1], ['네펜데스 ventricosa', 1], ['Fakeus unus', 1]]);
+    expect(targetOf(none('Nepenthes alata'), names).spec).toMatchObject({ nameStatus: 'not_in_catalog', scientificName: 'Nepenthes alata', koName: '네펜데스 alata' });
   });
 });
 

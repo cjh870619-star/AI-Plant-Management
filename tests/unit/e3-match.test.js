@@ -80,10 +80,9 @@ describe('E3 후보 카드 만들기(2-3·2-4·2-5)', () => {
     const [c] = buildCandidates([R('Ficus microcarpa', 0.3)], catalog);
     expect(c.catalogIds.sort()).toEqual(['ficus-benjamina', 'ficus-elastica', 'ficus-lyrata']);
   });
-  it('같은 속 일치 후보 2개는 1장으로 묶음', () => {
+  it('같은 속 일치 후보도 종이 다르면 따로, 도감 목록은 첫 장에만(2026-12-26 대표 요청)', () => {
     const c = buildCandidates([R('Ficus benghalensis', 0.3), R('Ficus microcarpa', 0.2)], catalog);
-    expect(c.length).toBe(1);
-    expect(c[0].mergedCount).toBe(2);
+    expect(c.map((x) => [x.kind, x.mergedCount, x.repeatGenus])).toEqual([['genus', 1, false], ['genus', 1, true]]);
   });
   it('도감에 없음', () => {
     const [c] = buildCandidates([{ ...R('Xanthosoma sagittifolium', 0.4), commonNames: ['Arrowleaf elephant ear'] }], catalog);
