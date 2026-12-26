@@ -5,7 +5,7 @@ import { openDb, requestPersist, storageEstimate } from './lib/db.js';
 import { todayKst, kstDateOf, addDays, diffDays, fmtMonthDay, fmtMonthDayDow, fmtFull, fmtTime, isYmd } from './lib/dates.js';
 import { computeWater, todayList, applyWatered, applyStillWet, seasonOf, SEASON_KO, intervalFor, TEMP_INTERVAL, SNOOZE_DAYS, suggestInterval, withSeasonInterval } from './lib/water.js';
 import { CARE_KINDS, careOfPlant, skipCareUntil } from './lib/care.js';
-import { buildCandidates, catalogFor, norm } from './lib/match.js';
+import { buildCandidates, catalogFor, matchName, norm, speciesKey } from './lib/match.js';
 import { identify, MAX_PHOTOS, ORGANS } from './lib/plantnet.js';
 import { processPhoto, PhotoError } from './lib/photo.js';
 import { BULK_MAX, CHECK, runBulk, groupItems, targetOf, entryTarget, nicknames } from './lib/bulk.js';
@@ -16,6 +16,8 @@ import { buildKoIndex, lookupKo, searchKo } from './lib/konames.js';
 import { SYMPTOMS, SYMPTOM_SOURCES, diagnose } from './lib/symptoms.js';
 import { installKind, isStandalone, INSTALL_SNOOZE_DAYS } from './lib/install.js';
 import KO_NAMES from './data/ko-names.json';
+import VARIETIES from './data/varieties.json';
+import { nameOptions, searchVarieties, isAutoNick, fixGroupNames } from './lib/names.js';
 import { soundKo } from './lib/sciko.js';
 import { T, eul, CATEGORY_KO, DIFF_KO, FILTERS, GENUS_KO } from './ui/copy.js';
 import { friend } from './ui/friend.js';
@@ -25,6 +27,7 @@ const CAT = catalogData.plants;
 // 조회는 Map으로(보안 S2: __proto__·constructor 같은 id가 Object.prototype을 돌려주지 않게)
 const CAT_BY_ID = new Map(CAT.map((p) => [p.id, p]));
 const KO_IX = buildKoIndex(KO_NAMES);
+const NAME_SRC = { catalog: CAT, varieties: VARIETIES.entries, koNames: KO_NAMES.entries };
 const CAT_IDS = new Set(CAT_BY_ID.keys());
 const SOURCES = new Map(catalogData.sourcesIndex.map((s) => [s.id, s]));
 const ROUTE_ID = /^[A-Za-z0-9_-]{1,64}$/;
@@ -56,6 +59,11 @@ const st = {
 // ---------------------------------------------------------------- 데이터
 async function loadAll() {
   const [plants, records, photoIds, settings] = await Promise.all([st.db.getAll('plants'), st.db.getAll('records'), st.db.keys('photos'), st.db.getAll('settings')]);
+  const fixed = fixGroupNames(plants, GROUP_LABELS, kindName);
+  if (fixed.length) {
+    await st.db.tx(['plants'], (s) => { for (const p of fixed) s.plants.put(p); });
+    for (const p of fixed) plants[plants.findIndex((x) => x.id === p.id)] = p;
+  }
   st.plants = plants;
   st.records = Object.create(null); // 식물 id가 '__proto__'여도 안전하게
   for (const r of records) (st.records[r.plantId] ||= []).push(r);
@@ -63,6 +71,22 @@ async function loadAll() {
   await syncPhotos(photoIds);
   await loadPhotos(plants.map((p) => p.photoId));
   st.settings = Object.fromEntries(settings.map((s) => [s.key, s.value]));
+}
+/** '내 식물'에서 화면에 들어온 사진만 큰 사진으로 바꿔 또렷하게(수백 장을 한꺼번에 올리지 않게) */
+let sharpen = null;
+function watchTiles() {
+  sharpen?.disconnect();
+  if (route().name !== 'plants' || !('IntersectionObserver' in window)) return;
+  sharpen = new IntersectionObserver((list, ob) => {
+    for (const x of list) {
+      if (!x.isIntersecting) continue;
+      ob.unobserve(x.target);
+      const id = st.plants.find((p) => p.id === x.target.dataset.arg)?.photoId;
+      const img = x.target.querySelector('.photo img');
+      if (id && img) loadPhotos([id], { main: true }).then(() => { const u = st.photoUrls.get(id)?.main; if (u && img.src !== u) img.src = u; });
+    }
+  }, { rootMargin: '200px' });
+  for (const t of document.querySelectorAll('.tile[data-arg]')) sharpen.observe(t);
 }
 /** 지워진 사진의 주소를 치운다 */
 async function syncPhotos(ids) {
@@ -115,15 +139,10 @@ const chipLevel = (l) => html`<span class="chip c-${l}">${l === 'high' ? icon('i
 const firstSentence = (s) => { const m = /^(.+?[.!?。])(\s|$)/.exec(s); return m ? m[1] : s; };
 const kindLine = (p) => {
   const e = entryOf(p);
-  const name = e ? e.nameKo : p.nameStatus === 'not_in_catalog' ? (plantKo(p) || p.scientificName) : T.U03t;
+  const name = p.varietyKo || (e ? e.nameKo : p.nameStatus === 'not_in_catalog' ? (p.koName || p.scientificName) : T.U03t);
   if (name === p.nickname) return p.location || ''; // 애칭이 국명과 같으면 겹쳐 쓰지 않음
   return p.location ? `${name} — ${p.location}` : name;
 };
-function dueChip(w) {
-  if (w.overdueDays > 0) return html`<span class="chip c-due">${T.W03due(w.overdueDays)}</span>`;
-  if (w.isDue) return html`<span class="chip c-today">${T.W03today}</span>`;
-  return html`<span class="chip c-low">${fmtMonthDay(w.due)}</span>`;
-}
 function lensBody() {
   return html`<div class="body">
     <h3>${IS_ANDROID ? T.L03a.h : T.L03h}</h3><ol>${(IS_ANDROID ? T.L03a.steps : T.L03).map((s) => html`<li>${s}</li>`)}</ol>
@@ -135,7 +154,7 @@ function lensBody() {
 const lensOpen = () => html`<div class="lens"><div class="lh">${icon('i-phone')}${T.L01}</div>${lensBody()}</div>`;
 const lensClosed = (style = '') => html`<details class="lens" style="${style}"><summary>${icon('i-phone')}${T.L02}</summary>${lensBody()}</details>`;
 // 머리말은 화면 위에 고정. onScroll: 큰 제목이 지나간 뒤에만 가운데에 보이는 이름
-const nav = (backLabel, title = '', right = '', onScroll = '') => html`<div class="nav"><button class="back" data-act="back">${icon('i-back')}${backLabel}</button>${title ? html`<span class="title">${title}</span>` : html`<span class="title late" aria-hidden="true">${onScroll}</span>`}<span class="right">${right}</span></div>`;
+const nav = (backLabel, title = '', right = '', onScroll = '', cls = '') => html`<div class="nav ${cls}"><button class="back" data-act="back">${icon('i-back')}${backLabel}</button>${title ? html`<span class="title">${title}</span>` : html`<span class="title late" aria-hidden="true">${onScroll}</span>`}<span class="right">${right}</span></div>`;
 
 /** 되풀이해서 젖어 있던 식물의 주기 제안. '그대로 두기'를 고른 제안보다 길어질 때만 다시 보임 */
 function suggestionOf(p) {
@@ -217,24 +236,26 @@ V.today = () => {
   const list = dueList();
   const plants = activePlants();
   const sug = plants.map((p) => ({ p, s: suggestionOf(p) })).find((x) => x.s); // 한 번에 하나만
-  const cards = list.map(({ plant: p, water: w }) => {
+  // 맨 앞 식물은 사진을 크게, 나머지는 한 줄씩. 물을 주면 다음 식물이 앞으로 옴
+  const lead = list[0]?.plant;
+  if (lead?.photoId && st.photoIds.has(lead.photoId) && !st.photoUrls.get(lead.photoId)?.main) loadPhotos([lead.photoId], { main: true }).then(() => { if (route().name === 'today') renderKeep(); });
+  const dueText = (w) => (w.overdueDays > 0 ? T.W03due(w.overdueDays) : T.W03today);
+  const card = ({ plant: p, water: w }, i) => {
     const e = entryOf(p);
-    return html`<article class="card tcard" data-plant="${p.id}">
-      <button class="who" data-act="open-plant" data-arg="${p.id}" aria-label="${p.nickname} 자세히">${plantPic(p)}</button>
-      <div>
-        <button class="who" data-act="open-plant" data-arg="${p.id}">
-          <div class="nick">${p.nickname}</div>
-          ${kindLine(p) ? html`<div class="kind">${kindLine(p)}</div>` : ''}
-        </button>
-        <div class="row">${dueChip(w)}${w.source === 'user' ? html`<span class="chip c-info">${T.C02s}</span>` : ''}${w.source === 'temp' ? html`<span class="chip c-low">임시 주기</span>` : ''}</div>
-        <div class="hint">${icon('i-drop')}<span>${e && w.code ? T.W04[w.code] : T.W04temp}</span></div>
-      </div>
-      <div class="acts">
-        <button class="btn btn-sprout" data-act="water" data-arg="${p.id}">${icon('i-check')}물 줬어요</button>
-        <button class="btn btn-line" data-act="wet" data-arg="${p.id}">아직 젖어 있어요</button>
-      </div>
+    const hint = e && w.code ? T.W04[w.code] : T.W04temp;
+    if (i) {
+      return html`<article class="tcard line" data-plant="${p.id}">
+        <button class="who" data-act="open-plant" data-arg="${p.id}">${plantPic(p)}<span><span class="nick">${p.nickname}</span>${kindLine(p) ? html`<span class="s kind">${kindLine(p)}</span>` : ''}<span class="s due">${dueText(w)}</span></span></button>
+        <button class="round txt" data-act="wet" data-arg="${p.id}" aria-label="${p.nickname} 아직 젖어 있어요">젖음</button><button class="round" data-act="water" data-arg="${p.id}" aria-label="${p.nickname} 물 줬어요">${icon('i-drop')}</button></article>`;
+    }
+    return html`<article class="tcard big ${st.photoUrls.has(p.photoId) ? '' : 'art'}" data-plant="${p.id}">
+      <button class="who" data-act="open-plant" data-arg="${p.id}">${plantPic(p, '', true)}
+        <div class="cap"><span class="chip c-due">${dueText(w)}</span>${w.source === 'user' ? html` <span class="chip c-info">${T.C02s}</span>` : ''}${w.source === 'temp' ? html` <span class="chip c-low">임시 주기</span>` : ''}
+          <div class="nick">${p.nickname}</div>${kindLine(p) ? html`<p class="kind">${kindLine(p)}</p>` : ''}<p>${hint}</p></div></button>
+      <div class="acts"><button class="btn btn-primary" data-act="water" data-arg="${p.id}">${icon('i-check')}물 줬어요</button><button class="btn btn-soft" data-act="wet" data-arg="${p.id}">아직 젖어 있어요</button></div>
     </article>`;
-  });
+  };
+  const cards = html`${list.length ? card(list[0], 0) : ''}${list.length > 1 ? html`<div class="today-list">${list.slice(1).map((x) => card(x, 1))}</div><button class="btn btn-soft place-all" data-act="water-all">${icon('i-check')}${T.W02all}</button>` : ''}`;
   let empty = '';
   let upcoming = '';
   if (plants.length) {
@@ -262,11 +283,9 @@ V.today = () => {
   </button>`;
   return html`
   <header class="today-head">
-    <div><div class="date">${fmtMonthDayDow(today())}</div><h1 class="h-display">${T.W01}</h1></div>
-    ${list.length ? html`<div class="count-ring" aria-label="오늘 확인할 식물 ${list.length}개">${list.length}<small>개</small></div>` : ''}
+    <div><div class="date">${fmtMonthDayDow(today())}</div><h1 class="h-display">${T.W01}${list.length ? html` <span>${list.length}</span>` : ''}</h1></div>
   </header>
   ${plants.length ? '' : finder}
-  ${plants.length ? html`<div class="list-h"><h2>${T.W02}</h2>${list.length ? html`<button class="link" data-act="water-all">${T.W02all}</button>` : ''}</div>` : ''}
   ${cards}${empty}${careToday(plants)}${sug ? suggestCard(sug.p, sug.s, true) : ''}${upcoming}${plants.length ? finder : ''}${band}${installCard()}`;
 };
 
@@ -283,18 +302,18 @@ V.plants = () => {
   const plants = st.loc ? all.filter((p) => p.location === st.loc) : all;
   const dry = plants.filter((p) => !wateredOn(p.id, today()));
   return html`
-  <header class="page-h"><h1 class="h-display">내 식물</h1>
-    <div class="tools"><button class="icon-btn" data-act="go" data-arg="#/add" aria-label="식물 추가">${icon('i-plus')}</button><button class="icon-btn" data-act="go" data-arg="#/settings" aria-label="설정·백업">${icon('i-gear')}</button></div></header>
-  <p class="page-sub">${all.length ? `${all.length}개의 식물을 돌보고 있어요` : T.N02sub}</p>
+  <header class="page-h"><h1 class="h-display">내 식물${all.length ? html` <span>${all.length}</span>` : ''}</h1>
+    <div class="tools"><button class="icon-btn" data-act="go" data-arg="#/settings" aria-label="설정·백업">${icon('i-gear')}</button><button class="icon-btn add" data-act="go" data-arg="#/add" aria-label="식물 추가">${icon('i-plus')}</button></div></header>
+  ${all.length ? '' : html`<p class="page-sub">${T.N02sub}</p>`}
   ${places.length && all.length > 1 ? html`<div class="filters" role="group" aria-label="위치로 보기" data-testid="places">${[[null, all.length], ...places].map(([l, n]) => html`<button class="${st.loc === l ? 'on' : ''}" aria-pressed="${st.loc === l}" data-act="place" data-arg="${l || ''}">${l || '전체'} ${n}</button>`)}</div>` : ''}
   ${st.loc && dry.length ? html`<button class="btn btn-soft place-all" data-act="water-place">${icon('i-drop')}${T.PL01(dry.length)}</button>` : ''}
   <div class="grid">
     ${plants.map((p) => {
       const w = waterOf(p);
       return html`<button class="tile" data-act="open-plant" data-arg="${p.id}">
-        <div style="position:relative">${plantPic(p)}${p.nameStatus === 'unknown' ? html`<span class="tag"><span class="chip c-mid">이름 모름</span></span>` : ''}</div>
+        <div style="position:relative">${plantPic(p, '', true)}${p.nameStatus === 'unknown' ? html`<span class="tag"><span class="chip c-mid">이름 모름</span></span>` : ''}</div>
         <div class="nick">${p.nickname}</div>
-        <div class="next">${icon('i-drop')}${w.isDue ? (w.overdueDays ? T.W03due(w.overdueDays) : T.W03today) : `${fmtMonthDay(w.due)} 확인`}</div>
+        <div class="next ${w.isDue ? 'due' : ''}">${icon('i-drop')}${w.isDue ? (w.overdueDays ? T.W03due(w.overdueDays) : T.W03today) : `${fmtMonthDay(w.due)} 확인`}</div>
       </button>`;
     })}
     ${st.loc ? '' : html`<button class="tile add" data-act="go" data-arg="#/add"><span class="in">${icon('i-plus')}식물 추가</span></button>`}
@@ -360,15 +379,15 @@ V.plant = (id) => {
   const shown = st.allRecs === p.id ? recs : recs.slice(0, RECENT_RECORDS);
   const recIcon = { water: 'i-drop', check_wet: 'i-wet', fertilizer: 'i-fert', repot: 'i-pot', note: 'i-note' };
   return html`
-  ${nav('뒤로', '', html`<button class="icon-btn" aria-label="기록 추가" data-act="sheet-record" data-arg="${p.id}">${icon('i-plus')}</button>`, p.nickname)}
-  <section class="hero">
+  ${nav('뒤로', '', html`<button class="icon-btn" aria-label="기록 추가" data-act="sheet-record" data-arg="${p.id}">${icon('i-plus')}</button>`, p.nickname, 'over')}
+  <section class="hero ${w.base ? '' : 'tight'}">
     ${plantPic(p, '', true)}
-    <div>
+    <div class="pane"><div>
       <h1 class="h-display${[...p.nickname].length > 7 ? ' long' : ''}">${p.nickname}</h1>
-      ${e ? html`${e.nameKo !== p.nickname ? html`<div class="ko">${e.nameKo}</div>` : ''}<div class="sci">${e.scientificName}</div>`
-        : p.nameStatus === 'not_in_catalog' ? html`${p.koName && plantKo(p) !== p.nickname ? html`<div class="ko">${plantKo(p)}</div>` : ''}<div class="sci">${p.scientificName}</div>${!p.koName && p.commonNameRef ? html`<div class="small muted">${T.K03ref}: ${p.commonNameRef}</div>` : ''}`
+      ${e ? html`${(p.varietyKo || e.nameKo) !== p.nickname ? html`<div class="ko">${p.varietyKo || e.nameKo}</div>` : ''}<div class="sci">${e.scientificName}</div>`
+        : p.nameStatus === 'not_in_catalog' ? html`${p.koName && (p.varietyKo || p.koName) !== p.nickname ? html`<div class="ko">${p.varietyKo || p.koName}</div>` : ''}<div class="sci">${p.scientificName}</div>${!p.koName && p.commonNameRef ? html`<div class="small muted">${T.K03ref}: ${p.commonNameRef}</div>` : ''}`
           : html`<div class="ko muted">${T.U03t}</div>`}
-      <button class="where" data-act="sheet-edit" data-arg="${p.id}">${icon('i-pin')}${p.location || '위치 추가'}</button>
+      </div><button class="where" data-act="sheet-edit" data-arg="${p.id}">${icon('i-pin')}${p.location || '위치 추가'}</button>
     </div>
   </section>
   ${!w.base ? html`<div class="card lastwater" data-testid="last-water"><div class="lbl" id="lwLabel">${T.W12t}</div>
@@ -377,13 +396,14 @@ V.plant = (id) => {
     <div><div class="lbl">${T.W09l}</div><div class="val">${w.overdueDays > 0 ? T.W09due(w.overdueDays) : w.isDue ? T.W09today : fmtMonthDay(w.due)}</div></div>
     <button class="btn btn-primary" data-act="water" data-arg="${p.id}">${icon('i-check')}물 줬어요</button>
   </div>`}
-  ${e ? html`<div class="card care" aria-label="관리법 요약" data-testid="care-summary">${careRows(e, season)}</div>`
+  ${e ? html`<div class="card care" aria-label="관리법 요약" data-testid="care-summary">${careRows(e, season)}</div>${w.base && w.isDue ? html`<button class="btn btn-soft wet-row" data-act="wet" data-arg="${p.id}">아직 젖어 있어요</button>` : ''}`
     : p.nameStatus === 'unknown' ? html`<div class="unknown-banner"><div class="t">${T.U03t}</div><p>${T.U03}</p>
       <div class="acts"><button class="btn btn-primary" data-act="find-for" data-arg="${p.id}">${icon('i-camera')}${T.U03btn}</button></div>
       ${lensClosed('margin:12px 0 0')}</div>`
       : now ? html`<div class="unknown-banner" data-testid="now-in-catalog"><div class="t">${T.K08}</div><p>${T.K08s(now.nameKo)}</p>
       <div class="acts"><button class="btn btn-primary" data-act="link-catalog" data-arg="${p.id}">${T.K08btn}</button></div></div>`
         : html`<div class="unknown-banner"><p>${T.K03}</p></div>`}
+  ${!p.varietyKo && namesFor(p).some((o) => o.variety) ? html`<button class="card linkcard" data-act="names-plant" data-arg="${p.id}">${icon('i-leaf')}<span><span class="t">${T.NM.btn}</span><span class="s">${T.NM.btnS}</span></span>${icon('i-next')}</button>` : ''}
   <div class="card cycle">
     <div><div class="t">${cyc.source === 'temp' ? T.U04t(cyc.days) : T.C01(cyc.days)}</div><div class="s">${cyc.source === 'user' ? T.C02s : cyc.source === 'temp' ? T.U04 : T.C01s(SEASON_KO[season])}</div></div>
     <button class="btn btn-soft" data-act="sheet-cycle" data-arg="${p.id}">바꾸기</button>
@@ -470,25 +490,52 @@ function dockFind() {
     ${Number.isInteger(rem) && rem < 50 && !mock ? html`<p class="remain">${T.E05(rem)}</p>` : ''}</div>`;
 }
 
-/** 도감 밖 후보에 보여 줄 한국 이름: 종 이름표 → 학명을 소리 나는 대로('네펜데스 알라타') → 종을 모르는 결과만 '네펜데스 무리' → 없으면 null */
+/** 도감 밖 후보에 보여 줄 한국 이름: 종 이름표 → 학명을 소리 나는 대로('네펜데스 알라타') → 종을 모르는 결과는 속 이름('네펜데스') → 없으면 null */
 function candKo(c) {
   if (c.ko) return c.ko.name;
   const sound = soundKo(c.sci, GENUS_KO);
   if (sound) return sound;
   const g = GENUS_KO[c.genus] || GENUS_KO[c.sci.split(' ')[0]] || (c.kind === 'genus' ? CAT_BY_ID.get(c.catalogIds[0]).nameKo : null);
-  return g ? T.K02t(g) : null;
+  return g || null;
 }
 
-/** 0.4.0까지 '고무나무 무리'로 등록한 식물도 학명이 있으면 종 이름으로 보여 줌(저장된 값은 그대로) */
-function plantKo(p) {
-  if (!p.scientificName || !/ 무리$/.test(p.koName || '')) return p.koName;
-  return lookupKo(p.scientificName, KO_IX)?.name || soundKo(p.scientificName, GENUS_KO) || p.koName;
+/** 식물의 종 이름(품종 이름 → 도감 → 이름표 → 학명 소리). 종을 모르면 null */
+function kindName(p) {
+  if (p.varietyKo) return p.varietyKo;
+  const e = entryOf(p);
+  if (e) return e.nameKo;
+  if (!p.scientificName) return null;
+  const m = matchName(p.scientificName, CAT);
+  return (m.kind !== 'genus' && m.ids.length ? CAT_BY_ID.get(m.ids[0]).nameKo : null) || lookupKo(p.scientificName, KO_IX)?.name || soundKo(p.scientificName, GENUS_KO);
+}
+// 0.4.1까지 '○○ 무리' 자동 이름의 ○○에 쓰이던 말
+const GROUP_LABELS = new Set([...Object.values(GENUS_KO), ...CAT.map((e) => e.nameKo)]);
+
+const namesFor = (x) => nameOptions(x.sci || x.scientificName, NAME_SRC, x.genus);
+const optionSpec = (o) => (o.catalogId ? { catalogId: o.catalogId, nameStatus: 'confirmed', varietyKo: o.variety ? o.name : null }
+  : { nameStatus: 'not_in_catalog', scientificName: o.sci, koName: o.variety ? lookupKo(o.sci, KO_IX)?.name || soundKo(o.sci, GENUS_KO) : o.name, varietyKo: o.variety ? o.name : null });
+const optionTarget = (o) => (o.variety ? { key: `v:${o.name}`, name: o.name, spec: optionSpec(o) } : o.catalogId ? entryTarget(o.catalogId, o.name) : { key: `n:${speciesKey(o.sci)}`, name: o.name, spec: optionSpec(o) });
+const varietyOption = (v) => namesFor(v).find((o) => o.name === v.name);
+/** 잎을 보고 정확한 이름 고르기. where: 이름 후보 번호 또는 식물 id */
+function sheetNames(opts, pic, pick) {
+  st.nameOpts = opts;
+  st.namePick = pick;
+  const row = (o) => html`<div class="nm"><button data-act="pick-name" data-arg="${opts.indexOf(o)}"><span class="n">${o.name}</span>${o.hint ? html`<span class="s">${o.hint}</span>` : ''}</button><a href="https://search.naver.com/search.naver?where=image&query=${encodeURIComponent(o.name)}" target="_blank" rel="noopener noreferrer" aria-label="${o.name} ${T.NM.see}">${T.NM.see}</a></div>`;
+  const same = opts.filter((o) => o.same);
+  const rest = opts.filter((o) => !o.same);
+  openSheet(html`<div class="grab"></div><h2>${T.NM.t}</h2><p class="sub">${T.NM.s}</p>
+    ${pic ? html`<div class="bigpic small"><img src="${pic}" alt="내 식물 사진"></div>` : ''}
+    ${same.length ? html`<h3 class="nm-h">${T.NM.same}</h3>${same.map(row)}` : ''}
+    ${rest.length ? html`<h3 class="nm-h">${same.length ? T.NM.rest : T.NM.all}</h3>${rest.map(row)}` : ''}
+    <div class="acts"><button class="btn btn-soft btn-block" data-act="close-overlay">닫기</button></div>`);
 }
 
 function candCard(c, i) {
   const pct = Math.round(c.score * 100);
   const pctEl = html`<span class="pct">${T.P05(pct)}</span>`;
   const merged = c.mergedCount > 1 ? html`<p class="small muted" style="margin-top:6px">${T.K04(c.mergedCount)}</p>` : '';
+  const names = c.repeatGenus ? [] : namesFor(c);
+  const pick = names.length > 1 && (c.kind !== 'species' || names.some((o) => o.same && o.variety)) ? html`<button class="btn btn-soft btn-block nm-btn" data-act="names-cand" data-arg="${i}">${icon('i-search')}${T.NM.btn}</button>` : '';
   const sound = !c.ko && c.kind !== 'species' && soundKo(c.sci, GENUS_KO) ? html`<div class="small muted" data-testid="sound-name">${T.K02sound}</div>` : '';
   if (c.kind === 'species') {
     const e = CAT_BY_ID.get(c.catalogIds[0]);
@@ -496,7 +543,7 @@ function candCard(c, i) {
       <div class="top">${entryIll(e)}<div>${chipLevel(c.level)}${pctEl}<div class="name">${e.nameKo}</div><div class="sci">${e.scientificName}</div></div></div>
       <p class="feat"><b>${T.Pline[c.level]}</b> ${e.summary}</p>
       ${c.matchKind === 'synonym' ? html`<p class="small muted" style="margin-top:6px">${T.K05(c.sci, e.scientificName)}</p>` : ''}${merged}
-      <div class="acts"><button class="btn btn-primary" data-act="reg-cand" data-arg="${i}">${T.K01reg}</button><button class="btn btn-line" data-act="go" data-arg="#/catalog/${e.id}">${T.K01dex}</button></div></article>`;
+      <div class="acts"><button class="btn btn-primary" data-act="reg-cand" data-arg="${i}">${T.K01reg}</button><button class="btn btn-line" data-act="go" data-arg="#/catalog/${e.id}">${T.K01dex}</button></div>${pick}</article>`;
   }
   if (c.kind === 'genus') {
     const members = c.catalogIds.map((id) => CAT_BY_ID.get(id));
@@ -505,13 +552,13 @@ function candCard(c, i) {
       <div class="note c-info">${T.Pline[c.level]} ${T.K02}</div>${merged}
       ${c.repeatGenus ? '' : html`<p class="genus-warn" data-testid="genus-warn">${icon('i-alert')}<span>${T.K02warn}</span></p>
       <div class="members">${members.map((m) => html`<button data-act="reg-member" data-arg="${i}:${m.id}">${entryIll(m)}<span class="m">${m.nameKo}</span>${icon('i-next')}</button>`)}</div>`}
-      <div class="acts" style="grid-template-columns:1fr"><button class="btn btn-line" data-act="reg-sci" data-arg="${i}">${T.K03reg}</button></div></article>`;
+      <div class="acts" style="grid-template-columns:1fr"><button class="btn btn-line" data-act="reg-sci" data-arg="${i}">${T.K03reg}</button></div>${pick}</article>`;
   }
   return html`<article class="card cand" data-cand="${i}" data-pct="${pct}">
     <div class="top">${noPhoto()}<div>${chipLevel(c.level)}${pctEl}${candKo(c) ? html`<div class="name">${candKo(c)}</div><div class="sci">${c.sci}</div>${sound}`
       : html`<div class="name sci" style="font-size:calc(20px*var(--fs));color:var(--ink)">${c.sci}</div><div class="small muted" data-testid="no-ko">${T.K03noKo}</div>${c.commonNames.length ? html`<div class="sci" style="font-style:normal;font-family:var(--sans)">${T.K03ref}: ${c.commonNames[0]}</div>` : ''}`}</div></div>
     <div class="note c-low">${T.Pline[c.level]} ${T.K03}</div>${merged}
-    <div class="acts" style="grid-template-columns:1fr"><button class="btn btn-line" data-act="reg-sci" data-arg="${i}">${T.K03reg}</button></div></article>`;
+    <div class="acts" style="grid-template-columns:1fr"><button class="btn btn-line" data-act="reg-sci" data-arg="${i}">${T.K03reg}</button></div>${pick}</article>`;
 }
 
 V.result = () => {
@@ -562,13 +609,16 @@ function catalogMatches() {
 const catalogItems = () => {
   const items = catalogMatches();
   const q = st.catQ.trim();
+  const kinds = q ? searchVarieties(q, VARIETIES.entries) : [];
   const others = q ? searchKo(q, KO_NAMES, CAT_SCI) : [];
   const flat = (x) => x.toLowerCase().replace(/\s+/g, '');
-  const exact = items.some((e) => [e.nameKo, ...(e.aliasesKo || [])].some((n) => flat(n) === flat(q))) || others.some((o) => flat(o.name) === flat(q));
+  const exact = items.some((e) => [e.nameKo, ...(e.aliasesKo || [])].some((n) => flat(n) === flat(q))) || others.some((o) => flat(o.name) === flat(q)) || kinds.some((v) => [v.name, ...v.aliases].some((n) => flat(n) === flat(q)));
   const label = st.renameTarget ? T.K05set : T.K05reg;
   return html`${items.map((e) => html`<button class="cat" data-act="go" data-arg="#/catalog/${e.id}">${entryIll(e)}<div><div class="n">${e.nameKo}</div>${e.aliasesKo?.length ? html`<div class="al">${e.aliasesKo.slice(0, 2).join(', ')}</div>` : ''}<div class="sci">${e.scientificName}</div><div class="chips"><span class="chip c-info">${CATEGORY_KO[e.category].replace(/ ?식물$/, '')}</span><span class="chip c-low">키우기 ${DIFF_KO[e.difficulty]}</span>${e.toxicity.pets === 'toxic' ? html`<span class="chip c-danger">반려동물 주의</span>` : ''}</div></div>${icon('i-next')}</button>`)}
+    ${kinds.length ? html`<div class="byname" data-testid="kinds"><h2>${T.NM.kinds}</h2>
+      ${kinds.slice(0, KO_SHOWN).map((v) => html`<div class="bn"><span><span class="n">${v.name}</span><span class="s">${v.hint}</span></span><button class="btn btn-soft" data-act="reg-variety" data-arg="${v.name}" aria-label="${v.name} ${label}">${label}</button></div>`)}</div>` : ''}
     ${!items.length && !q ? html`<p class="page-sub" style="padding:20px 4px">이 분류의 식물이 없어요.</p>` : ''}
-    ${q && !(items.length && exact && !others.length) ? html`<div class="byname" data-testid="byname"><h2>${items.length ? T.K06more : T.K06}</h2><p>${T.K06s}</p>
+    ${q && !((items.length || kinds.length) && exact && !others.length) ? html`<div class="byname" data-testid="byname"><h2>${items.length ? T.K06more : T.K06}</h2><p>${T.K06s}</p>
       ${others.slice(0, KO_SHOWN).map((o) => html`<div class="bn"><span><span class="n">${o.name}</span><span class="sci">${o.sci}</span></span><button class="btn btn-soft" data-act="reg-name" data-arg="${o.sci}" aria-label="${o.name} ${label}">${label}</button></div>`)}
       ${exact ? '' : html`<div class="bn"><span><span class="n">‘${q}’</span><span class="s">${T.K07s}</span></span><button class="btn btn-line" data-act="reg-free" aria-label="‘${q}’ ${label}">${label}</button></div>`}</div>` : ''}`;
 };
@@ -714,6 +764,7 @@ function renderRoute() {
   else if (r.name === 'settings') body = V.settings();
   else body = V.today();
   $('#view').innerHTML = String(body);
+  watchTiles();
   $('#dock').innerHTML = String(dock);
   $('#dock').classList.toggle('on', !!String(dock));
   $('#ctaDock').innerHTML = String(cta);
@@ -885,6 +936,7 @@ function sheetEdit(plantId) {
     <p class="warnline" id="edWarn"></p>
     <div class="acts"><button class="btn btn-primary btn-block" data-act="save-edit">저장</button>
       <button class="btn btn-line btn-block" data-act="rename-plant" data-arg="${p.id}">${icon('i-search')}식물 이름 다시 정하기</button>
+      ${namesFor(p).length > 1 ? html`<button class="btn btn-line btn-block" data-act="names-plant" data-arg="${p.id}">${icon('i-leaf')}${T.NM.btn}</button>` : ''}
       <button class="btn btn-line btn-block" data-act="change-photo">${icon('i-camera')}대표 사진 바꾸기</button>
       <button class="btn btn-line btn-block danger-text" data-act="delete-plant">이 식물 지우기</button></div>`);
 }
@@ -1083,11 +1135,16 @@ function sheetBulk(items) {
   for (const it of items) for (const c of it.cards || []) add(targetOf(c, BULK_NAMES), c.score);
   const cands = [...byKey.values()].sort((x, y) => y.score - x.score).slice(0, 5).map((o) => o.t);
   const others = bulkGroups().filter((g) => g.key !== CHECK && !cands.some((t) => t.key === g.key)).map((g) => g.items[0].target);
-  b.options = [...cands, ...others];
+  const shown = new Set([...cands, ...others].map((t) => t.key));
+  const exactNames = [...new Map(items.flatMap((it) => (it.cards || []).slice(0, 2)).map((c) => [c.sci, c])).values()].slice(0, 4).flatMap(namesFor)
+    .map(optionTarget).filter((t) => !shown.has(t.key) && shown.add(t.key)).slice(0, 24);
+  b.options = [...cands, ...others, ...exactNames];
+  const opt = (t) => { const on = now.size === 1 && now.has(t.key); return html`<button class="${on ? 'on' : ''}" aria-pressed="${on}" data-act="bulk-assign" data-arg="${b.options.indexOf(t)}"><span>${t.name}</span>${on ? icon('i-check') : ''}</button>`; };
   const one = items.length === 1 ? items[0] : null;
   openSheet(html`<div class="grab"></div><h2>${T.BK.pick}</h2>${one ? '' : html`<p class="sub">${T.BK.pickN(items.length)}</p>`}
     ${one?.mainUrl ? html`<div class="bigpic small"><img src="${one.mainUrl}" alt="고른 사진"></div>` : ''}
-    <div class="bulk-opts">${b.options.map((t, i) => { const on = now.size === 1 && now.has(t.key); return html`<button class="${on ? 'on' : ''}" aria-pressed="${on}" data-act="bulk-assign" data-arg="${i}"><span>${t.name}</span>${on ? icon('i-check') : ''}</button>`; })}</div>
+    <div class="bulk-opts">${[...cands, ...others].map(opt)}</div>
+    ${exactNames.length ? html`<h3 class="nm-h">${T.NM.btn}</h3><div class="bulk-opts">${exactNames.map(opt)}</div>` : ''}
     <div class="field"><label for="bulkDex">${T.BK.dex}</label><select id="bulkDex" class="box"><option value="">고르세요</option>${[...CAT].sort((x, y) => x.nameKo.localeCompare(y.nameKo, 'ko')).map((e) => html`<option value="${e.id}">${e.nameKo}</option>`)}</select></div>
     <div class="step2">${now.has(CHECK) ? '' : html`<button class="btn btn-line" data-act="bulk-later">${T.BK.later}</button>`}<button class="btn btn-line" data-act="bulk-drop">${T.BK.drop(items.length)}</button></div>`);
 }
@@ -1192,7 +1249,7 @@ async function registerBulk() {
         }
         const plant = {
           id: uid(), nickname: nick[k], nameStatus: spec.nameStatus, catalogId: e?.id || null,
-          scientificName: e ? e.scientificName : spec.scientificName || null, koName: e ? null : spec.koName || null, commonNameRef: spec.commonNameRef || null,
+          scientificName: e ? e.scientificName : spec.scientificName || null, koName: e ? null : spec.koName || null, varietyKo: spec.varietyKo || null, commonNameRef: spec.commonNameRef || null,
           photoId: photos[0]?.id || null, location: '', acquiredAt: today(), water: { override: null, snoozeUntil: null }, memo: '',
           idHistory: top ? [{ at, topScientificName: top.sci, score: top.score, engineVersion: it.out.version || '' }] : [], archived: false, createdAt: at, updatedAt: at,
         };
@@ -1263,11 +1320,11 @@ async function register(spec, { withPhoto = true } = {}) {
   const target = targetId ? st.plants.find((p) => p.id === targetId) : null;
   if (target) {
     // 이름 정하기(2-8): 기록·사진·애칭 유지. 단, 애칭이 옛 식물 이름 그대로면 새 이름으로, 사진이 없던 식물이면 찍은 사진을 붙임
-    const oldName = entryOf(target)?.nameKo || target.koName;
-    const newName = e ? e.nameKo : spec.koName || spec.scientificName;
-    const nickname = oldName && target.nickname === oldName && newName ? newName.slice(0, 30) : target.nickname;
+    const newName = spec.varietyKo || (e ? e.nameKo : spec.koName || spec.scientificName);
+    const auto = isAutoNick(target.nickname, [target.varietyKo, entryOf(target)?.nameKo, target.koName]);
+    const nickname = auto && newName ? nicknames(newName, 1, st.plants.filter((p) => p.id !== target.id).map((p) => p.nickname))[0] : target.nickname;
     const photoId = target.photoId || (f.forPlantId === target.id && f.items[0] ? await savePhotoFrom(f.items[0]) : null);
-    const updated = { ...target, nickname, photoId, catalogId: e?.id || null, scientificName: e?.scientificName || spec.scientificName || null, nameStatus: e ? 'confirmed' : 'not_in_catalog', koName: e ? null : spec.koName || null, commonNameRef: spec.commonNameRef || null, idHistory: [...hist, ...(target.idHistory || [])].slice(0, 5) };
+    const updated = { ...target, nickname, photoId, catalogId: e?.id || null, scientificName: e?.scientificName || spec.scientificName || null, nameStatus: e ? 'confirmed' : 'not_in_catalog', koName: e ? null : spec.koName || null, varietyKo: spec.varietyKo || null, commonNameRef: spec.commonNameRef || null, idHistory: [...hist, ...(target.idHistory || [])].slice(0, 5) };
     await st.db.savePlant(updated);
     clearFind();
     st.renameTarget = null;
@@ -1275,7 +1332,7 @@ async function register(spec, { withPhoto = true } = {}) {
     await go(`#/plant/${updated.id}`, { replace: true });
     toast(T.U06);
     const o = updated.water?.override;
-    if (e && o) {
+    if (e && o && e.id !== target.catalogId) {
       const season = seasonOf(today());
       const mine = intervalFor(updated, e, season).days;
       const theirs = e.water[season].intervalDays[0];
@@ -1288,10 +1345,10 @@ async function register(spec, { withPhoto = true } = {}) {
     return;
   }
   const photoId = withPhoto && f.items[0] ? await savePhotoFrom(f.items[0]) : null;
-  const nickname = (e ? e.nameKo : spec.nameStatus === 'unknown' ? T.U02(nextUnknownNumber()) : spec.koName || spec.scientificName || T.U02(nextUnknownNumber())).slice(0, 30);
+  const nickname = (spec.varietyKo ? spec.varietyKo : e ? e.nameKo : spec.nameStatus === 'unknown' ? T.U02(nextUnknownNumber()) : spec.koName || spec.scientificName || T.U02(nextUnknownNumber())).slice(0, 30);
   const plant = {
     id: uid(), nickname, nameStatus: spec.nameStatus, catalogId: e?.id || null,
-    scientificName: e ? e.scientificName : spec.scientificName || null, koName: e ? null : spec.koName || null, commonNameRef: spec.commonNameRef || null,
+    scientificName: e ? e.scientificName : spec.scientificName || null, koName: e ? null : spec.koName || null, varietyKo: spec.varietyKo || null, commonNameRef: spec.commonNameRef || null,
     photoId, location: '', acquiredAt: today(), water: { override: null, snoozeUntil: null }, memo: '',
     idHistory: hist, archived: false,
   };
@@ -1538,6 +1595,25 @@ const A = {
     confirmDialog(k.t, k.p, k.yes, k.no, () => register({ catalogId: id, nameStatus: 'confirmed' }, { withPhoto: true }));
   },
   'reg-sci': (i) => regCandidate(+i, (c) => ({ scientificName: c.sci, nameStatus: 'not_in_catalog', koName: candKo(c), commonNameRef: c.commonNames[0] || null })),
+  'names-cand': (i) => {
+    const c = st.find.outcome?.cards?.[+i];
+    if (c) sheetNames(namesFor(c), st.find.items[0]?.url, (o) => register(optionSpec(o), { withPhoto: true }));
+  },
+  'names-plant': (id) => {
+    const p = st.plants.find((x) => x.id === id);
+    if (!p) return;
+    closeOverlays();
+    sheetNames(namesFor(p), st.photoUrls.get(p.photoId)?.thumb, (o) => { st.renameTarget = id; return register(optionSpec(o), { withPhoto: false }); });
+  },
+  'pick-name': (i) => {
+    const o = st.nameOpts[+i];
+    closeOverlays();
+    if (o) return st.namePick(o);
+  },
+  'reg-variety': (name) => {
+    const v = VARIETIES.entries.find((x) => x.name === name);
+    if (v) return register(optionSpec(varietyOption(v)), { withPhoto: st.carryPhoto });
+  },
   'reg-catalog': (id) => register({ catalogId: id, nameStatus: 'confirmed' }, { withPhoto: st.carryPhoto }),
   'reg-name': (sci) => {
     const o = lookupKo(sci, KO_IX);
@@ -1793,6 +1869,12 @@ const SHELL = html`
   <div class="dialog" id="dialog" role="alertdialog" aria-modal="true"></div>
   <input type="file" id="picker" accept="image/*" multiple hidden>
   <input type="file" id="importInput" accept=".json,application/json" hidden>`;
+
+/** 새 버전이 받아졌을 때 바로 다시 열어도 되는지(입력·등록하던 것이 없을 때만) */
+export function canReload() {
+  const busy = st.bulk || st.find.items.length || st.renameTarget || $('#scrim')?.classList.contains('on') || $('#toast')?.classList.contains('on');
+  return !busy && ['today', 'plants', 'plant'].includes(route().name) && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
+}
 
 export async function start({ preview = false } = {}) {
   st.preview = preview;
