@@ -83,14 +83,16 @@ export function buildCandidates(results, catalog, koLookup = () => null) {
     const m = matchName(r.sci, catalog, { genus: r.genus });
     const kind = m.kind === 'genus' ? 'genus' : m.kind === 'none' ? 'none' : 'species';
     const genusName = kind === 'genus' ? (r.genus || r.sci.split(' ')[0]) : r.genus;
-    const key = kind === 'species' ? `s:${m.ids.join(',')}` : kind === 'genus' ? `g:${[...m.ids].sort().join(',')}` : `n:${norm(r.sci)}`;
+    const ko = kind === 'species' ? null : koLookup(r.sci);
+    // 같은 무리라도 한국 이름을 아는 종은 따로 보여 줌. 묶으면 '○○ 무리'만 남고 그 이름이 사라짐(2026-12-26 꽃기린 신고)
+    const key = kind === 'species' ? `s:${m.ids.join(',')}` : kind === 'genus' && !ko ? `g:${[...m.ids].sort().join(',')}` : `n:${speciesKey(ko?.sci || r.sci)}`;
     const prev = byKey.get(key);
     if (prev) { prev.mergedCount += 1; continue; }
     if (cards.length >= LEVEL.max) continue;
     const card = {
       kind, matchKind: m.kind, catalogIds: m.ids, sci: r.sci, genus: genusName, family: r.family,
       score: r.score, level: levelOf(r.score), commonNames: r.commonNames || [], mergedCount: 1,
-      ko: kind === 'species' ? null : koLookup(r.sci),
+      ko,
     };
     byKey.set(key, card);
     cards.push(card);

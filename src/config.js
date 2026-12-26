@@ -9,4 +9,4 @@ export const PLANTNET_API_KEY = import.meta.env.VITE_PLANTNET_API_KEY || '';
 // 공통 이름 언어. /v2/languages 에 'ko'가 있는지 키 발급 후 확인해서 바꿀 것(11_plan 2-1). 한국어 이름은 항상 도감에서 가져옴.
 export const PLANTNET_LANG = 'en';
 
-export const APP_VERSION = '0.3.0';
+export const APP_VERSION = '0.3.1';

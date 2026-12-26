@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026-12-25",
+  "catalogVersion": "2026-12-26",
   "sourcesIndex": [
     {
       "id": "nongsaro-garden",
@@ -2661,10 +2661,10 @@
     },
     {
       "id": "pilea-peperomioides",
-      "nameKo": "필레아",
+      "nameKo": "필레아 페페",
       "aliasesKo": [
-        "필레아 페페로미오이데스",
-        "필레아 페페"
+        "필레아",
+        "필레아 페페로미오이데스"
       ],
       "nameEn": [
         "Chinese money plant",
@@ -9072,6 +9072,329 @@
         "reviewedAt": "2026-12-25",
         "reviewer": "콘텐츠팀",
         "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 독성: ASPCA는 같은 속 A. modestum을 수록, 클렘슨대는 아글라오네마 속 전체를 주의 대상으로 봄 → 속 단위로 toxic. 비료 간격은 같은 속 A. modestum(RHS) 값."
+      }
+    },
+    {
+      "id": "euphorbia-milii",
+      "nameKo": "꽃기린",
+      "aliasesKo": [
+        "유포르비아 밀리"
+      ],
+      "nameEn": [
+        "Crown of thorns",
+        "Christ plant"
+      ],
+      "scientificName": "Euphorbia milii",
+      "scientificNameAuthorship": "Des Moul.",
+      "synonyms": [
+        "Euphorbia splendens",
+        "Euphorbia bojeri",
+        "Euphorbia breonii",
+        "Euphorbia × lomi",
+        "Euphorbia lomii"
+      ],
+      "genus": "Euphorbia",
+      "genusSynonyms": [],
+      "family": "Euphorbiaceae",
+      "familyKo": "대극과",
+      "category": "flowering",
+      "difficulty": "easy",
+      "summary": "가시 돋친 줄기 끝에 작은 꽃이 이어 피어요. 햇빛을 많이 받을수록 꽃이 오래가요.",
+      "features": [
+        "줄기에 날카로운 가시",
+        "꽃잎처럼 보이는 포엽 두 장",
+        "자르면 흰 즙"
+      ],
+      "light": {
+        "level": "high",
+        "text": "집에서 가장 햇빛이 잘 드는 창가. 하루 6~8시간 직사광을 받으면 꽃이 잘 펴요."
+      },
+      "water": {
+        "spring": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "summer": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "autumn": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "winter": {
+          "code": "surface_dry",
+          "intervalDays": [
+            10,
+            14
+          ],
+          "text": "겨울에는 흙이 더디게 말라요. 겉흙(손가락 한 마디 깊이)이 마른 걸 확인하고 흠뻑 줘요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 18,
+        "optimalMax": 25,
+        "winterMin": 15,
+        "text": "15℃ 아래로 내려가면 잎이 일찍 떨어져요. 찬바람을 피해요. ※ 생육 범위 18~25℃는 원문 수치가 없어 추정."
+      },
+      "humidity": {
+        "level": "low",
+        "text": "건조한 실내 공기를 좋아해요. 따로 물을 뿌려 주지 않아도 돼요."
+      },
+      "soil": {
+        "text": "물이 잘 빠지는 흙. 실내식물용 흙과 펄라이트를 2:1로 섞어요."
+      },
+      "repot": {
+        "intervalYears": [
+          2,
+          2
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "2년에 한 번 봄에 한 치수 큰 화분으로 옮겨요. 조금 좁은 화분에서 꽃이 더 잘 펴요."
+      },
+      "fertilizer": {
+        "months": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "intervalDays": 30,
+        "text": "3~8월에 묽은 비료를 한 달에 한 번 줘요. 많이 주면 꽃이 줄어요."
+      },
+      "toxicity": {
+        "pets": "toxic",
+        "humans": "caution",
+        "text": "흰 즙이 피부염을 일으키고, 눈에 들어가면 각막을 다칠 수 있어요. 먹으면 입안이 헐거나 토할 수 있어요. 개·고양이가 씹지 않게 해요."
+      },
+      "cautions": [
+        "가시가 날카로워요. 옮기거나 자를 때는 장갑을 껴요.",
+        "흙이 오래 젖어 있으면 뿌리가 썩어요."
+      ],
+      "sources": [
+        {
+          "sourceId": "nongsaro-other",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS04109",
+          "checkedAt": "2026-12-26",
+          "fields": [
+            "temperature"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:347359-1",
+          "checkedAt": "2026-12-26",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "nybg",
+          "url": "https://libguides.nybg.org/euphorbiamilii",
+          "checkedAt": "2026-12-26",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity",
+            "soil",
+            "repot",
+            "fertilizer"
+          ]
+        },
+        {
+          "sourceId": "ncsu",
+          "url": "https://plants.ces.ncsu.edu/plants/euphorbia-milii/",
+          "checkedAt": "2026-12-26",
+          "fields": [
+            "light",
+            "soil",
+            "toxicity"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-26",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 겨울 물: RHS는 \"마르게\", NYBG는 \"조금 줄이되 뿌리를 오래 말리지 말 것\" → 겨울에도 꽃이 피는 실내 기준으로 NYBG를 따름. 겨울 최저: 농사로 10~15℃, NYBG 약 15℃(60℉) → 더 안전한 15℃. 비료: NYBG \"봄·여름 한 달 1~2회\" 중 적은 쪽. 독성: ASPCA에서 이 종을 찾지 못해 NC State(개·고양이 주의)를 따름. 학명: 꽃이 큰 교배종 E. × lomi(E. milii × E. lophogona)도 국내에서 꽃기린으로 팔리는 것으로 보아(추정) 같은 항목에 넣음. POWO에서는 별개 교배종. E. splendens는 옛 이름."
+      }
+    },
+    {
+      "id": "peperomia-tetragona",
+      "nameKo": "줄리아페페",
+      "aliasesKo": [
+        "줄리아 페페로미아",
+        "페페로미아 푸테올라타",
+        "홀리아페페",
+        "줄무늬페페로미아"
+      ],
+      "nameEn": [
+        "Parallel peperomia"
+      ],
+      "scientificName": "Peperomia tetragona",
+      "scientificNameAuthorship": "Ruiz & Pav.",
+      "synonyms": [
+        "Peperomia puteolata",
+        "Peperomia albostriata"
+      ],
+      "genus": "Peperomia",
+      "genusSynonyms": [],
+      "family": "Piperaceae",
+      "familyKo": "후추과",
+      "category": "foliage",
+      "difficulty": "easy",
+      "summary": "붉은 줄기에 줄무늬 잎이 돌려나는 페페. 자라면서 줄기가 늘어져요.",
+      "features": [
+        "잎에 나란한 연두색 줄무늬",
+        "붉은 줄기",
+        "자라면 옆으로 늘어짐"
+      ],
+      "light": {
+        "level": "medium",
+        "luxMin": 800,
+        "luxMax": 10000,
+        "text": "밝고 직사광이 들지 않는 곳. 한여름 직사광에는 잎이 탈 수 있어요."
+      },
+      "water": {
+        "spring": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "summer": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "autumn": {
+          "code": "surface_dry",
+          "intervalDays": [
+            7,
+            10
+          ],
+          "text": "겉흙(손가락 한 마디 깊이)이 마르면 화분 밑으로 물이 나올 만큼 흠뻑 줘요."
+        },
+        "winter": {
+          "code": "mostly_dry",
+          "intervalDays": [
+            14,
+            21
+          ],
+          "text": "화분 속 흙이 대부분 마르면 흠뻑 줘요. 그 전에는 기다려요."
+        },
+        "statedSeasons": []
+      },
+      "temperature": {
+        "optimalMin": 21,
+        "optimalMax": 25,
+        "winterMin": 13
+      },
+      "humidity": {
+        "level": "medium",
+        "minPercent": 40,
+        "maxPercent": 70,
+        "text": "보통 실내 습도(40~70%)에서 잘 자라요."
+      },
+      "soil": {
+        "text": "물이 잘 빠지는 실내식물용 흙에 펄라이트를 섞어요."
+      },
+      "repot": {
+        "intervalYears": [
+          2,
+          3
+        ],
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "text": "천천히 자라요. 뿌리가 꽉 차면 봄에 조금만 큰 화분으로 옮겨요. 보통 2~3년에 한 번이에요."
+      },
+      "fertilizer": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "intervalDays": 14,
+        "text": "4~10월에 절반으로 묽힌 비료를 2주에 한 번 줘요."
+      },
+      "toxicity": {
+        "pets": "unknown",
+        "humans": "unknown",
+        "text": "ASPCA는 청페페·수박페페 같은 같은 무리를 독성이 없다고 분류하지만, 이 종은 따로 확인하지 못했어요(미확인)."
+      },
+      "cautions": [
+        "물을 너무 자주 주면 잎이 떨어지고 뿌리가 썩어요."
+      ],
+      "sources": [
+        {
+          "sourceId": "nongsaro-garden",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=15834&menuId=PS00376",
+          "checkedAt": "2026-12-26",
+          "fields": [
+            "light",
+            "water",
+            "temperature",
+            "humidity",
+            "toxicity"
+          ]
+        },
+        {
+          "sourceId": "powo",
+          "url": "https://species.data.kew.org/species/urn:lsid:ipni.org:names:680026-1",
+          "checkedAt": "2026-12-26",
+          "fields": [
+            "scientificName",
+            "synonyms"
+          ]
+        },
+        {
+          "sourceId": "rhs",
+          "url": "https://www.rhs.org.uk/plants/peperomia/how-to-grow-peperomia",
+          "checkedAt": "2026-12-26",
+          "fields": [
+            "fertilizer",
+            "repot",
+            "water",
+            "soil"
+          ]
+        }
+      ],
+      "review": {
+        "reviewedAt": "2026-12-26",
+        "reviewer": "콘텐츠팀",
+        "changesFromSource": "물 주기: 마르는 정도는 출처를 따름. 날수는 원문에 없어 추정. 학명: 농사로는 P. puteolata, POWO는 P. tetragona의 동의어로 봄. 이름: 농사로에 \"줄리아 페페로미아\"와 \"페페로미아 푸테올라타\"가 함께 있어 흔히 쓰는 줄리아페페를 채택. 독성: 농사로 칸이 비어 있고 ASPCA에 이 종이 없어 미확인."
       }
     }
   ]

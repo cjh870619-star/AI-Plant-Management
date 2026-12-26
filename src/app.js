@@ -459,10 +459,17 @@ function dockFind() {
     ${Number.isInteger(rem) && rem < 50 && !mock ? html`<p class="remain">${T.E05(rem)}</p>` : ''}</div>`;
 }
 
+/** 도감 밖 후보에 보여 줄 한국 이름: 종 이름표 → 속 이름('네펜데스 무리') → 없으면 null */
+function candKo(c) {
+  if (c.ko) return c.ko.name;
+  const g = GENUS_KO[c.genus] || GENUS_KO[c.sci.split(' ')[0]] || (c.kind === 'genus' ? CAT_BY_ID.get(c.catalogIds[0]).nameKo : null);
+  return g ? T.K02t(g) : null;
+}
+
 function candCard(c, i) {
   const pct = Math.round(c.score * 100);
   const pctEl = html`<span class="pct">${T.P05(pct)}</span>`;
-  const merged = c.mergedCount > 1 ? html`<p class="small muted" style="margin-top:6px">${T.K04(c.mergedCount)}</p>` : '';
+  const merged = c.mergedCount > 1 ? html`<p class="small muted" style="margin-top:6px">${(c.kind === 'genus' ? T.K04g : T.K04)(c.mergedCount)}</p>` : '';
   if (c.kind === 'species') {
     const e = CAT_BY_ID.get(c.catalogIds[0]);
     return html`<article class="card cand" data-cand="${i}" data-pct="${pct}">
@@ -473,16 +480,15 @@ function candCard(c, i) {
   }
   if (c.kind === 'genus') {
     const members = c.catalogIds.map((id) => CAT_BY_ID.get(id));
-    const gko = GENUS_KO[c.genus] || members[0].nameKo;
     return html`<article class="card cand" data-cand="${i}" data-pct="${pct}">
-      <div class="top">${entryIll(members[0])}<div>${chipLevel(c.level)}${pctEl}<div class="name">${c.ko ? c.ko.name : T.K02t(gko)}</div><div class="sci">${c.sci}</div></div></div>
+      <div class="top">${entryIll(members[0])}<div>${chipLevel(c.level)}${pctEl}<div class="name">${candKo(c)}</div><div class="sci">${c.sci}</div></div></div>
       <div class="note c-info">${T.Pline[c.level]} ${T.K02}</div>${merged}
       <p class="genus-warn" data-testid="genus-warn">${icon('i-alert')}<span>${T.K02warn}</span></p>
       <div class="members">${members.map((m) => html`<button data-act="reg-member" data-arg="${i}:${m.id}">${entryIll(m)}<span class="m">${m.nameKo}</span>${icon('i-next')}</button>`)}</div>
       <div class="acts" style="grid-template-columns:1fr"><button class="btn btn-line" data-act="reg-sci" data-arg="${i}">${T.K02sci}</button></div></article>`;
   }
   return html`<article class="card cand" data-cand="${i}" data-pct="${pct}">
-    <div class="top">${noPhoto()}<div>${chipLevel(c.level)}${pctEl}${c.ko ? html`<div class="name">${c.ko.name}</div><div class="sci">${c.sci}</div>`
+    <div class="top">${noPhoto()}<div>${chipLevel(c.level)}${pctEl}${candKo(c) ? html`<div class="name">${candKo(c)}</div><div class="sci">${c.sci}</div>`
       : html`<div class="name sci" style="font-size:calc(20px*var(--fs));color:var(--ink)">${c.sci}</div><div class="small muted" data-testid="no-ko">${T.K03noKo}</div>${c.commonNames.length ? html`<div class="sci" style="font-style:normal;font-family:var(--sans)">${T.K03ref}: ${c.commonNames[0]}</div>` : ''}`}</div></div>
     <div class="note c-low">${T.Pline[c.level]} ${T.K03}</div>${merged}
     <div class="acts" style="grid-template-columns:1fr"><button class="btn btn-line" data-act="reg-sci" data-arg="${i}">${T.K03reg}</button></div></article>`;
@@ -1239,7 +1245,7 @@ const A = {
     const k = T.K02confirm;
     confirmDialog(k.t, k.p, k.yes, k.no, () => register({ catalogId: id, nameStatus: 'confirmed' }, { withPhoto: true }));
   },
-  'reg-sci': (i) => regCandidate(+i, (c) => ({ scientificName: c.sci, nameStatus: 'not_in_catalog', koName: c.ko?.name || null, commonNameRef: c.commonNames[0] || null })),
+  'reg-sci': (i) => regCandidate(+i, (c) => ({ scientificName: c.sci, nameStatus: 'not_in_catalog', koName: c.kind === 'genus' ? c.ko?.name || null : candKo(c), commonNameRef: c.commonNames[0] || null })),
   'reg-catalog': (id) => register({ catalogId: id, nameStatus: 'confirmed' }, { withPhoto: st.carryPhoto }),
   'reg-name': (sci) => {
     const o = lookupKo(sci, KO_IX);
