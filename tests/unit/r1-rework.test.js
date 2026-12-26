@@ -109,7 +109,7 @@ describe('새 문구 등록(copy.js)', () => {
   it('사람 독성(QA 중2), 같은 무리 안내·확인(QA 중4), 복구 화면(S2)', () => {
     expect(T.TOXh.toxic).toMatch(/사람/);
     expect(T.TOXh.caution).toMatch(/사람/);
-    expect(T.K02warn).toContain('같은 무리라도 물 주는 법이 크게 달라요');
+    expect(T.K02warn).toContain('비슷한 식물이라도 물 주는 법이 크게 달라요');
     expect(T.K02warn).toMatch(/잎 모양/);
     expect(T.K02confirm.t).toBeTruthy();
     expect(T.K02confirm.yes).toBe(T.P04yes);

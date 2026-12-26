@@ -57,12 +57,12 @@ test.describe('흐름 ① 사진으로 이름 찾기 → 후보 → 등록 (시�
     await c.pick(page.getByRole('button', { name: '이름 찾기' }).last(), [PHOTO], '사진');
     await c.tap(page.locator('.id-btn'), '[이름 찾기]');
     const card = page.locator('.cand').nth(1);
-    await expect(card.getByTestId('genus-warn')).toHaveText('같은 무리라도 물 주는 법이 크게 달라요. 잎 모양을 도감에 적힌 특징과 비교해 골라 주세요.');
+    await expect(card.getByTestId('genus-warn')).toHaveText('비슷한 식물이라도 물 주는 법이 크게 달라요. 잎 모양을 도감에 적힌 특징과 비교해 골라 주세요.');
     const warnBox = await card.getByTestId('genus-warn').boundingBox();
     const listBox = await card.locator('.members').boundingBox();
     expect(warnBox.y + warnBox.height).toBeLessThanOrEqual(listBox.y); // 목록 바로 위
     await c.tap(card.getByRole('button', { name: '스투키' }), '[스투키]');
-    await expect(page.getByRole('alertdialog')).toContainText('같은 무리 중에서 고른 이름이에요. 이걸로 등록할까요?');
+    await expect(page.getByRole('alertdialog')).toContainText('비슷한 식물 중에서 고른 이름이에요. 이걸로 등록할까요?');
     await c.tap(page.getByRole('button', { name: '등록할게요' }), '[등록할게요]');
     await expect(page.getByRole('heading', { level: 1, name: '스투키' })).toBeVisible();
     expect(c.n).toBe(4);

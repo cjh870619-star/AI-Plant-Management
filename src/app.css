@@ -285,10 +285,19 @@ html.scrolled .nav { box-shadow: 0 1px 0 var(--line); }
 .bg .seg button { white-space: nowrap; }
 .bulk-off { margin: 14px 16px 0; font-size: calc(15px*var(--fs)); color: var(--ink-2); }
 .bulk-off .link { min-height: 44px; padding: 0 6px; }
-.bigpic.small img { max-height: 30vh; }
+.bigpic.small img { max-height: 24vh; }
 .bulk-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .bulk-opts button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border-radius: 22px; font-size: calc(16px*var(--fs)); font-weight: 600; text-align: left; box-shadow: inset 0 0 0 1.5px var(--line); }
 .bulk-opts .on { background: var(--indigo-soft); color: var(--indigo-text); box-shadow: none; }
 .bulk-opts .ic { width: 18px; height: 18px; }
 select.box { width: 100%; min-height: 48px; border: 0; background: var(--surface); color: var(--ink); font-family: inherit; }
 .nav .right .link { min-height: 44px; padding: 0 8px; white-space: nowrap; }
+
+/* 더 정확한 이름 고르기(2026-12-26) */
+.nm-btn { margin-top: 8px; }
+.nm-h { margin: 18px 0 4px; font-size: calc(15px*var(--fs)); font-weight: 700; color: var(--ink-2); }
+.nm { display: flex; align-items: stretch; border-bottom: 1px solid var(--line); }
+.nm button { flex: 1; min-width: 0; min-height: 56px; padding: 9px 0; text-align: left; }
+.nm .n { display: block; font-size: calc(17px*var(--fs)); font-weight: 700; color: var(--ink); word-break: keep-all; }
+.nm .s { display: block; margin-top: 2px; font-size: calc(15px*var(--fs)); color: var(--ink-2); word-break: keep-all; }
+.nm a { display: flex; align-items: center; min-width: 76px; justify-content: flex-end; font-size: calc(15px*var(--fs)); color: var(--indigo-text); text-decoration: underline; text-underline-offset: 3px; }
