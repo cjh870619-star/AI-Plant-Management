@@ -501,7 +501,7 @@ function candCard(c, i) {
   if (c.kind === 'genus') {
     const members = c.catalogIds.map((id) => CAT_BY_ID.get(id));
     return html`<article class="card cand" data-cand="${i}" data-pct="${pct}">
-      <div class="top">${entryIll(members[0])}<div>${chipLevel(c.level)}${pctEl}<div class="name">${candKo(c)}</div><div class="sci">${c.sci}</div>${sound}</div></div>
+      <div class="top">${noPhoto()}<div>${chipLevel(c.level)}${pctEl}<div class="name">${candKo(c)}</div><div class="sci">${c.sci}</div>${sound}</div></div>
       <div class="note c-info">${T.Pline[c.level]} ${T.K02}</div>${merged}
       ${c.repeatGenus ? '' : html`<p class="genus-warn" data-testid="genus-warn">${icon('i-alert')}<span>${T.K02warn}</span></p>
       <div class="members">${members.map((m) => html`<button data-act="reg-member" data-arg="${i}:${m.id}">${entryIll(m)}<span class="m">${m.nameKo}</span>${icon('i-next')}</button>`)}</div>`}

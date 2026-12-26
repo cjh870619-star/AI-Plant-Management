@@ -53,7 +53,9 @@ test('고무나무 무리·네펜데스 무리로 뭉치지 않고 종마다 이
   await expect(page.getByText(/무리$/)).toHaveCount(0);
   await expect(page.locator('.cand').nth(0).locator('.members button').first()).toBeVisible();
   await expect(page.locator('.cand').nth(1).locator('.members')).toHaveCount(0); // 같은 무리의 도감 목록은 한 번만
-  await page.screenshot({ path: 'test-results/konames-species.png', fullPage: true });
+  await expect(page.locator('.cand').nth(2).locator('.top')).toContainText('도감 사진 없음'); // 채운각에 포인세티아 그림을 붙이지 않음
+  await page.setViewportSize({ width: 390, height: 1900 });
+  await page.screenshot({ path: 'test-results/konames-species.png' });
   await page.locator('.cand').nth(1).getByRole('button', { name: '이 이름으로 등록' }).click();
   await expect(page.getByRole('heading', { level: 1, name: '루비기노사 고무나무' })).toBeVisible();
   expect((await readStore(page, 'plants'))[0]).toMatchObject({ koName: '루비기노사 고무나무', scientificName: 'Ficus rubiginosa' });
