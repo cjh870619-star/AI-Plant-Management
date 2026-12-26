@@ -72,6 +72,22 @@ async function loadAll() {
   await loadPhotos(plants.map((p) => p.photoId));
   st.settings = Object.fromEntries(settings.map((s) => [s.key, s.value]));
 }
+/** '내 식물'에서 화면에 들어온 사진만 큰 사진으로 바꿔 또렷하게(수백 장을 한꺼번에 올리지 않게) */
+let sharpen = null;
+function watchTiles() {
+  sharpen?.disconnect();
+  if (route().name !== 'plants' || !('IntersectionObserver' in window)) return;
+  sharpen = new IntersectionObserver((list, ob) => {
+    for (const x of list) {
+      if (!x.isIntersecting) continue;
+      ob.unobserve(x.target);
+      const id = st.plants.find((p) => p.id === x.target.dataset.arg)?.photoId;
+      const img = x.target.querySelector('.photo img');
+      if (id && img) loadPhotos([id], { main: true }).then(() => { const u = st.photoUrls.get(id)?.main; if (u && img.src !== u) img.src = u; });
+    }
+  }, { rootMargin: '200px' });
+  for (const t of document.querySelectorAll('.tile[data-arg]')) sharpen.observe(t);
+}
 /** 지워진 사진의 주소를 치운다 */
 async function syncPhotos(ids) {
   st.photoIds = new Set(ids);
@@ -127,11 +143,6 @@ const kindLine = (p) => {
   if (name === p.nickname) return p.location || ''; // 애칭이 국명과 같으면 겹쳐 쓰지 않음
   return p.location ? `${name} — ${p.location}` : name;
 };
-function dueChip(w) {
-  if (w.overdueDays > 0) return html`<span class="chip c-due">${T.W03due(w.overdueDays)}</span>`;
-  if (w.isDue) return html`<span class="chip c-today">${T.W03today}</span>`;
-  return html`<span class="chip c-low">${fmtMonthDay(w.due)}</span>`;
-}
 function lensBody() {
   return html`<div class="body">
     <h3>${IS_ANDROID ? T.L03a.h : T.L03h}</h3><ol>${(IS_ANDROID ? T.L03a.steps : T.L03).map((s) => html`<li>${s}</li>`)}</ol>
@@ -143,7 +154,7 @@ function lensBody() {
 const lensOpen = () => html`<div class="lens"><div class="lh">${icon('i-phone')}${T.L01}</div>${lensBody()}</div>`;
 const lensClosed = (style = '') => html`<details class="lens" style="${style}"><summary>${icon('i-phone')}${T.L02}</summary>${lensBody()}</details>`;
 // 머리말은 화면 위에 고정. onScroll: 큰 제목이 지나간 뒤에만 가운데에 보이는 이름
-const nav = (backLabel, title = '', right = '', onScroll = '') => html`<div class="nav"><button class="back" data-act="back">${icon('i-back')}${backLabel}</button>${title ? html`<span class="title">${title}</span>` : html`<span class="title late" aria-hidden="true">${onScroll}</span>`}<span class="right">${right}</span></div>`;
+const nav = (backLabel, title = '', right = '', onScroll = '', cls = '') => html`<div class="nav ${cls}"><button class="back" data-act="back">${icon('i-back')}${backLabel}</button>${title ? html`<span class="title">${title}</span>` : html`<span class="title late" aria-hidden="true">${onScroll}</span>`}<span class="right">${right}</span></div>`;
 
 /** 되풀이해서 젖어 있던 식물의 주기 제안. '그대로 두기'를 고른 제안보다 길어질 때만 다시 보임 */
 function suggestionOf(p) {
@@ -225,24 +236,26 @@ V.today = () => {
   const list = dueList();
   const plants = activePlants();
   const sug = plants.map((p) => ({ p, s: suggestionOf(p) })).find((x) => x.s); // 한 번에 하나만
-  const cards = list.map(({ plant: p, water: w }) => {
+  // 맨 앞 식물은 사진을 크게, 나머지는 한 줄씩. 물을 주면 다음 식물이 앞으로 옴
+  const lead = list[0]?.plant;
+  if (lead?.photoId && st.photoIds.has(lead.photoId) && !st.photoUrls.get(lead.photoId)?.main) loadPhotos([lead.photoId], { main: true }).then(() => { if (route().name === 'today') renderKeep(); });
+  const dueText = (w) => (w.overdueDays > 0 ? T.W03due(w.overdueDays) : T.W03today);
+  const card = ({ plant: p, water: w }, i) => {
     const e = entryOf(p);
-    return html`<article class="card tcard" data-plant="${p.id}">
-      <button class="who" data-act="open-plant" data-arg="${p.id}" aria-label="${p.nickname} 자세히">${plantPic(p)}</button>
-      <div>
-        <button class="who" data-act="open-plant" data-arg="${p.id}">
-          <div class="nick">${p.nickname}</div>
-          ${kindLine(p) ? html`<div class="kind">${kindLine(p)}</div>` : ''}
-        </button>
-        <div class="row">${dueChip(w)}${w.source === 'user' ? html`<span class="chip c-info">${T.C02s}</span>` : ''}${w.source === 'temp' ? html`<span class="chip c-low">임시 주기</span>` : ''}</div>
-        <div class="hint">${icon('i-drop')}<span>${e && w.code ? T.W04[w.code] : T.W04temp}</span></div>
-      </div>
-      <div class="acts">
-        <button class="btn btn-sprout" data-act="water" data-arg="${p.id}">${icon('i-check')}물 줬어요</button>
-        <button class="btn btn-line" data-act="wet" data-arg="${p.id}">아직 젖어 있어요</button>
-      </div>
+    const hint = e && w.code ? T.W04[w.code] : T.W04temp;
+    if (i) {
+      return html`<article class="tcard line" data-plant="${p.id}">
+        <button class="who" data-act="open-plant" data-arg="${p.id}">${plantPic(p)}<span><span class="nick">${p.nickname}</span>${kindLine(p) ? html`<span class="s kind">${kindLine(p)}</span>` : ''}<span class="s due">${dueText(w)}</span></span></button>
+        <button class="round txt" data-act="wet" data-arg="${p.id}" aria-label="${p.nickname} 아직 젖어 있어요">젖음</button><button class="round" data-act="water" data-arg="${p.id}" aria-label="${p.nickname} 물 줬어요">${icon('i-drop')}</button></article>`;
+    }
+    return html`<article class="tcard big ${st.photoUrls.has(p.photoId) ? '' : 'art'}" data-plant="${p.id}">
+      <button class="who" data-act="open-plant" data-arg="${p.id}">${plantPic(p, '', true)}
+        <div class="cap"><span class="chip c-due">${dueText(w)}</span>${w.source === 'user' ? html` <span class="chip c-info">${T.C02s}</span>` : ''}${w.source === 'temp' ? html` <span class="chip c-low">임시 주기</span>` : ''}
+          <div class="nick">${p.nickname}</div>${kindLine(p) ? html`<p class="kind">${kindLine(p)}</p>` : ''}<p>${hint}</p></div></button>
+      <div class="acts"><button class="btn btn-primary" data-act="water" data-arg="${p.id}">${icon('i-check')}물 줬어요</button><button class="btn btn-soft" data-act="wet" data-arg="${p.id}">아직 젖어 있어요</button></div>
     </article>`;
-  });
+  };
+  const cards = html`${list.length ? card(list[0], 0) : ''}${list.length > 1 ? html`<div class="today-list">${list.slice(1).map((x) => card(x, 1))}</div><button class="btn btn-soft place-all" data-act="water-all">${icon('i-check')}${T.W02all}</button>` : ''}`;
   let empty = '';
   let upcoming = '';
   if (plants.length) {
@@ -270,11 +283,9 @@ V.today = () => {
   </button>`;
   return html`
   <header class="today-head">
-    <div><div class="date">${fmtMonthDayDow(today())}</div><h1 class="h-display">${T.W01}</h1></div>
-    ${list.length ? html`<div class="count-ring" aria-label="오늘 확인할 식물 ${list.length}개">${list.length}<small>개</small></div>` : ''}
+    <div><div class="date">${fmtMonthDayDow(today())}</div><h1 class="h-display">${T.W01}${list.length ? html` <span>${list.length}</span>` : ''}</h1></div>
   </header>
   ${plants.length ? '' : finder}
-  ${plants.length ? html`<div class="list-h"><h2>${T.W02}</h2>${list.length ? html`<button class="link" data-act="water-all">${T.W02all}</button>` : ''}</div>` : ''}
   ${cards}${empty}${careToday(plants)}${sug ? suggestCard(sug.p, sug.s, true) : ''}${upcoming}${plants.length ? finder : ''}${band}${installCard()}`;
 };
 
@@ -291,18 +302,18 @@ V.plants = () => {
   const plants = st.loc ? all.filter((p) => p.location === st.loc) : all;
   const dry = plants.filter((p) => !wateredOn(p.id, today()));
   return html`
-  <header class="page-h"><h1 class="h-display">내 식물</h1>
-    <div class="tools"><button class="icon-btn" data-act="go" data-arg="#/add" aria-label="식물 추가">${icon('i-plus')}</button><button class="icon-btn" data-act="go" data-arg="#/settings" aria-label="설정·백업">${icon('i-gear')}</button></div></header>
-  <p class="page-sub">${all.length ? `${all.length}개의 식물을 돌보고 있어요` : T.N02sub}</p>
+  <header class="page-h"><h1 class="h-display">내 식물${all.length ? html` <span>${all.length}</span>` : ''}</h1>
+    <div class="tools"><button class="icon-btn" data-act="go" data-arg="#/settings" aria-label="설정·백업">${icon('i-gear')}</button><button class="icon-btn add" data-act="go" data-arg="#/add" aria-label="식물 추가">${icon('i-plus')}</button></div></header>
+  ${all.length ? '' : html`<p class="page-sub">${T.N02sub}</p>`}
   ${places.length && all.length > 1 ? html`<div class="filters" role="group" aria-label="위치로 보기" data-testid="places">${[[null, all.length], ...places].map(([l, n]) => html`<button class="${st.loc === l ? 'on' : ''}" aria-pressed="${st.loc === l}" data-act="place" data-arg="${l || ''}">${l || '전체'} ${n}</button>`)}</div>` : ''}
   ${st.loc && dry.length ? html`<button class="btn btn-soft place-all" data-act="water-place">${icon('i-drop')}${T.PL01(dry.length)}</button>` : ''}
   <div class="grid">
     ${plants.map((p) => {
       const w = waterOf(p);
       return html`<button class="tile" data-act="open-plant" data-arg="${p.id}">
-        <div style="position:relative">${plantPic(p)}${p.nameStatus === 'unknown' ? html`<span class="tag"><span class="chip c-mid">이름 모름</span></span>` : ''}</div>
+        <div style="position:relative">${plantPic(p, '', true)}${p.nameStatus === 'unknown' ? html`<span class="tag"><span class="chip c-mid">이름 모름</span></span>` : ''}</div>
         <div class="nick">${p.nickname}</div>
-        <div class="next">${icon('i-drop')}${w.isDue ? (w.overdueDays ? T.W03due(w.overdueDays) : T.W03today) : `${fmtMonthDay(w.due)} 확인`}</div>
+        <div class="next ${w.isDue ? 'due' : ''}">${icon('i-drop')}${w.isDue ? (w.overdueDays ? T.W03due(w.overdueDays) : T.W03today) : `${fmtMonthDay(w.due)} 확인`}</div>
       </button>`;
     })}
     ${st.loc ? '' : html`<button class="tile add" data-act="go" data-arg="#/add"><span class="in">${icon('i-plus')}식물 추가</span></button>`}
@@ -368,15 +379,15 @@ V.plant = (id) => {
   const shown = st.allRecs === p.id ? recs : recs.slice(0, RECENT_RECORDS);
   const recIcon = { water: 'i-drop', check_wet: 'i-wet', fertilizer: 'i-fert', repot: 'i-pot', note: 'i-note' };
   return html`
-  ${nav('뒤로', '', html`<button class="icon-btn" aria-label="기록 추가" data-act="sheet-record" data-arg="${p.id}">${icon('i-plus')}</button>`, p.nickname)}
-  <section class="hero">
+  ${nav('뒤로', '', html`<button class="icon-btn" aria-label="기록 추가" data-act="sheet-record" data-arg="${p.id}">${icon('i-plus')}</button>`, p.nickname, 'over')}
+  <section class="hero ${w.base ? '' : 'tight'}">
     ${plantPic(p, '', true)}
-    <div>
+    <div class="pane"><div>
       <h1 class="h-display${[...p.nickname].length > 7 ? ' long' : ''}">${p.nickname}</h1>
       ${e ? html`${(p.varietyKo || e.nameKo) !== p.nickname ? html`<div class="ko">${p.varietyKo || e.nameKo}</div>` : ''}<div class="sci">${e.scientificName}</div>`
         : p.nameStatus === 'not_in_catalog' ? html`${p.koName && (p.varietyKo || p.koName) !== p.nickname ? html`<div class="ko">${p.varietyKo || p.koName}</div>` : ''}<div class="sci">${p.scientificName}</div>${!p.koName && p.commonNameRef ? html`<div class="small muted">${T.K03ref}: ${p.commonNameRef}</div>` : ''}`
           : html`<div class="ko muted">${T.U03t}</div>`}
-      <button class="where" data-act="sheet-edit" data-arg="${p.id}">${icon('i-pin')}${p.location || '위치 추가'}</button>
+      </div><button class="where" data-act="sheet-edit" data-arg="${p.id}">${icon('i-pin')}${p.location || '위치 추가'}</button>
     </div>
   </section>
   ${!w.base ? html`<div class="card lastwater" data-testid="last-water"><div class="lbl" id="lwLabel">${T.W12t}</div>
@@ -385,7 +396,7 @@ V.plant = (id) => {
     <div><div class="lbl">${T.W09l}</div><div class="val">${w.overdueDays > 0 ? T.W09due(w.overdueDays) : w.isDue ? T.W09today : fmtMonthDay(w.due)}</div></div>
     <button class="btn btn-primary" data-act="water" data-arg="${p.id}">${icon('i-check')}물 줬어요</button>
   </div>`}
-  ${e ? html`<div class="card care" aria-label="관리법 요약" data-testid="care-summary">${careRows(e, season)}</div>`
+  ${e ? html`<div class="card care" aria-label="관리법 요약" data-testid="care-summary">${careRows(e, season)}</div>${w.base && w.isDue ? html`<button class="btn btn-soft wet-row" data-act="wet" data-arg="${p.id}">아직 젖어 있어요</button>` : ''}`
     : p.nameStatus === 'unknown' ? html`<div class="unknown-banner"><div class="t">${T.U03t}</div><p>${T.U03}</p>
       <div class="acts"><button class="btn btn-primary" data-act="find-for" data-arg="${p.id}">${icon('i-camera')}${T.U03btn}</button></div>
       ${lensClosed('margin:12px 0 0')}</div>`
@@ -753,6 +764,7 @@ function renderRoute() {
   else if (r.name === 'settings') body = V.settings();
   else body = V.today();
   $('#view').innerHTML = String(body);
+  watchTiles();
   $('#dock').innerHTML = String(dock);
   $('#dock').classList.toggle('on', !!String(dock));
   $('#ctaDock').innerHTML = String(cta);
