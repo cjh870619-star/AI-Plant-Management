@@ -11,7 +11,7 @@ const IX = buildKoIndex(KO);
 
 describe('ko-names.json 데이터', () => {
   it('항목마다 학명과 표시 이름(유통명 ?? 국명)이 있고 display 규칙이 맞음', () => {
-    expect(KO.entries.length).toBeGreaterThanOrEqual(190);
+    expect(KO.entries.length).toBeGreaterThanOrEqual(470);
     for (const e of KO.entries) {
       expect(typeof e.sci).toBe('string');
       expect(e.display).toBe(e.trade ?? e.standard);
@@ -78,13 +78,14 @@ describe('한국에서 흔히 부르는 이름이 나오는지(2026-12-26 꽃기
   it.each([
     ['Euphorbia milii', '꽃기린'], ['Euphorbia milii var. splendens', '꽃기린'], ['Euphorbia × lomi', '꽃기린'], ['Peperomia puteolata', '줄리아페페'],
     ['Peperomia tetragona', '줄리아페페'], ['Pilea peperomioides', '필레아 페페'], ['Heptapleurum arboricola', '홍콩야자'], ['Schefflera arboricola', '홍콩야자'],
+    ['Euphorbia trigona', '채운각'], ['Euphorbia tirucalli', '청산호'], ['Ficus binnendijkii', '알리고무나무'], ['Calathea zebrina', '칼라데아 제브리나'], ['Begonia maculata', '마큘라타 베고니아'],
     ['Aglaonema commutatum', '아글라오네마'], ['Ficus benjamina', '벤자민고무나무'],
   ])('%s → %s', (sci, ko) => {
     expect(nameOf(buildCandidates([r(sci)], CAT, look)[0])).toBe(ko);
   });
-  it('같은 무리의 모르는 종이 1순위여도, 이름을 아는 종은 가려지지 않고 따로 나옴', () => {
-    const cards = buildCandidates([r('Ficus altissima', 0.4), r('Ficus benghalensis', 0.3), r('Ficus religiosa', 0.2)], CAT, look);
-    expect(cards.map((c) => [nameOf(c), c.mergedCount])).toEqual([[null, 2], ['벵갈고무나무', 1]]);
+  it('같은 무리라도 종마다 따로 나오고("고무나무 무리" 신고), 도감 목록은 첫 카드에만', () => {
+    const cards = buildCandidates([r('Ficus altissima', 0.4), r('Ficus benghalensis', 0.3), r('Ficus religiosa', 0.2), r('Ficus obliqua', 0.1), r('Ficus rubiginosa', 0.08)], CAT, look);
+    expect(cards.map((c) => [nameOf(c), c.mergedCount, c.repeatGenus])).toEqual([['알테시마고무나무', 1, false], ['벵갈고무나무', 1, true], ['인도보리수', 1, true], [null, 1, true], [null, 1, true]]);
   });
   it('같은 종의 두 학명은 이름표 카드 한 장으로 묶음', () => {
     const cards = buildCandidates([r('Goeppertia insignis', 0.4), r('Calathea lancifolia', 0.3)], CAT, look);

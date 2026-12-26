@@ -16,6 +16,7 @@ import { buildKoIndex, lookupKo, searchKo } from './lib/konames.js';
 import { SYMPTOMS, SYMPTOM_SOURCES, diagnose } from './lib/symptoms.js';
 import { installKind, isStandalone, INSTALL_SNOOZE_DAYS } from './lib/install.js';
 import KO_NAMES from './data/ko-names.json';
+import { soundKo } from './lib/sciko.js';
 import { T, eul, CATEGORY_KO, DIFF_KO, FILTERS, GENUS_KO } from './ui/copy.js';
 import { friend } from './ui/friend.js';
 import { SPRITE, artKeyFor } from './ui/sprite.js';
@@ -114,7 +115,7 @@ const chipLevel = (l) => html`<span class="chip c-${l}">${l === 'high' ? icon('i
 const firstSentence = (s) => { const m = /^(.+?[.!?。])(\s|$)/.exec(s); return m ? m[1] : s; };
 const kindLine = (p) => {
   const e = entryOf(p);
-  const name = e ? e.nameKo : p.nameStatus === 'not_in_catalog' ? (p.koName || p.scientificName) : T.U03t;
+  const name = e ? e.nameKo : p.nameStatus === 'not_in_catalog' ? (plantKo(p) || p.scientificName) : T.U03t;
   if (name === p.nickname) return p.location || ''; // 애칭이 국명과 같으면 겹쳐 쓰지 않음
   return p.location ? `${name} — ${p.location}` : name;
 };
@@ -365,7 +366,7 @@ V.plant = (id) => {
     <div>
       <h1 class="h-display${[...p.nickname].length > 7 ? ' long' : ''}">${p.nickname}</h1>
       ${e ? html`${e.nameKo !== p.nickname ? html`<div class="ko">${e.nameKo}</div>` : ''}<div class="sci">${e.scientificName}</div>`
-        : p.nameStatus === 'not_in_catalog' ? html`${p.koName && p.koName !== p.nickname ? html`<div class="ko">${p.koName}</div>` : ''}<div class="sci">${p.scientificName}</div>${!p.koName && p.commonNameRef ? html`<div class="small muted">${T.K03ref}: ${p.commonNameRef}</div>` : ''}`
+        : p.nameStatus === 'not_in_catalog' ? html`${p.koName && plantKo(p) !== p.nickname ? html`<div class="ko">${plantKo(p)}</div>` : ''}<div class="sci">${p.scientificName}</div>${!p.koName && p.commonNameRef ? html`<div class="small muted">${T.K03ref}: ${p.commonNameRef}</div>` : ''}`
           : html`<div class="ko muted">${T.U03t}</div>`}
       <button class="where" data-act="sheet-edit" data-arg="${p.id}">${icon('i-pin')}${p.location || '위치 추가'}</button>
     </div>
@@ -469,17 +470,26 @@ function dockFind() {
     ${Number.isInteger(rem) && rem < 50 && !mock ? html`<p class="remain">${T.E05(rem)}</p>` : ''}</div>`;
 }
 
-/** 도감 밖 후보에 보여 줄 한국 이름: 종 이름표 → 속 이름('네펜데스 무리') → 없으면 null */
+/** 도감 밖 후보에 보여 줄 한국 이름: 종 이름표 → 학명을 소리 나는 대로('네펜데스 알라타') → 종을 모르는 결과만 '네펜데스 무리' → 없으면 null */
 function candKo(c) {
   if (c.ko) return c.ko.name;
+  const sound = soundKo(c.sci, GENUS_KO);
+  if (sound) return sound;
   const g = GENUS_KO[c.genus] || GENUS_KO[c.sci.split(' ')[0]] || (c.kind === 'genus' ? CAT_BY_ID.get(c.catalogIds[0]).nameKo : null);
   return g ? T.K02t(g) : null;
+}
+
+/** 0.4.0까지 '고무나무 무리'로 등록한 식물도 학명이 있으면 종 이름으로 보여 줌(저장된 값은 그대로) */
+function plantKo(p) {
+  if (!p.scientificName || !/ 무리$/.test(p.koName || '')) return p.koName;
+  return lookupKo(p.scientificName, KO_IX)?.name || soundKo(p.scientificName, GENUS_KO) || p.koName;
 }
 
 function candCard(c, i) {
   const pct = Math.round(c.score * 100);
   const pctEl = html`<span class="pct">${T.P05(pct)}</span>`;
-  const merged = c.mergedCount > 1 ? html`<p class="small muted" style="margin-top:6px">${(c.kind === 'genus' ? T.K04g : T.K04)(c.mergedCount)}</p>` : '';
+  const merged = c.mergedCount > 1 ? html`<p class="small muted" style="margin-top:6px">${T.K04(c.mergedCount)}</p>` : '';
+  const sound = !c.ko && c.kind !== 'species' && soundKo(c.sci, GENUS_KO) ? html`<div class="small muted" data-testid="sound-name">${T.K02sound}</div>` : '';
   if (c.kind === 'species') {
     const e = CAT_BY_ID.get(c.catalogIds[0]);
     return html`<article class="card cand" data-cand="${i}" data-pct="${pct}">
@@ -491,14 +501,14 @@ function candCard(c, i) {
   if (c.kind === 'genus') {
     const members = c.catalogIds.map((id) => CAT_BY_ID.get(id));
     return html`<article class="card cand" data-cand="${i}" data-pct="${pct}">
-      <div class="top">${entryIll(members[0])}<div>${chipLevel(c.level)}${pctEl}<div class="name">${candKo(c)}</div><div class="sci">${c.sci}</div></div></div>
+      <div class="top">${noPhoto()}<div>${chipLevel(c.level)}${pctEl}<div class="name">${candKo(c)}</div><div class="sci">${c.sci}</div>${sound}</div></div>
       <div class="note c-info">${T.Pline[c.level]} ${T.K02}</div>${merged}
-      <p class="genus-warn" data-testid="genus-warn">${icon('i-alert')}<span>${T.K02warn}</span></p>
-      <div class="members">${members.map((m) => html`<button data-act="reg-member" data-arg="${i}:${m.id}">${entryIll(m)}<span class="m">${m.nameKo}</span>${icon('i-next')}</button>`)}</div>
-      <div class="acts" style="grid-template-columns:1fr"><button class="btn btn-line" data-act="reg-sci" data-arg="${i}">${T.K02sci}</button></div></article>`;
+      ${c.repeatGenus ? '' : html`<p class="genus-warn" data-testid="genus-warn">${icon('i-alert')}<span>${T.K02warn}</span></p>
+      <div class="members">${members.map((m) => html`<button data-act="reg-member" data-arg="${i}:${m.id}">${entryIll(m)}<span class="m">${m.nameKo}</span>${icon('i-next')}</button>`)}</div>`}
+      <div class="acts" style="grid-template-columns:1fr"><button class="btn btn-line" data-act="reg-sci" data-arg="${i}">${T.K03reg}</button></div></article>`;
   }
   return html`<article class="card cand" data-cand="${i}" data-pct="${pct}">
-    <div class="top">${noPhoto()}<div>${chipLevel(c.level)}${pctEl}${candKo(c) ? html`<div class="name">${candKo(c)}</div><div class="sci">${c.sci}</div>`
+    <div class="top">${noPhoto()}<div>${chipLevel(c.level)}${pctEl}${candKo(c) ? html`<div class="name">${candKo(c)}</div><div class="sci">${c.sci}</div>${sound}`
       : html`<div class="name sci" style="font-size:calc(20px*var(--fs));color:var(--ink)">${c.sci}</div><div class="small muted" data-testid="no-ko">${T.K03noKo}</div>${c.commonNames.length ? html`<div class="sci" style="font-style:normal;font-family:var(--sans)">${T.K03ref}: ${c.commonNames[0]}</div>` : ''}`}</div></div>
     <div class="note c-low">${T.Pline[c.level]} ${T.K03}</div>${merged}
     <div class="acts" style="grid-template-columns:1fr"><button class="btn btn-line" data-act="reg-sci" data-arg="${i}">${T.K03reg}</button></div></article>`;
@@ -974,7 +984,7 @@ async function setSetting(k, v) {
 }
 
 // ---------------------------------------------------------------- 여러 식물 한꺼번에 등록
-const BULK_NAMES = { entry: (id) => CAT_BY_ID.get(id).nameKo, genus: (c) => candKo(c) };
+const BULK_NAMES = { entry: (id) => CAT_BY_ID.get(id).nameKo, guess: candKo };
 const bulkGroups = () => groupItems(st.bulk.items, BULK_NAMES);
 const bulkMode = (g) => st.bulk.modes[g.key] || (g.key === CHECK ? 'off' : 'each');
 const bulkLeft = () => st.bulk.items.filter((it) => !it.off && ['wait', 'busy', 'fail'].includes(it.state)).length;
@@ -1527,7 +1537,7 @@ const A = {
     const k = T.K02confirm;
     confirmDialog(k.t, k.p, k.yes, k.no, () => register({ catalogId: id, nameStatus: 'confirmed' }, { withPhoto: true }));
   },
-  'reg-sci': (i) => regCandidate(+i, (c) => ({ scientificName: c.sci, nameStatus: 'not_in_catalog', koName: c.kind === 'genus' ? c.ko?.name || null : candKo(c), commonNameRef: c.commonNames[0] || null })),
+  'reg-sci': (i) => regCandidate(+i, (c) => ({ scientificName: c.sci, nameStatus: 'not_in_catalog', koName: candKo(c), commonNameRef: c.commonNames[0] || null })),
   'reg-catalog': (id) => register({ catalogId: id, nameStatus: 'confirmed' }, { withPhoto: st.carryPhoto }),
   'reg-name': (sci) => {
     const o = lookupKo(sci, KO_IX);

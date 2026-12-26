@@ -84,15 +84,15 @@ export function buildCandidates(results, catalog, koLookup = () => null) {
     const kind = m.kind === 'genus' ? 'genus' : m.kind === 'none' ? 'none' : 'species';
     const genusName = kind === 'genus' ? (r.genus || r.sci.split(' ')[0]) : r.genus;
     const ko = kind === 'species' ? null : koLookup(r.sci);
-    // 같은 무리라도 한국 이름을 아는 종은 따로 보여 줌. 묶으면 '○○ 무리'만 남고 그 이름이 사라짐(2026-12-26 꽃기린 신고)
-    const key = kind === 'species' ? `s:${m.ids.join(',')}` : kind === 'genus' && !ko ? `g:${[...m.ids].sort().join(',')}` : `n:${speciesKey(ko?.sci || r.sci)}`;
+    // 같은 무리라도 종마다 따로 보여 줌. 묶으면 '○○ 무리'만 남고 어느 종인지 사라짐(2026-12-26 꽃기린·고무나무 무리 신고)
+    const key = kind === 'species' ? `s:${m.ids.join(',')}` : `n:${speciesKey(ko?.sci || r.sci)}`;
     const prev = byKey.get(key);
     if (prev) { prev.mergedCount += 1; continue; }
     if (cards.length >= LEVEL.max) continue;
     const card = {
       kind, matchKind: m.kind, catalogIds: m.ids, sci: r.sci, genus: genusName, family: r.family,
       score: r.score, level: levelOf(r.score), commonNames: r.commonNames || [], mergedCount: 1,
-      ko,
+      ko, repeatGenus: kind === 'genus' && cards.some((c) => c.kind === 'genus' && c.catalogIds.join() === m.ids.join()), // 같은 무리의 도감 목록은 첫 카드에만
     };
     byKey.set(key, card);
     cards.push(card);

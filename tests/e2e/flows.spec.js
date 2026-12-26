@@ -20,7 +20,7 @@ test.describe('흐름 ① 사진으로 이름 찾기 → 후보 → 등록 (시�
     await expect(cards).toHaveCount(3);
     await expect(cards.nth(0)).toContainText('가능성 높음');
     await expect(cards.nth(0)).toContainText('스킨답서스');
-    await expect(cards.nth(1)).toContainText('산세베리아 무리');
+    await expect(cards.nth(1)).toContainText('산세베리아 키르키');
     await expect(cards.nth(1).locator('.members button')).toHaveText(['산세베리아', '스투키']);
     await expect(cards.nth(2)).toContainText('도감에 없는 식물이에요');
     await expect(cards.nth(2)).toContainText('Xanthosoma sagittifolium');
@@ -122,7 +122,7 @@ test.describe('흐름 ① 사진으로 이름 찾기 → 후보 → 등록 (시�
     await page.locator('.id-btn').click();
     await page.locator('.cand').nth(2).getByRole('button', { name: '이 이름으로 등록' }).click();
     await page.getByRole('button', { name: '등록할게요' }).click();
-    await expect(page.getByRole('heading', { level: 1, name: 'Xanthosoma sagittifolium' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: '크산토소마 사기티폴리움' })).toBeVisible();
     await expect(page.getByText('도감에 없는 식물이에요. 관리법은 직접 적어 두세요.')).toBeVisible();
     expect((await readStore(page, 'plants'))[0]).toMatchObject({ nameStatus: 'not_in_catalog', commonNameRef: 'Arrowleaf elephant ear' });
   });

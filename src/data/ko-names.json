@@ -2285,6 +2285,2879 @@
         "https://www.nongsaro.go.kr/portal/ps/psi/psib/selectPlantExcel_01_Lst.ps"
       ],
       "note": "농사로에는 '무늬알피니아'로 실림."
+    },
+    {
+      "sci": "Ficus altissima",
+      "synonyms": [],
+      "trade": "알테시마고무나무",
+      "standard": null,
+      "display": "알테시마고무나무",
+      "src": [
+        "https://greenery.club/ko/guide/ficus-altissima"
+      ]
+    },
+    {
+      "sci": "Ficus religiosa",
+      "synonyms": [],
+      "trade": "인도보리수",
+      "standard": null,
+      "display": "인도보리수",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://www.wikidata.org/w/index.php?search=Ficus%20religiosa"
+      ]
+    },
+    {
+      "sci": "Ficus maclellandii",
+      "synonyms": [
+        "Ficus binnendijkii"
+      ],
+      "trade": "알리고무나무",
+      "standard": null,
+      "display": "알리고무나무",
+      "src": [
+        "https://100.daum.net/encyclopedia/view/77XX88800001",
+        "https://greenpic.ai/ko/pet-safe/"
+      ]
+    },
+    {
+      "sci": "Ficus triangularis",
+      "synonyms": [
+        "Ficus natalensis subsp. leprieurii"
+      ],
+      "trade": "트리앵굴라리스 고무나무",
+      "standard": null,
+      "display": "트리앵굴라리스 고무나무",
+      "src": [
+        "https://m.blog.naver.com/kali9/100012645107"
+      ]
+    },
+    {
+      "sci": "Ficus macrophylla",
+      "synonyms": [],
+      "trade": "대엽고무나무",
+      "standard": null,
+      "display": "대엽고무나무",
+      "src": [
+        "https://ko.wikipedia.org/wiki/무화과나무속"
+      ]
+    },
+    {
+      "sci": "Ficus deltoidea",
+      "synonyms": [],
+      "trade": "델타고무나무",
+      "standard": null,
+      "display": "델타고무나무",
+      "src": [
+        "https://ko.wikipedia.org/wiki/무화과나무속"
+      ]
+    },
+    {
+      "sci": "Ficus petiolaris",
+      "synonyms": [],
+      "trade": "바위고무나무",
+      "standard": null,
+      "display": "바위고무나무",
+      "src": [
+        "https://ko.wikipedia.org/wiki/무화과나무속"
+      ]
+    },
+    {
+      "sci": "Ficus aspera",
+      "synonyms": [],
+      "trade": "아스페라고무나무",
+      "standard": null,
+      "display": "아스페라고무나무",
+      "src": [
+        "https://ko.wikipedia.org/wiki/무화과나무속"
+      ]
+    },
+    {
+      "sci": "Ficus retusa",
+      "synonyms": [],
+      "trade": "레투사고무나무",
+      "standard": null,
+      "display": "레투사고무나무",
+      "src": [
+        "https://ko.wikipedia.org/wiki/무화과나무속"
+      ]
+    },
+    {
+      "sci": "Ficus natalensis",
+      "synonyms": [],
+      "trade": "나탈고무나무",
+      "standard": null,
+      "display": "나탈고무나무",
+      "src": [
+        "https://ko.wikipedia.org/wiki/무화과나무속"
+      ]
+    },
+    {
+      "sci": "Ficus racemosa",
+      "synonyms": [],
+      "trade": "우담화",
+      "standard": null,
+      "display": "우담화",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://www.wikidata.org/w/index.php?search=Ficus%20racemosa"
+      ]
+    },
+    {
+      "sci": "Ficus sycomorus",
+      "synonyms": [],
+      "trade": "돌무화과나무",
+      "standard": null,
+      "display": "돌무화과나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://www.wikidata.org/w/index.php?search=Ficus%20sycomorus"
+      ]
+    },
+    {
+      "sci": "Ficus erecta",
+      "synonyms": [],
+      "trade": "천선과나무",
+      "standard": null,
+      "display": "천선과나무",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Ficus%20erecta"
+      ]
+    },
+    {
+      "sci": "Ficus sarmentosa",
+      "synonyms": [
+        "Ficus oxyphylla",
+        "Ficus sarmentosa var. nipponica"
+      ],
+      "trade": "모람",
+      "standard": null,
+      "display": "모람",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Ficus%20sarmentosa"
+      ]
+    },
+    {
+      "sci": "Euphorbia tirucalli",
+      "synonyms": [],
+      "trade": "청산호",
+      "standard": null,
+      "display": "청산호",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://onidiras.tistory.com/15875165",
+        "https://hgarden.net/portfolio/pencil-cactus/"
+      ]
+    },
+    {
+      "sci": "Euphorbia trigona",
+      "synonyms": [],
+      "trade": "채운각",
+      "standard": null,
+      "display": "채운각",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://onidiras.tistory.com/15875165",
+        "https://www.plant-begin.com/plants/succulent/euphorbia-trigona"
+      ]
+    },
+    {
+      "sci": "Euphorbia lactea",
+      "synonyms": [],
+      "trade": "춘봉",
+      "standard": null,
+      "display": "춘봉",
+      "src": [
+        "https://onidiras.tistory.com/15875165"
+      ]
+    },
+    {
+      "sci": "Euphorbia ingens",
+      "synonyms": [],
+      "trade": "오채각",
+      "standard": null,
+      "display": "오채각",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Euphorbia leuconeura",
+      "synonyms": [],
+      "trade": "귀소각",
+      "standard": null,
+      "display": "귀소각",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Euphorbia neriifolia",
+      "synonyms": [],
+      "trade": "석화기린",
+      "standard": null,
+      "display": "석화기린",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Euphorbia tithymaloides",
+      "synonyms": [],
+      "trade": "대은룡",
+      "standard": null,
+      "display": "대은룡",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Euphorbia susannae",
+      "synonyms": [],
+      "trade": "유리황",
+      "standard": null,
+      "display": "유리황",
+      "src": [
+        "https://onidiras.tistory.com/15875165"
+      ]
+    },
+    {
+      "sci": "Euphorbia stenoclada",
+      "synonyms": [],
+      "trade": "은각산호",
+      "standard": null,
+      "display": "은각산호",
+      "src": [
+        "https://onidiras.tistory.com/15875165"
+      ]
+    },
+    {
+      "sci": "Kalanchoe daigremontiana",
+      "synonyms": [],
+      "trade": "천손초",
+      "standard": null,
+      "display": "천손초",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://bnk.kpipa.or.kr/home/v3/addition/adiPromoMetaDataView01/seq_20240417140906805970"
+      ]
+    },
+    {
+      "sci": "Kalanchoe delagoensis",
+      "synonyms": [],
+      "trade": "금접",
+      "standard": null,
+      "display": "금접",
+      "src": [
+        "https://bnk.kpipa.or.kr/home/v3/addition/adiPromoMetaDataView01/seq_20240417140906805970"
+      ]
+    },
+    {
+      "sci": "Kalanchoe laetivirens",
+      "synonyms": [],
+      "trade": "만손초",
+      "standard": null,
+      "display": "만손초",
+      "src": [
+        "https://bnk.kpipa.or.kr/home/v3/addition/adiPromoMetaDataView01/seq_20240417140906805970"
+      ]
+    },
+    {
+      "sci": "Kalanchoe luciae",
+      "synonyms": [],
+      "trade": "당인",
+      "standard": null,
+      "display": "당인",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Kalanchoe beharensis",
+      "synonyms": [],
+      "trade": "선녀무",
+      "standard": null,
+      "display": "선녀무",
+      "src": [
+        "https://onidiras.tistory.com/15875165"
+      ]
+    },
+    {
+      "sci": "Kalanchoe fedtschenkoi",
+      "synonyms": [],
+      "trade": "호접무",
+      "standard": null,
+      "display": "호접무",
+      "src": [
+        "https://onidiras.tistory.com/15875165"
+      ]
+    },
+    {
+      "sci": "Crassula muscosa",
+      "synonyms": [
+        "Crassula lycopodioides"
+      ],
+      "trade": "청쇄룡",
+      "standard": null,
+      "display": "청쇄룡",
+      "src": [
+        "https://onidiras.tistory.com/15875165"
+      ]
+    },
+    {
+      "sci": "Crassula arborescens",
+      "synonyms": [],
+      "trade": "네덜란드염좌",
+      "standard": null,
+      "display": "네덜란드염좌",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Echeveria agavoides",
+      "synonyms": [],
+      "trade": "에케베리아 아가보이데스",
+      "standard": null,
+      "display": "에케베리아 아가보이데스",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent"
+      ]
+    },
+    {
+      "sci": "Echeveria secunda",
+      "synonyms": [],
+      "trade": "칠복수",
+      "standard": null,
+      "display": "칠복수",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent"
+      ]
+    },
+    {
+      "sci": "Echeveria lilacina",
+      "synonyms": [],
+      "trade": "릴라시나",
+      "standard": null,
+      "display": "릴라시나",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Aeonium haworthii",
+      "synonyms": [],
+      "trade": "까라솔",
+      "standard": null,
+      "display": "까라솔",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Cotyledon orbiculata",
+      "synonyms": [],
+      "trade": "복랑",
+      "standard": null,
+      "display": "복랑",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Haworthiopsis attenuata",
+      "synonyms": [
+        "Haworthia attenuata"
+      ],
+      "trade": "얼룩말십이지권",
+      "standard": null,
+      "display": "얼룩말십이지권",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Haworthiopsis fasciata",
+      "synonyms": [
+        "Haworthia fasciata"
+      ],
+      "trade": "십이지권",
+      "standard": null,
+      "display": "십이지권",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent"
+      ]
+    },
+    {
+      "sci": "Haworthiopsis limifolia",
+      "synonyms": [
+        "Haworthia limifolia"
+      ],
+      "trade": "유리전",
+      "standard": null,
+      "display": "유리전",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Gasteria carinata",
+      "synonyms": [],
+      "trade": "백성룡",
+      "standard": null,
+      "display": "백성룡",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Gasteria obliqua",
+      "synonyms": [],
+      "trade": "자보",
+      "standard": null,
+      "display": "자보",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent"
+      ]
+    },
+    {
+      "sci": "Agave americana",
+      "synonyms": [],
+      "trade": "용설란",
+      "standard": null,
+      "display": "용설란",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://www.wikidata.org/w/index.php?search=Agave%20americana"
+      ]
+    },
+    {
+      "sci": "Agave attenuata",
+      "synonyms": [],
+      "trade": "여우꼬리용설란",
+      "standard": null,
+      "display": "여우꼬리용설란",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent"
+      ]
+    },
+    {
+      "sci": "Agave victoriae-reginae",
+      "synonyms": [],
+      "trade": "빅토리아용설란",
+      "standard": null,
+      "display": "빅토리아용설란",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Pachypodium lamerei",
+      "synonyms": [],
+      "trade": "패왕수",
+      "standard": null,
+      "display": "패왕수",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent"
+      ]
+    },
+    {
+      "sci": "Sedum sarmentosum",
+      "synonyms": [],
+      "trade": "돌나물",
+      "standard": null,
+      "display": "돌나물",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Sedum%20sarmentosum"
+      ]
+    },
+    {
+      "sci": "Curio repens",
+      "synonyms": [
+        "Senecio serpens"
+      ],
+      "trade": "만보",
+      "standard": null,
+      "display": "만보",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Sempervivum arachnoideum",
+      "synonyms": [],
+      "trade": "거미바위솔",
+      "standard": null,
+      "display": "거미바위솔",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia"
+      ]
+    },
+    {
+      "sci": "Portulaca grandiflora",
+      "synonyms": [],
+      "trade": "채송화",
+      "standard": null,
+      "display": "채송화",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://www.wikidata.org/w/index.php?search=Portulaca%20grandiflora"
+      ]
+    },
+    {
+      "sci": "Portulaca oleracea",
+      "synonyms": [],
+      "trade": "쇠비름",
+      "standard": null,
+      "display": "쇠비름",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://www.wikidata.org/w/index.php?search=Portulaca%20oleracea"
+      ]
+    },
+    {
+      "sci": "Lampranthus spectabilis",
+      "synonyms": [],
+      "trade": "송엽국",
+      "standard": null,
+      "display": "송엽국",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Lampranthus%20spectabilis"
+      ]
+    },
+    {
+      "sci": "Delosperma cooperi",
+      "synonyms": [],
+      "trade": "바위솔국",
+      "standard": null,
+      "display": "바위솔국",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Mesembryanthemum cordifolium",
+      "synonyms": [
+        "Aptenia cordifolia"
+      ],
+      "trade": "화만초",
+      "standard": null,
+      "display": "화만초",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent"
+      ]
+    },
+    {
+      "sci": "Jatropha podagrica",
+      "synonyms": [],
+      "trade": "산호유동",
+      "standard": null,
+      "display": "산호유동",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Schlumbergera truncata",
+      "synonyms": [
+        "Zygocactus truncatus"
+      ],
+      "trade": "게발선인장",
+      "standard": null,
+      "display": "게발선인장",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://100.daum.net/encyclopedia/view/b01g2450a"
+      ]
+    },
+    {
+      "sci": "Schlumbergera × buckleyi",
+      "synonyms": [
+        "Schlumbergera bridgesii"
+      ],
+      "trade": "크리스마스선인장",
+      "standard": null,
+      "display": "크리스마스선인장",
+      "src": [
+        "https://100.daum.net/encyclopedia/view/b01g2450a"
+      ]
+    },
+    {
+      "sci": "Rhipsalidopsis gaertneri",
+      "synonyms": [
+        "Schlumbergera gaertneri",
+        "Hatiora gaertneri"
+      ],
+      "trade": "부활절선인장",
+      "standard": null,
+      "display": "부활절선인장",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Epiphyllum oxypetalum",
+      "synonyms": [],
+      "trade": "월하미인",
+      "standard": null,
+      "display": "월하미인",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent"
+      ]
+    },
+    {
+      "sci": "Selenicereus undatus",
+      "synonyms": [
+        "Hylocereus undatus"
+      ],
+      "trade": "용과",
+      "standard": null,
+      "display": "용과",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Selenicereus anthonyanus",
+      "synonyms": [],
+      "trade": "피쉬본 선인장",
+      "standard": null,
+      "display": "피쉬본 선인장",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent"
+      ]
+    },
+    {
+      "sci": "Opuntia ficus-indica",
+      "synonyms": [],
+      "trade": "보검선인장",
+      "standard": null,
+      "display": "보검선인장",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Opuntia%20ficus-indica"
+      ]
+    },
+    {
+      "sci": "Opuntia monacantha",
+      "synonyms": [],
+      "trade": "왕선인장",
+      "standard": null,
+      "display": "왕선인장",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Gymnocalycium mihanovichii",
+      "synonyms": [],
+      "trade": "비모란",
+      "standard": null,
+      "display": "비모란",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Gymnocalycium%20mihanovichii"
+      ]
+    },
+    {
+      "sci": "Gymnocalycium baldianum",
+      "synonyms": [],
+      "trade": "비화옥",
+      "standard": null,
+      "display": "비화옥",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Mammillaria elongata",
+      "synonyms": [],
+      "trade": "황금사",
+      "standard": null,
+      "display": "황금사",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent"
+      ]
+    },
+    {
+      "sci": "Mammillaria hahniana",
+      "synonyms": [],
+      "trade": "옥옹선인장",
+      "standard": null,
+      "display": "옥옹선인장",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent"
+      ]
+    },
+    {
+      "sci": "Mammillaria spinosissima",
+      "synonyms": [],
+      "trade": "금환",
+      "standard": null,
+      "display": "금환",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Mammillaria prolifera",
+      "synonyms": [],
+      "trade": "송로",
+      "standard": null,
+      "display": "송로",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Astrophytum myriostigma",
+      "synonyms": [],
+      "trade": "별선인장",
+      "standard": null,
+      "display": "별선인장",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Astrophytum asterias",
+      "synonyms": [],
+      "trade": "투구선인장",
+      "standard": null,
+      "display": "투구선인장",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent"
+      ]
+    },
+    {
+      "sci": "Parodia magnifica",
+      "synonyms": [],
+      "trade": "수박선인장",
+      "standard": null,
+      "display": "수박선인장",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Espostoa lanata",
+      "synonyms": [],
+      "trade": "노락",
+      "standard": null,
+      "display": "노락",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Goeppertia roseopicta",
+      "synonyms": [
+        "Calathea roseopicta"
+      ],
+      "trade": "칼라데아 로제오픽타",
+      "standard": null,
+      "display": "칼라데아 로제오픽타",
+      "src": [
+        "https://brunch.co.kr/@5ducks/49"
+      ]
+    },
+    {
+      "sci": "Goeppertia veitchiana",
+      "synonyms": [
+        "Calathea veitchiana"
+      ],
+      "trade": "칼라데아 베이치아나",
+      "standard": null,
+      "display": "칼라데아 베이치아나",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Goeppertia zebrina",
+      "synonyms": [
+        "Calathea zebrina"
+      ],
+      "trade": "칼라데아 제브리나",
+      "standard": null,
+      "display": "칼라데아 제브리나",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor",
+        "https://greenpic.ai/ko/pet-safe/"
+      ]
+    },
+    {
+      "sci": "Goeppertia ornata",
+      "synonyms": [
+        "Calathea ornata"
+      ],
+      "trade": "칼라데아 오르나타",
+      "standard": null,
+      "display": "칼라데아 오르나타",
+      "src": [
+        "https://greenpic.ai/ko/pet-safe/"
+      ]
+    },
+    {
+      "sci": "Goeppertia rufibarba",
+      "synonyms": [
+        "Calathea rufibarba"
+      ],
+      "trade": "칼라데아 루피바르바",
+      "standard": null,
+      "display": "칼라데아 루피바르바",
+      "src": [
+        "https://greenpic.ai/ko/pet-safe/"
+      ]
+    },
+    {
+      "sci": "Goeppertia kegeljanii",
+      "synonyms": [
+        "Calathea musaica"
+      ],
+      "trade": "칼라데아 네트워크",
+      "standard": null,
+      "display": "칼라데아 네트워크",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Goeppertia concinna",
+      "synonyms": [
+        "Calathea concinna"
+      ],
+      "trade": "칼라데아 프레디",
+      "standard": null,
+      "display": "칼라데아 프레디",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Goeppertia warszewiczii",
+      "synonyms": [
+        "Calathea warszewiczii"
+      ],
+      "trade": "칼라데아 와르셰비치",
+      "standard": null,
+      "display": "칼라데아 와르셰비치",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Alocasia odora",
+      "synonyms": [],
+      "trade": "알로카시아 오도라",
+      "standard": null,
+      "display": "알로카시아 오도라",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor",
+        "https://www.wikidata.org/w/index.php?search=Alocasia%20odora"
+      ]
+    },
+    {
+      "sci": "Alocasia macrorrhizos",
+      "synonyms": [],
+      "trade": "알로카시아 마크로리자",
+      "standard": null,
+      "display": "알로카시아 마크로리자",
+      "src": [
+        "https://greenpic.ai/ko/pet-safe/"
+      ]
+    },
+    {
+      "sci": "Alocasia sanderiana",
+      "synonyms": [],
+      "trade": "알로카시아 산데리아나",
+      "standard": null,
+      "display": "알로카시아 산데리아나",
+      "src": [
+        "https://greenpic.ai/ko/pet-safe/"
+      ]
+    },
+    {
+      "sci": "Alocasia zebrina",
+      "synonyms": [],
+      "trade": "알로카시아 제브리나",
+      "standard": null,
+      "display": "알로카시아 제브리나",
+      "src": [
+        "https://greenpic.ai/ko/pet-safe/"
+      ]
+    },
+    {
+      "sci": "Alocasia cuprea",
+      "synonyms": [],
+      "trade": "알로카시아 쿠프레아",
+      "standard": null,
+      "display": "알로카시아 쿠프레아",
+      "src": [
+        "https://greenpic.ai/ko/pet-safe/"
+      ]
+    },
+    {
+      "sci": "Alocasia reginula",
+      "synonyms": [],
+      "trade": "알로카시아 블랙벨벳",
+      "standard": null,
+      "display": "알로카시아 블랙벨벳",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor",
+        "https://greenpic.ai/ko/pet-safe/"
+      ]
+    },
+    {
+      "sci": "Alocasia micholitziana",
+      "synonyms": [],
+      "trade": "알로카시아 프라이덱",
+      "standard": null,
+      "display": "알로카시아 프라이덱",
+      "src": [
+        "https://greenpic.ai/ko/pet-safe/"
+      ]
+    },
+    {
+      "sci": "Alocasia lauterbachiana",
+      "synonyms": [],
+      "trade": "알로카시아 라우테르바키아나",
+      "standard": null,
+      "display": "알로카시아 라우테르바키아나",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Philodendron erubescens",
+      "synonyms": [],
+      "trade": "필로덴드론 에루베스켄스",
+      "standard": null,
+      "display": "필로덴드론 에루베스켄스",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Philodendron gloriosum",
+      "synonyms": [],
+      "trade": "필로덴드론 글로리오섬",
+      "standard": null,
+      "display": "필로덴드론 글로리오섬",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor",
+        "https://greenpic.ai/ko/pet-safe/"
+      ]
+    },
+    {
+      "sci": "Philodendron melanochrysum",
+      "synonyms": [],
+      "trade": "필로덴드론 멜라노크리섬",
+      "standard": null,
+      "display": "필로덴드론 멜라노크리섬",
+      "src": [
+        "https://greenpic.ai/ko/pet-safe/"
+      ]
+    },
+    {
+      "sci": "Philodendron verrucosum",
+      "synonyms": [],
+      "trade": "필로덴드론 베루코섬",
+      "standard": null,
+      "display": "필로덴드론 베루코섬",
+      "src": [
+        "https://greenpic.ai/ko/pet-safe/"
+      ]
+    },
+    {
+      "sci": "Philodendron pastazanum",
+      "synonyms": [],
+      "trade": "필로덴드론 파스타자넘",
+      "standard": null,
+      "display": "필로덴드론 파스타자넘",
+      "src": [
+        "https://greenpic.ai/ko/pet-safe/"
+      ]
+    },
+    {
+      "sci": "Philodendron mamei",
+      "synonyms": [],
+      "trade": "필로덴드론 마메이",
+      "standard": null,
+      "display": "필로덴드론 마메이",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Anthurium clarinervium",
+      "synonyms": [],
+      "trade": "안스리움 클라리네르비움",
+      "standard": null,
+      "display": "안스리움 클라리네르비움",
+      "src": [
+        "https://greenpic.ai/ko/pet-safe/"
+      ]
+    },
+    {
+      "sci": "Anthurium crystallinum",
+      "synonyms": [],
+      "trade": "안스리움 크리스탈리넘",
+      "standard": null,
+      "display": "안스리움 크리스탈리넘",
+      "src": [
+        "https://greenpic.ai/ko/pet-safe/",
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Anthurium veitchii",
+      "synonyms": [],
+      "trade": "안스리움 베이치",
+      "standard": null,
+      "display": "안스리움 베이치",
+      "src": [
+        "https://greenpic.ai/ko/pet-safe/"
+      ]
+    },
+    {
+      "sci": "Anthurium warocqueanum",
+      "synonyms": [],
+      "trade": "안스리움 워로퀴아넘",
+      "standard": null,
+      "display": "안스리움 워로퀴아넘",
+      "src": [
+        "https://greenpic.ai/ko/pet-safe/"
+      ]
+    },
+    {
+      "sci": "Epipremnum pinnatum",
+      "synonyms": [],
+      "trade": "에피프렘넘 피나툼",
+      "standard": null,
+      "display": "에피프렘넘 피나툼",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor",
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Monstera obliqua",
+      "synonyms": [],
+      "trade": "몬스테라 오브리콰",
+      "standard": null,
+      "display": "몬스테라 오브리콰",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Begonia maculata",
+      "synonyms": [],
+      "trade": "마큘라타 베고니아",
+      "standard": null,
+      "display": "마큘라타 베고니아",
+      "src": [
+        "https://greenpic.ai/ko/pet-safe/"
+      ]
+    },
+    {
+      "sci": "Begonia × tuberhybrida",
+      "synonyms": [],
+      "trade": "구근베고니아",
+      "standard": null,
+      "display": "구근베고니아",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/bulb"
+      ]
+    },
+    {
+      "sci": "Pilea involucrata",
+      "synonyms": [],
+      "trade": "파나미가",
+      "standard": null,
+      "display": "파나미가",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Hedera canariensis",
+      "synonyms": [],
+      "trade": "대엽아이비",
+      "standard": null,
+      "display": "대엽아이비",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub",
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Hedera colchica",
+      "synonyms": [],
+      "trade": "콜치카아이비",
+      "standard": null,
+      "display": "콜치카아이비",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Hedera rhombea",
+      "synonyms": [],
+      "trade": "송악",
+      "standard": null,
+      "display": "송악",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Hedera%20rhombea"
+      ]
+    },
+    {
+      "sci": "Hoya obovata",
+      "synonyms": [],
+      "trade": "호야 오보바타",
+      "standard": null,
+      "display": "호야 오보바타",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor",
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Hoya australis",
+      "synonyms": [],
+      "trade": "호야 오스트랄리스",
+      "standard": null,
+      "display": "호야 오스트랄리스",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor",
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Hoya pubicalyx",
+      "synonyms": [],
+      "trade": "호야 푸비칼릭스",
+      "standard": null,
+      "display": "호야 푸비칼릭스",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor",
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Hoya wayetii",
+      "synonyms": [],
+      "trade": "호야 와에티",
+      "standard": null,
+      "display": "호야 와에티",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor",
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Hoya callistophylla",
+      "synonyms": [],
+      "trade": "호야 칼리스토필라",
+      "standard": null,
+      "display": "호야 칼리스토필라",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Cissus alata",
+      "synonyms": [
+        "Cissus rhombifolia"
+      ],
+      "trade": "포도아이비",
+      "standard": null,
+      "display": "포도아이비",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor",
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Clematicissus striata",
+      "synonyms": [
+        "Cissus striata"
+      ],
+      "trade": "슈가바인",
+      "standard": null,
+      "display": "슈가바인",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor",
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Parthenocissus tricuspidata",
+      "synonyms": [],
+      "trade": "담쟁이덩굴",
+      "standard": null,
+      "display": "담쟁이덩굴",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber",
+        "https://www.wikidata.org/w/index.php?search=Parthenocissus%20tricuspidata"
+      ]
+    },
+    {
+      "sci": "Phoenix roebelenii",
+      "synonyms": [],
+      "trade": "피닉스야자",
+      "standard": null,
+      "display": "피닉스야자",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Phoenix%20roebelenii"
+      ]
+    },
+    {
+      "sci": "Phoenix canariensis",
+      "synonyms": [],
+      "trade": "카나리아야자",
+      "standard": null,
+      "display": "카나리아야자",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree"
+      ]
+    },
+    {
+      "sci": "Phoenix dactylifera",
+      "synonyms": [],
+      "trade": "대추야자",
+      "standard": null,
+      "display": "대추야자",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree"
+      ]
+    },
+    {
+      "sci": "Livistona chinensis",
+      "synonyms": [],
+      "trade": "중국부채야자",
+      "standard": null,
+      "display": "중국부채야자",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Chamaerops humilis",
+      "synonyms": [],
+      "trade": "부채야자",
+      "standard": null,
+      "display": "부채야자",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Trachycarpus fortunei",
+      "synonyms": [],
+      "trade": "당종려",
+      "standard": null,
+      "display": "당종려",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree"
+      ]
+    },
+    {
+      "sci": "Ravenea rivularis",
+      "synonyms": [],
+      "trade": "마제스티 야자",
+      "standard": null,
+      "display": "마제스티 야자",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor",
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Cocos nucifera",
+      "synonyms": [],
+      "trade": "코코야자",
+      "standard": null,
+      "display": "코코야자",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree"
+      ]
+    },
+    {
+      "sci": "Zamia furfuracea",
+      "synonyms": [],
+      "trade": "멕시코소철",
+      "standard": null,
+      "display": "멕시코소철",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor",
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Tradescantia fluminensis",
+      "synonyms": [],
+      "trade": "얼룩닭의장풀",
+      "standard": null,
+      "display": "얼룩닭의장풀",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor",
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Tradescantia pallida",
+      "synonyms": [
+        "Setcreasea pallida"
+      ],
+      "trade": "자주색달개비",
+      "standard": null,
+      "display": "자주색달개비",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Callisia repens",
+      "synonyms": [],
+      "trade": "미니달개비",
+      "standard": null,
+      "display": "미니달개비",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/succulent",
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Asparagus densiflorus",
+      "synonyms": [],
+      "trade": "아스파라거스 덴시플로루스",
+      "standard": null,
+      "display": "아스파라거스 덴시플로루스",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Adiantum capillus-veneris",
+      "synonyms": [],
+      "trade": "봉작고사리",
+      "standard": null,
+      "display": "봉작고사리",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Adiantum%20capillus-veneris"
+      ]
+    },
+    {
+      "sci": "Asplenium antiquum",
+      "synonyms": [],
+      "trade": "파초일엽",
+      "standard": null,
+      "display": "파초일엽",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Asplenium%20antiquum"
+      ]
+    },
+    {
+      "sci": "Davallia mariesii",
+      "synonyms": [
+        "Davallia trichomanoides"
+      ],
+      "trade": "넉줄고사리",
+      "standard": null,
+      "display": "넉줄고사리",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Davallia%20mariesii"
+      ]
+    },
+    {
+      "sci": "Pteris ensiformis",
+      "synonyms": [],
+      "trade": "은고사리",
+      "standard": null,
+      "display": "은고사리",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Hemionitis rotundifolia",
+      "synonyms": [
+        "Pellaea rotundifolia"
+      ],
+      "trade": "단추고사리",
+      "standard": null,
+      "display": "단추고사리",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor",
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Ananas comosus",
+      "synonyms": [],
+      "trade": "파인애플",
+      "standard": null,
+      "display": "파인애플",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Ananas%20comosus"
+      ]
+    },
+    {
+      "sci": "Colocasia esculenta",
+      "synonyms": [],
+      "trade": "토란",
+      "standard": null,
+      "display": "토란",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor",
+        "https://www.wikidata.org/w/index.php?search=Colocasia%20esculenta"
+      ]
+    },
+    {
+      "sci": "Zantedeschia aethiopica",
+      "synonyms": [],
+      "trade": "칼라",
+      "standard": null,
+      "display": "칼라",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia"
+      ]
+    },
+    {
+      "sci": "Polyscias fruticosa",
+      "synonyms": [],
+      "trade": "밍아랄리아",
+      "standard": null,
+      "display": "밍아랄리아",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Eucalyptus globulus",
+      "synonyms": [],
+      "trade": "유칼립투스",
+      "standard": null,
+      "display": "유칼립투스",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://www.wikidata.org/w/index.php?search=Eucalyptus%20globulus"
+      ]
+    },
+    {
+      "sci": "Eucalyptus gunnii",
+      "synonyms": [],
+      "trade": "유칼립투스 구니",
+      "standard": null,
+      "display": "유칼립투스 구니",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree"
+      ]
+    },
+    {
+      "sci": "Trachelospermum jasminoides",
+      "synonyms": [],
+      "trade": "털마삭줄",
+      "standard": null,
+      "display": "털마삭줄",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber",
+        "https://www.wikidata.org/w/index.php?search=Trachelospermum%20jasminoides"
+      ]
+    },
+    {
+      "sci": "Citrus × aurantium",
+      "synonyms": [],
+      "trade": "광귤",
+      "standard": null,
+      "display": "광귤",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://floralens-app.com/ko/encyclopedia"
+      ]
+    },
+    {
+      "sci": "Citrus reticulata",
+      "synonyms": [],
+      "trade": "감귤나무",
+      "standard": null,
+      "display": "감귤나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://floralens-app.com/ko/encyclopedia"
+      ]
+    },
+    {
+      "sci": "Citrus medica",
+      "synonyms": [],
+      "trade": "시트론",
+      "standard": null,
+      "display": "시트론",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Persea americana",
+      "synonyms": [],
+      "trade": "아보카도",
+      "standard": null,
+      "display": "아보카도",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://www.wikidata.org/w/index.php?search=Persea%20americana"
+      ]
+    },
+    {
+      "sci": "Mangifera indica",
+      "synonyms": [],
+      "trade": "망고",
+      "standard": null,
+      "display": "망고",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://www.wikidata.org/w/index.php?search=Mangifera%20indica"
+      ]
+    },
+    {
+      "sci": "Punica granatum",
+      "synonyms": [],
+      "trade": "석류나무",
+      "standard": null,
+      "display": "석류나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://www.wikidata.org/w/index.php?search=Punica%20granatum"
+      ]
+    },
+    {
+      "sci": "Eriobotrya japonica",
+      "synonyms": [],
+      "trade": "비파나무",
+      "standard": null,
+      "display": "비파나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Psidium guajava",
+      "synonyms": [],
+      "trade": "구아바",
+      "standard": null,
+      "display": "구아바",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Theobroma cacao",
+      "synonyms": [],
+      "trade": "카카오나무",
+      "standard": null,
+      "display": "카카오나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree"
+      ]
+    },
+    {
+      "sci": "Plinia cauliflora",
+      "synonyms": [],
+      "trade": "자부치카바",
+      "standard": null,
+      "display": "자부치카바",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree"
+      ]
+    },
+    {
+      "sci": "Vitis vinifera",
+      "synonyms": [],
+      "trade": "포도",
+      "standard": null,
+      "display": "포도",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Passiflora edulis",
+      "synonyms": [],
+      "trade": "패션프루트",
+      "standard": null,
+      "display": "패션프루트",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Passiflora caerulea",
+      "synonyms": [],
+      "trade": "시계꽃",
+      "standard": null,
+      "display": "시계꽃",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber",
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Bougainvillea spectabilis",
+      "synonyms": [],
+      "trade": "털부겐빌레아",
+      "standard": null,
+      "display": "털부겐빌레아",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Jasminum sambac",
+      "synonyms": [],
+      "trade": "말리화",
+      "standard": null,
+      "display": "말리화",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub",
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Jasminum polyanthum",
+      "synonyms": [],
+      "trade": "학자스민",
+      "standard": null,
+      "display": "학자스민",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber",
+        "https://www.wikidata.org/w/index.php?search=Jasminum%20polyanthum"
+      ]
+    },
+    {
+      "sci": "Jasminum grandiflorum",
+      "synonyms": [],
+      "trade": "스페인자스민",
+      "standard": null,
+      "display": "스페인자스민",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub",
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Rhododendron simsii",
+      "synonyms": [],
+      "trade": "대만철쭉",
+      "standard": null,
+      "display": "대만철쭉",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor",
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Rhododendron indicum",
+      "synonyms": [],
+      "trade": "영산홍",
+      "standard": null,
+      "display": "영산홍",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Rhododendron%20indicum"
+      ]
+    },
+    {
+      "sci": "Rhododendron mucronulatum",
+      "synonyms": [],
+      "trade": "진달래",
+      "standard": null,
+      "display": "진달래",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Rhododendron%20mucronulatum"
+      ]
+    },
+    {
+      "sci": "Lantana camara",
+      "synonyms": [],
+      "trade": "란타나",
+      "standard": null,
+      "display": "란타나",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Narcissus tazetta",
+      "synonyms": [],
+      "trade": "수선화",
+      "standard": null,
+      "display": "수선화",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Muscari armeniacum",
+      "synonyms": [],
+      "trade": "무스카리",
+      "standard": null,
+      "display": "무스카리",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/bulb",
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Lilium longiflorum",
+      "synonyms": [],
+      "trade": "백합",
+      "standard": null,
+      "display": "백합",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/bulb"
+      ]
+    },
+    {
+      "sci": "Lilium lancifolium",
+      "synonyms": [],
+      "trade": "참나리",
+      "standard": null,
+      "display": "참나리",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/bulb"
+      ]
+    },
+    {
+      "sci": "Crocus sativus",
+      "synonyms": [],
+      "trade": "사프란",
+      "standard": null,
+      "display": "사프란",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/bulb"
+      ]
+    },
+    {
+      "sci": "Galanthus nivalis",
+      "synonyms": [],
+      "trade": "설강화",
+      "standard": null,
+      "display": "설강화",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/bulb"
+      ]
+    },
+    {
+      "sci": "Lycoris radiata",
+      "synonyms": [],
+      "trade": "석산",
+      "standard": null,
+      "display": "석산",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/bulb"
+      ]
+    },
+    {
+      "sci": "Crinum asiaticum",
+      "synonyms": [],
+      "trade": "문주란",
+      "standard": null,
+      "display": "문주란",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/bulb"
+      ]
+    },
+    {
+      "sci": "Curcuma alismatifolia",
+      "synonyms": [],
+      "trade": "샴튤립",
+      "standard": null,
+      "display": "샴튤립",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Curcuma longa",
+      "synonyms": [],
+      "trade": "울금",
+      "standard": null,
+      "display": "울금",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Curcuma%20longa"
+      ]
+    },
+    {
+      "sci": "Cymbidium goeringii",
+      "synonyms": [],
+      "trade": "춘란",
+      "standard": null,
+      "display": "춘란",
+      "src": [
+        "https://greenpic.ai/ko/pet-safe/",
+        "https://www.wikidata.org/w/index.php?search=Cymbidium%20goeringii"
+      ]
+    },
+    {
+      "sci": "Vanda falcata",
+      "synonyms": [
+        "Neofinetia falcata"
+      ],
+      "trade": "풍란",
+      "standard": null,
+      "display": "풍란",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Vanda%20falcata"
+      ]
+    },
+    {
+      "sci": "Vanda coerulea",
+      "synonyms": [],
+      "trade": "블루반다",
+      "standard": null,
+      "display": "블루반다",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Stevia rebaudiana",
+      "synonyms": [],
+      "trade": "스테비아",
+      "standard": null,
+      "display": "스테비아",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub",
+        "https://www.wikidata.org/w/index.php?search=Stevia%20rebaudiana"
+      ]
+    },
+    {
+      "sci": "Coleus scutellarioides",
+      "synonyms": [
+        "Plectranthus scutellarioides",
+        "Coleus blumei",
+        "Solenostemon scutellarioides"
+      ],
+      "trade": "콜레우스",
+      "standard": null,
+      "display": "콜레우스",
+      "src": [
+        "http://www.hortitimes.com/news/articleView.html?idxno=31646"
+      ]
+    },
+    {
+      "sci": "Pachystachys lutea",
+      "synonyms": [],
+      "trade": "파키스타키스 루테아",
+      "standard": null,
+      "display": "파키스타키스 루테아",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Medinilla magnifica",
+      "synonyms": [],
+      "trade": "장미포도",
+      "standard": null,
+      "display": "장미포도",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor"
+      ]
+    },
+    {
+      "sci": "Dionaea muscipula",
+      "synonyms": [],
+      "trade": "파리지옥",
+      "standard": null,
+      "display": "파리지옥",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Dionaea%20muscipula"
+      ]
+    },
+    {
+      "sci": "Drosera rotundifolia",
+      "synonyms": [],
+      "trade": "끈끈이주걱",
+      "standard": null,
+      "display": "끈끈이주걱",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Drosera%20rotundifolia",
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Mimosa pudica",
+      "synonyms": [],
+      "trade": "미모사",
+      "standard": null,
+      "display": "미모사",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub",
+        "https://www.wikidata.org/w/index.php?search=Mimosa%20pudica"
+      ]
+    },
+    {
+      "sci": "Acacia dealbata",
+      "synonyms": [],
+      "trade": "미모사아카시아",
+      "standard": null,
+      "display": "미모사아카시아",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Melaleuca alternifolia",
+      "synonyms": [],
+      "trade": "티트리",
+      "standard": null,
+      "display": "티트리",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://www.wikidata.org/w/index.php?search=Melaleuca%20alternifolia"
+      ]
+    },
+    {
+      "sci": "Clitoria ternatea",
+      "synonyms": [],
+      "trade": "나비콩",
+      "standard": null,
+      "display": "나비콩",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Euonymus japonicus",
+      "synonyms": [],
+      "trade": "사철나무",
+      "standard": null,
+      "display": "사철나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://www.wikidata.org/w/index.php?search=Euonymus%20japonicus"
+      ]
+    },
+    {
+      "sci": "Euonymus fortunei",
+      "synonyms": [],
+      "trade": "좀사철나무",
+      "standard": null,
+      "display": "좀사철나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber",
+        "https://www.wikidata.org/w/index.php?search=Euonymus%20fortunei"
+      ]
+    },
+    {
+      "sci": "Buxus sempervirens",
+      "synonyms": [],
+      "trade": "서양회양목",
+      "standard": null,
+      "display": "서양회양목",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Carica papaya",
+      "synonyms": [],
+      "trade": "파파야",
+      "standard": null,
+      "display": "파파야",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://www.wikidata.org/w/index.php?search=Carica%20papaya"
+      ]
+    },
+    {
+      "sci": "Musa acuminata",
+      "synonyms": [],
+      "trade": "바나나",
+      "standard": null,
+      "display": "바나나",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Musa basjoo",
+      "synonyms": [],
+      "trade": "파초",
+      "standard": null,
+      "display": "파초",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Musa%20basjoo"
+      ]
+    },
+    {
+      "sci": "Ravenala madagascariensis",
+      "synonyms": [],
+      "trade": "부채파초",
+      "standard": null,
+      "display": "부채파초",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Cyperus papyrus",
+      "synonyms": [],
+      "trade": "파피루스",
+      "standard": null,
+      "display": "파피루스",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Cyperus%20papyrus"
+      ]
+    },
+    {
+      "sci": "Equisetum hyemale",
+      "synonyms": [],
+      "trade": "속새",
+      "standard": null,
+      "display": "속새",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial",
+        "https://www.wikidata.org/w/index.php?search=Equisetum%20hyemale"
+      ]
+    },
+    {
+      "sci": "Pistia stratiotes",
+      "synonyms": [],
+      "trade": "물상추",
+      "standard": null,
+      "display": "물상추",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Pistia%20stratiotes"
+      ]
+    },
+    {
+      "sci": "Nymphaea tetragona",
+      "synonyms": [],
+      "trade": "수련",
+      "standard": null,
+      "display": "수련",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Nymphaea%20tetragona"
+      ]
+    },
+    {
+      "sci": "Liriope muscari",
+      "synonyms": [],
+      "trade": "맥문동",
+      "standard": null,
+      "display": "맥문동",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial",
+        "https://www.wikidata.org/w/index.php?search=Liriope%20muscari"
+      ]
+    },
+    {
+      "sci": "Dianthus chinensis",
+      "synonyms": [],
+      "trade": "패랭이꽃",
+      "standard": null,
+      "display": "패랭이꽃",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial",
+        "https://www.wikidata.org/w/index.php?search=Dianthus%20chinensis"
+      ]
+    },
+    {
+      "sci": "Dianthus barbatus",
+      "synonyms": [],
+      "trade": "수염패랭이꽃",
+      "standard": null,
+      "display": "수염패랭이꽃",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Gerbera jamesonii",
+      "synonyms": [],
+      "trade": "거베라",
+      "standard": null,
+      "display": "거베라",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia"
+      ]
+    },
+    {
+      "sci": "Tagetes erecta",
+      "synonyms": [],
+      "trade": "천수국",
+      "standard": null,
+      "display": "천수국",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Tagetes%20erecta"
+      ]
+    },
+    {
+      "sci": "Jacobaea maritima",
+      "synonyms": [
+        "Senecio cineraria"
+      ],
+      "trade": "백묘국",
+      "standard": null,
+      "display": "백묘국",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial",
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Calendula officinalis",
+      "synonyms": [],
+      "trade": "카렌듈라",
+      "standard": null,
+      "display": "카렌듈라",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Calendula%20officinalis"
+      ]
+    },
+    {
+      "sci": "Helianthus annuus",
+      "synonyms": [],
+      "trade": "해바라기",
+      "standard": null,
+      "display": "해바라기",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Helianthus%20annuus"
+      ]
+    },
+    {
+      "sci": "Zinnia elegans",
+      "synonyms": [],
+      "trade": "백일홍",
+      "standard": null,
+      "display": "백일홍",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Zinnia%20elegans"
+      ]
+    },
+    {
+      "sci": "Rosa chinensis",
+      "synonyms": [],
+      "trade": "월계화",
+      "standard": null,
+      "display": "월계화",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Rosa%20chinensis"
+      ]
+    },
+    {
+      "sci": "Rosa hybrida",
+      "synonyms": [],
+      "trade": "장미",
+      "standard": null,
+      "display": "장미",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Rosa multiflora",
+      "synonyms": [],
+      "trade": "찔레꽃",
+      "standard": null,
+      "display": "찔레꽃",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber",
+        "https://www.wikidata.org/w/index.php?search=Rosa%20multiflora"
+      ]
+    },
+    {
+      "sci": "Rosa rugosa",
+      "synonyms": [],
+      "trade": "해당화",
+      "standard": null,
+      "display": "해당화",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Rosa%20rugosa"
+      ]
+    },
+    {
+      "sci": "Antirrhinum majus",
+      "synonyms": [],
+      "trade": "금어초",
+      "standard": null,
+      "display": "금어초",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Antirrhinum%20majus"
+      ]
+    },
+    {
+      "sci": "Gypsophila paniculata",
+      "synonyms": [],
+      "trade": "안개꽃",
+      "standard": null,
+      "display": "안개꽃",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Argyranthemum frutescens",
+      "synonyms": [],
+      "trade": "마가렛",
+      "standard": null,
+      "display": "마가렛",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Leucanthemum × superbum",
+      "synonyms": [],
+      "trade": "샤스타데이지",
+      "standard": null,
+      "display": "샤스타데이지",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Dahlia pinnata",
+      "synonyms": [],
+      "trade": "다알리아",
+      "standard": null,
+      "display": "다알리아",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Matthiola incana",
+      "synonyms": [],
+      "trade": "스토크",
+      "standard": null,
+      "display": "스토크",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial",
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Ageratum houstonianum",
+      "synonyms": [],
+      "trade": "불로화",
+      "standard": null,
+      "display": "불로화",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Tropaeolum majus",
+      "synonyms": [],
+      "trade": "한련",
+      "standard": null,
+      "display": "한련",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Lathyrus odoratus",
+      "synonyms": [],
+      "trade": "스위트피",
+      "standard": null,
+      "display": "스위트피",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Ipomoea nil",
+      "synonyms": [],
+      "trade": "나팔꽃",
+      "standard": null,
+      "display": "나팔꽃",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber",
+        "https://www.wikidata.org/w/index.php?search=Ipomoea%20nil"
+      ]
+    },
+    {
+      "sci": "Ipomoea batatas",
+      "synonyms": [],
+      "trade": "고구마",
+      "standard": null,
+      "display": "고구마",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Ipomoea%20batatas"
+      ]
+    },
+    {
+      "sci": "Salvia splendens",
+      "synonyms": [],
+      "trade": "샐비어",
+      "standard": null,
+      "display": "샐비어",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Salvia%20splendens"
+      ]
+    },
+    {
+      "sci": "Salvia yangii",
+      "synonyms": [
+        "Perovskia atriplicifolia"
+      ],
+      "trade": "러시안세이지",
+      "standard": null,
+      "display": "러시안세이지",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Pelargonium peltatum",
+      "synonyms": [],
+      "trade": "아이비제라늄",
+      "standard": null,
+      "display": "아이비제라늄",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Solanum pseudocapsicum",
+      "synonyms": [],
+      "trade": "옥산호",
+      "standard": null,
+      "display": "옥산호",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Solanum melongena",
+      "synonyms": [],
+      "trade": "가지",
+      "standard": null,
+      "display": "가지",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia",
+        "https://www.wikidata.org/w/index.php?search=Solanum%20melongena"
+      ]
+    },
+    {
+      "sci": "Solanum tuberosum",
+      "synonyms": [],
+      "trade": "감자",
+      "standard": null,
+      "display": "감자",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia"
+      ]
+    },
+    {
+      "sci": "Allium fistulosum",
+      "synonyms": [],
+      "trade": "파",
+      "standard": null,
+      "display": "파",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/bulb",
+        "https://www.wikidata.org/w/index.php?search=Allium%20fistulosum"
+      ]
+    },
+    {
+      "sci": "Zingiber officinale",
+      "synonyms": [],
+      "trade": "생강",
+      "standard": null,
+      "display": "생강",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial",
+        "https://www.wikidata.org/w/index.php?search=Zingiber%20officinale"
+      ]
+    },
+    {
+      "sci": "Cryptomeria japonica",
+      "synonyms": [],
+      "trade": "삼나무",
+      "standard": null,
+      "display": "삼나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://www.wikidata.org/w/index.php?search=Cryptomeria%20japonica"
+      ]
+    },
+    {
+      "sci": "Juniperus chinensis",
+      "synonyms": [],
+      "trade": "향나무",
+      "standard": null,
+      "display": "향나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://www.wikidata.org/w/index.php?search=Juniperus%20chinensis"
+      ]
+    },
+    {
+      "sci": "Juniperus procumbens",
+      "synonyms": [],
+      "trade": "섬향나무",
+      "standard": null,
+      "display": "섬향나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Chamaecyparis obtusa",
+      "synonyms": [],
+      "trade": "편백",
+      "standard": null,
+      "display": "편백",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://www.wikidata.org/w/index.php?search=Chamaecyparis%20obtusa"
+      ]
+    },
+    {
+      "sci": "Chamaecyparis pisifera",
+      "synonyms": [],
+      "trade": "화백나무",
+      "standard": null,
+      "display": "화백나무",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Chamaecyparis%20pisifera"
+      ]
+    },
+    {
+      "sci": "Pinus thunbergii",
+      "synonyms": [],
+      "trade": "곰솔",
+      "standard": null,
+      "display": "곰솔",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Pinus%20thunbergii"
+      ]
+    },
+    {
+      "sci": "Pinus densiflora",
+      "synonyms": [],
+      "trade": "소나무",
+      "standard": null,
+      "display": "소나무",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Pinus%20densiflora"
+      ]
+    },
+    {
+      "sci": "Platycladus orientalis",
+      "synonyms": [
+        "Thuja orientalis"
+      ],
+      "trade": "측백나무",
+      "standard": null,
+      "display": "측백나무",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Platycladus%20orientalis"
+      ]
+    },
+    {
+      "sci": "Ginkgo biloba",
+      "synonyms": [],
+      "trade": "은행나무",
+      "standard": null,
+      "display": "은행나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://www.wikidata.org/w/index.php?search=Ginkgo%20biloba"
+      ]
+    },
+    {
+      "sci": "Acer palmatum",
+      "synonyms": [],
+      "trade": "단풍나무",
+      "standard": null,
+      "display": "단풍나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://www.wikidata.org/w/index.php?search=Acer%20palmatum"
+      ]
+    },
+    {
+      "sci": "Lagerstroemia indica",
+      "synonyms": [],
+      "trade": "배롱나무",
+      "standard": null,
+      "display": "배롱나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://floralens-app.com/ko/encyclopedia/type/shrub",
+        "https://www.wikidata.org/w/index.php?search=Lagerstroemia%20indica"
+      ]
+    },
+    {
+      "sci": "Prunus mume",
+      "synonyms": [],
+      "trade": "매실나무",
+      "standard": null,
+      "display": "매실나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://www.wikidata.org/w/index.php?search=Prunus%20mume"
+      ]
+    },
+    {
+      "sci": "Prunus serrulata",
+      "synonyms": [],
+      "trade": "벚나무",
+      "standard": null,
+      "display": "벚나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree"
+      ]
+    },
+    {
+      "sci": "Daphne odora",
+      "synonyms": [],
+      "trade": "서향",
+      "standard": null,
+      "display": "서향",
+      "src": [
+        "https://www.wikidata.org/w/index.php?search=Daphne%20odora"
+      ]
+    },
+    {
+      "sci": "Zelkova serrata",
+      "synonyms": [],
+      "trade": "느티나무",
+      "standard": null,
+      "display": "느티나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://www.wikidata.org/w/index.php?search=Zelkova%20serrata"
+      ]
+    },
+    {
+      "sci": "Ulmus parvifolia",
+      "synonyms": [],
+      "trade": "참느릅나무",
+      "standard": null,
+      "display": "참느릅나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://www.wikidata.org/w/index.php?search=Ulmus%20parvifolia"
+      ]
+    },
+    {
+      "sci": "Camellia sinensis",
+      "synonyms": [],
+      "trade": "차나무",
+      "standard": null,
+      "display": "차나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://www.wikidata.org/w/index.php?search=Camellia%20sinensis"
+      ]
+    },
+    {
+      "sci": "Camellia sasanqua",
+      "synonyms": [],
+      "trade": "애기동백나무",
+      "standard": null,
+      "display": "애기동백나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Hibiscus syriacus",
+      "synonyms": [],
+      "trade": "무궁화",
+      "standard": null,
+      "display": "무궁화",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub",
+        "https://www.wikidata.org/w/index.php?search=Hibiscus%20syriacus"
+      ]
+    },
+    {
+      "sci": "Loropetalum chinense",
+      "synonyms": [],
+      "trade": "상록풍년화",
+      "standard": null,
+      "display": "상록풍년화",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub",
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Aucuba japonica",
+      "synonyms": [],
+      "trade": "식나무",
+      "standard": null,
+      "display": "식나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Phyllanthus nivosus",
+      "synonyms": [
+        "Breynia disticha"
+      ],
+      "trade": "브레이니아 디스티카",
+      "standard": null,
+      "display": "브레이니아 디스티카",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor",
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Wrightia religiosa",
+      "synonyms": [],
+      "trade": "워터자스민",
+      "standard": null,
+      "display": "워터자스민",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/indoor",
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Hydrangea paniculata",
+      "synonyms": [],
+      "trade": "나무수국",
+      "standard": null,
+      "display": "나무수국",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/tree",
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Hydrangea serrata",
+      "synonyms": [],
+      "trade": "산수국",
+      "standard": null,
+      "display": "산수국",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Hydrangea quercifolia",
+      "synonyms": [],
+      "trade": "떡갈잎수국",
+      "standard": null,
+      "display": "떡갈잎수국",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub"
+      ]
+    },
+    {
+      "sci": "Syringa vulgaris",
+      "synonyms": [],
+      "trade": "라일락",
+      "standard": null,
+      "display": "라일락",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub",
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Paeonia × suffruticosa",
+      "synonyms": [],
+      "trade": "모란",
+      "standard": null,
+      "display": "모란",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub",
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Campsis grandiflora",
+      "synonyms": [],
+      "trade": "능소화",
+      "standard": null,
+      "display": "능소화",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Lonicera japonica",
+      "synonyms": [],
+      "trade": "인동덩굴",
+      "standard": null,
+      "display": "인동덩굴",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Wisteria floribunda",
+      "synonyms": [],
+      "trade": "등나무",
+      "standard": null,
+      "display": "등나무",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Thunbergia alata",
+      "synonyms": [],
+      "trade": "아프리카나팔꽃",
+      "standard": null,
+      "display": "아프리카나팔꽃",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Allamanda cathartica",
+      "synonyms": [],
+      "trade": "알라만다",
+      "standard": null,
+      "display": "알라만다",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/shrub",
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Lysimachia nummularia",
+      "synonyms": [],
+      "trade": "리시마키아",
+      "standard": null,
+      "display": "리시마키아",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Viola cornuta",
+      "synonyms": [],
+      "trade": "뿔제비꽃",
+      "standard": null,
+      "display": "뿔제비꽃",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Vinca major",
+      "synonyms": [],
+      "trade": "큰잎빈카",
+      "standard": null,
+      "display": "큰잎빈카",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Cymbopogon citratus",
+      "synonyms": [],
+      "trade": "레몬그래스",
+      "standard": null,
+      "display": "레몬그래스",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Mentha arvensis",
+      "synonyms": [],
+      "trade": "박하",
+      "standard": null,
+      "display": "박하",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
+    },
+    {
+      "sci": "Nepeta cataria",
+      "synonyms": [],
+      "trade": "개박하",
+      "standard": null,
+      "display": "개박하",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia"
+      ]
+    },
+    {
+      "sci": "Vanilla planifolia",
+      "synonyms": [],
+      "trade": "바닐라",
+      "standard": null,
+      "display": "바닐라",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Piper nigrum",
+      "synonyms": [],
+      "trade": "후추",
+      "standard": null,
+      "display": "후추",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/climber"
+      ]
+    },
+    {
+      "sci": "Amorphophallus konjac",
+      "synonyms": [],
+      "trade": "곤약",
+      "standard": null,
+      "display": "곤약",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/bulb",
+        "https://floralens-app.com/ko/encyclopedia"
+      ]
+    },
+    {
+      "sci": "Platycodon grandiflorus",
+      "synonyms": [],
+      "trade": "도라지",
+      "standard": null,
+      "display": "도라지",
+      "src": [
+        "https://floralens-app.com/ko/encyclopedia/type/perennial"
+      ]
     }
   ]
 }

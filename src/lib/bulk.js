@@ -11,15 +11,14 @@ const STOPS = new Set(['limit', 'offline', 'unavailable', 'notConfigured']);
 
 /**
  * 후보 카드 → 묶는 기준과 등록 값
- * names.entry(id): 도감 이름, names.genus(card): 속 이름('네펜데스 무리') 또는 null
+ * names.entry(id): 도감 이름, names.guess(card): 이름표에 없는 종의 한글 이름('네펜데스 알라타') 또는 null
  */
 export function targetOf(card, names) {
   if (card.kind === 'species') return entryTarget(card.catalogIds[0], names.entry(card.catalogIds[0]));
   const spec = (koName) => ({ nameStatus: 'not_in_catalog', scientificName: card.sci, koName, commonNameRef: card.commonNames[0] || null });
   if (card.ko) return { key: `n:${speciesKey(card.ko.sci || card.sci)}`, name: card.ko.name, spec: spec(card.ko.name) };
-  const g = names.genus(card);
-  if (g) return { key: `g:${g}`, name: g, spec: spec(g) };
-  return { key: `n:${speciesKey(card.sci)}`, name: card.sci, spec: spec(null) };
+  const g = names.guess(card);
+  return { key: `n:${speciesKey(card.sci)}`, name: g || card.sci, spec: spec(g) };
 }
 export const entryTarget = (id, name) => ({ key: `c:${id}`, name, spec: { catalogId: id, nameStatus: 'confirmed' } });
 
