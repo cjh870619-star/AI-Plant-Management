@@ -77,7 +77,7 @@ test('횟수를 다 쓰면 멈추고, 찾은 것은 등록하고 남은 사진�
   await expect(page.getByText('오늘 이름 찾기 횟수를 다 썼어요. 찾은 것부터 등록할 수 있어요.')).toBeVisible();
   await page.getByRole('button', { name: '찾은 것부터 확인하기' }).click();
   await expect(group(page, '꽃기린').locator('h2')).toHaveText('꽃기린 2장');
-  await group(page, '확인이 필요한 사진').getByRole('radio', { name: '이름 없이 등록' }).click();
+  await group(page, '아직 찾지 않은 사진').getByRole('radio', { name: '이름 없이 등록' }).click();
   await page.getByRole('button', { name: '식물 8개 등록' }).click();
   await expect(page.locator('#toast')).toContainText('식물 8개를 등록했어요');
   const plants = await readStore(page, 'plants');
