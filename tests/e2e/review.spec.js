@@ -97,6 +97,7 @@ test('여러 장 등록이 한도로 멈추면 찾지 않은 사진은 남아, �
   await expect(page.locator('#toast')).toContainText('아직 찾지 않은 사진 6장');
   await page.locator('[data-tab=find]').click();
   await expect(page.locator('.bulk-grid .bt')).toHaveCount(6);
+  await expect(page.getByText('아직 찾지 않은 사진이에요.')).toBeVisible();
   // 다음 날 한도가 풀린 것으로
   open = true;
   await page.clock.setSystemTime(Date.now() + 25 * 3600e3);

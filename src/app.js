@@ -1313,7 +1313,7 @@ async function registerBulk() {
   const left = b.items.filter((it) => !it.saved && !it.off && isPending(it));
   if (left.length) {
     for (const it of b.items) if (!left.includes(it)) dropBulkUrls(it);
-    Object.assign(b, { items: left.map((it, i) => Object.assign(it, { i })), saving: false, modes: {}, open: new Set(), chosen: [], options: [] });
+    Object.assign(b, { items: left.map((it, i) => Object.assign(it, { i })), stop: 'later', saving: false, modes: {}, open: new Set(), chosen: [], options: [] });
   } else clearBulk();
   st.leftFlow = 'bulk';
   await loadAll();
