@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { groupItems, targetOf, entryTarget, nicknames, runBulk, CHECK, BULK_FAILS } from '../../src/lib/bulk.js';
+import { groupItems, targetOf, entryTarget, nicknames, runBulk, CHECK, WAIT, BULK_FAILS } from '../../src/lib/bulk.js';
 
 const names = { entry: (id) => ({ milii: '꽃기린', pilea: '필레아 페페' })[id], guess: (c) => (c.genus === 'Nepenthes' ? `네펜데스 ${c.sci.split(' ')[1]}` : null) };
 const sp = (id, score = 0.7) => ({ kind: 'species', catalogIds: [id], sci: id, score, level: score >= 0.5 ? 'high' : score >= 0.2 ? 'mid' : 'low', commonNames: [] });
@@ -9,7 +9,7 @@ const item = (i, card, over = {}) => ({ i, state: 'done', cards: card ? [card] :
 describe('같은 종류끼리 묶기', () => {
   it('많은 순서로 묶고, 가능성이 낮거나 못 찾은 사진은 확인 묶음으로 마지막에', () => {
     const g = groupItems([item(0, sp('pilea')), item(1, sp('milii')), item(2, sp('milii', 0.3)), item(3, sp('milii', 0.1)), item(4, null, { state: 'none' }), item(5, null, { state: 'wait' })], names);
-    expect(g.map((x) => [x.key, x.name, x.items.map((y) => y.it.i)])).toEqual([['c:milii', '꽃기린', [1, 2]], ['c:pilea', '필레아 페페', [0]], [CHECK, null, [3, 4, 5]]]);
+    expect(g.map((x) => [x.key, x.name, x.items.map((y) => y.it.i)])).toEqual([['c:milii', '꽃기린', [1, 2]], ['c:pilea', '필레아 페페', [0]], [CHECK, null, [3, 4]], [WAIT, null, [5]]]);
   });
   it('뺀 사진·읽지 못한 사진은 들어가지 않고, 직접 정한 이름이 먼저', () => {
     const g = groupItems([item(0, sp('milii'), { off: true }), item(1, null, { state: 'bad' }), item(2, sp('milii', 0.1), { assign: entryTarget('pilea', '필레아 페페') }), item(3, sp('milii'), { assign: null })], names);

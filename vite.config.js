@@ -33,7 +33,11 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return; // 외부(Pl@ntNet)는 건드리지 않음
   if (req.mode === 'navigate') {
     // 화면: 네트워크 먼저(새 버전), 안 되면 저장본
-    e.respondWith(fetch(req).catch(() => caches.match('./index.html').then((r) => r || caches.match('./'))));
+    // 연결이 약해 3초 안에 답이 없으면 저장본을 먼저 보여 줌
+    const saved = () => caches.match('./index.html').then((r) => r || caches.match('./'));
+    const net = fetch(req);
+    const slow = new Promise((res) => setTimeout(res, 3000)).then(saved).then((r) => r || net);
+    e.respondWith(Promise.race([net, slow]).catch(saved));
     return;
   }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));

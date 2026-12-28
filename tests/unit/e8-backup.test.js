@@ -64,10 +64,19 @@ describe('E8 백업 파일', () => {
     await importBackup(db, p.data, 'replace');
     expect(await dump(db)).toEqual(before);
   });
-  it('내보내기 후 마지막 백업 시각 저장', async () => {
+  it('내용만 만들 때는 마지막 백업 시각을 적지 않음(파일이 실제로 만들어진 뒤 화면에서 적음)', async () => {
     await seed();
-    await exportBackup(db, { includePhotos: false, now });
-    expect(await db.getSetting('lastBackupAt')).toBe('2026-12-12T00:30:00.000Z');
+    const b = await exportBackup(db, { includePhotos: false, now });
+    expect(b.settings.lastBackupAt).toBe('2026-12-12T00:30:00.000Z');
+    expect(await db.getSetting('lastBackupAt')).toBeUndefined();
+  });
+  it('합치기: 두 쪽에 다 있는 기록은 백업에만 있는 메모·사진을 채우고, 이 기기에서 적은 것은 지킴', async () => {
+    const r = (id, over) => ({ id, plantId: 'p', type: 'note', date: '2026-12-01', note: '', createdAt: '2026-12-01T00:00:00.000Z', ...over });
+    for (const x of [r('a', { note: '첫째' }), r('b', { note: '여기서 고침' }), r('c', { photoId: 'mine' })]) await db.put('records', x);
+    const ph = (id) => ({ id, mime: 'image/jpeg', main: new ArrayBuffer(4), thumb: new ArrayBuffer(4) });
+    await importBackup(db, { plants: [], photos: [ph('p1'), ph('p2')], records: [r('a', { note: '첫째\n둘째', photoId: 'p1' }), r('b', { note: '옛 메모' }), r('c', { photoId: 'p2' })] }, 'merge');
+    const got = Object.fromEntries((await db.getAll('records')).map((x) => [x.id, [x.note, x.photoId || null]]));
+    expect(got).toMatchObject({ a: ['첫째\n둘째', 'p1'], b: ['여기서 고침', null], c: ['', 'mine'] });
   });
   it('사진 제외 내보내기', async () => {
     await seed();

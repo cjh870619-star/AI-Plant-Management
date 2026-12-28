@@ -26,13 +26,13 @@ export function backupFileName(now = new Date()) {
   return `plant-note-backup-${p.y}${z(p.mo)}${z(p.d)}-${z(p.h)}${z(p.mi)}.json`;
 }
 
+/** 백업 내용만 만든다. '마지막 백업' 날짜는 파일이 실제로 만들어진 뒤 부른 쪽에서 적는다 */
 export async function exportBackup(db, { includePhotos = true, now = () => new Date(), appVersion = '0.1.0', catalogVersion = '' } = {}) {
   const [plants, records, photosRaw, calendarTime] = await Promise.all([
     db.getAll('plants'), db.getAll('records'), includePhotos ? db.getAll('photos') : [], db.getSetting('calendarTime', '08:00'),
   ]);
   const photos = photosRaw.map((p) => ({ id: p.id, mime: p.mime, main: bufToDataUrl(p.main, p.mime), thumb: bufToDataUrl(p.thumb, 'image/jpeg') }));
   const t = now();
-  await db.setSetting('lastBackupAt', t.toISOString());
   return {
     format: FORMAT, formatVersion: FORMAT_VERSION, exportedAt: kstIsoString(t), appVersion, catalogVersion,
     includesPhotos: includePhotos,
@@ -176,20 +176,28 @@ export function parseBackup(text, { catalogIds } = {}) {
     must(uniq(plants) && uniq(records) && uniq(photos), 'dup id');
     const settings = {};
     if (b.settings && /^\d{2}:\d{2}$/.test(b.settings.calendarTime ?? '')) settings.calendarTime = b.settings.calendarTime;
-    return { ok: true, data: { plants, records, photos, settings }, counts: { plants: plants.length, records: records.length, photos: photos.length } };
+    return { ok: true, appVersion: isStr(b.appVersion, 1, 20) ? b.appVersion : '', data: { plants, records, photos, settings }, counts: { plants: plants.length, records: records.length, photos: photos.length } };
   } catch (e) {
     if (e instanceof Bad) return { ok: false, error: 'corrupt' };
     return { ok: false, error: 'corrupt' };
   }
 }
 
+/** 두 기기에 다 있는 기록: 이 기기 내용을 지키면서, 백업에만 있는 메모·사진을 채운다. 바뀔 것이 없으면 null */
+function fillRecord(mine, theirs, photoIds) {
+  const note = theirs.note && theirs.note !== mine.note && theirs.note.includes(mine.note) ? theirs.note : mine.note;
+  const photoId = mine.photoId || (photoIds.has(theirs.photoId) ? theirs.photoId : null);
+  return note === mine.note && photoId === (mine.photoId || null) ? null : { ...mine, note, ...(photoId ? { photoId } : {}) };
+}
+
 /** 한 트랜잭션으로 반영. mode: 'merge'(같은 id는 updatedAt 최신, 기록 합집합) | 'replace'(전부 지우고 복원) */
 export async function importBackup(db, data, mode = 'merge') {
   const existing = mode === 'merge' ? new Map((await db.getAll('plants')).map((p) => [p.id, p])) : new Map();
-  const existingRecords = mode === 'merge' ? new Set((await db.getAll('records')).map((r) => r.id)) : new Set();
+  const existingRecords = mode === 'merge' ? new Map((await db.getAll('records')).map((r) => [r.id, r])) : new Map();
   const existingPhotos = mode === 'merge' ? new Set((await db.getAll('photos')).map((r) => r.id)) : new Set();
   const plants = data.plants.filter((p) => !existing.has(p.id) || p.updatedAt > existing.get(p.id).updatedAt);
-  const records = data.records.filter((r) => !existingRecords.has(r.id));
+  const incoming = new Set(data.photos.map((p) => p.id));
+  const records = data.records.map((r) => (existingRecords.has(r.id) ? fillRecord(existingRecords.get(r.id), r, incoming) : r)).filter(Boolean);
   const photos = data.photos.filter((p) => mode === 'replace' || !existingPhotos.has(p.id) || plants.some((pl) => pl.photoId === p.id));
   await db.tx(['plants', 'records', 'photos', 'settings'], (s) => {
     if (mode === 'replace') { s.plants.clear(); s.records.clear(); s.photos.clear(); }

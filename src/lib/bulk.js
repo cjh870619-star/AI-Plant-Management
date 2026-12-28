@@ -5,6 +5,7 @@ export const BULK_MAX = 500; // 사진 1장 = 이름 찾기 1회. Pl@ntNet 무�
 export const BULK_PARALLEL = 3; // Pl@ntNet 동시 요청 한도(20)보다 훨씬 적게
 export const BULK_FAILS = 4; // 잇달아 이만큼 실패하면 멈춤
 export const CHECK = 'check'; // '확인이 필요한 사진' 묶음
+export const WAIT = 'wait'; // 아직 이름을 찾지 않은 사진 묶음(한도·연결 문제로 멈췄을 때)
 
 /** 이 종류의 실패는 다음 사진도 똑같이 실패하므로 바로 멈춤 */
 const STOPS = new Set(['limit', 'offline', 'unavailable', 'notConfigured']);
@@ -29,20 +30,24 @@ export function itemTarget(it, names) {
   return c && c.level !== 'low' ? targetOf(c, names) : null;
 }
 
-/** 사진들 → 묶음(많은 순서, 확인 필요는 마지막). 뺀 사진·읽지 못한 사진은 넣지 않음 */
+/** 아직 찾지 않았고 이름을 직접 정하지도 않은 사진 */
+export const isPending = (it) => !it.assign && ['wait', 'busy', 'fail'].includes(it.state);
+const tailRank = (g) => [CHECK, WAIT].indexOf(g.key) + 1;
+
+/** 사진들 → 묶음(많은 순서, 확인 필요·찾지 않은 사진은 마지막). 뺀 사진·읽지 못한 사진은 넣지 않음 */
 export function groupItems(items, names) {
   const by = new Map();
   for (const it of items) {
     if (it.off || it.state === 'bad') continue;
     const target = itemTarget(it, names);
-    const key = target?.key || CHECK;
+    const key = target?.key || (isPending(it) ? WAIT : CHECK);
     if (!by.has(key)) by.set(key, { key, name: target?.name || null, items: [] });
     by.get(key).items.push({ it, target });
   }
   const score = (x) => (x.it.assign ? 1 : x.it.cards?.[0]?.score || 0);
   const out = [...by.values()];
   for (const g of out) g.items.sort((a, b) => score(b) - score(a) || a.it.i - b.it.i);
-  return out.sort((a, b) => (a.key === CHECK) - (b.key === CHECK) || b.items.length - a.items.length || a.items[0].it.i - b.items[0].it.i);
+  return out.sort((a, b) => tailRank(a) - tailRank(b) || b.items.length - a.items.length || a.items[0].it.i - b.items[0].it.i);
 }
 
 /** 애칭 n개. 하나뿐이고 겹치지 않으면 이름 그대로, 아니면 있던 번호 다음부터('꽃기린 1', '꽃기린 2'…) */

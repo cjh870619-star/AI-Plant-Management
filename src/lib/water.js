@@ -96,8 +96,13 @@ export function todayList({ plants, recordsByPlant, catalogById, today }) {
 
 const withWater = (plant, patch) => ({ ...plant, water: { override: null, snoozeUntil: null, ...plant.water, ...patch } });
 
+/** 물 준 기록을 더한 뒤의 미룬 날. 젖어 있다고 한 날보다 앞선 날짜의 물 기록이면 미룬 것을 그대로 둠 */
+export function snoozeAfterWater(plant, date) {
+  const until = plant.water?.snoozeUntil;
+  return until && date < addDays(until, -SNOOZE_DAYS) ? until : null;
+}
 export function applyWatered(plant, today, newId) {
-  return { record: { id: newId(), plantId: plant.id, type: 'water', date: today, note: '' }, plant: withWater(plant, { snoozeUntil: null }) };
+  return { record: { id: newId(), plantId: plant.id, type: 'water', date: today, note: '' }, plant: withWater(plant, { snoozeUntil: snoozeAfterWater(plant, today) }) };
 }
 export function applyStillWet(plant, today, newId) {
   return { record: { id: newId(), plantId: plant.id, type: 'check_wet', date: today, note: '' }, plant: withWater(plant, { snoozeUntil: addDays(today, SNOOZE_DAYS) }) };

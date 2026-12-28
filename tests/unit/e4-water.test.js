@@ -1,7 +1,7 @@
 // E4 물 주기 계산(11_plan 4-2 필수 사례)
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { todayKst, kstDateOf, addDays, diffDays, seasonOf, computeWater, todayList, applyWatered, applyStillWet, undoAction } from '../../src/lib/water.js';
+import { todayKst, kstDateOf, addDays, diffDays, seasonOf, computeWater, todayList, applyWatered, applyStillWet, snoozeAfterWater, undoAction } from '../../src/lib/water.js';
 
 const catalog = JSON.parse(readFileSync(new URL('../../src/data/plants.json', import.meta.url), 'utf8')).plants;
 const byId = Object.fromEntries(catalog.map((p) => [p.id, p]));
@@ -136,4 +136,11 @@ describe('E4 오늘 목록', () => {
     expect(list[0].water.overdueDays).toBe(4);
     expect(list[2].water.overdueDays).toBe(1);
   });
+});
+
+it('물 기록 뒤 미룬 날: 젖어 있다고 한 날 이후의 물 기록만 미룬 것을 지움', () => {
+  const p = { water: { override: null, snoozeUntil: '2026-12-30' } }; // 12-28에 '아직 젖어 있어요'
+  expect(snoozeAfterWater(p, '2026-12-28')).toBeNull();
+  expect(snoozeAfterWater(p, '2026-12-27')).toBe('2026-12-30');
+  expect(snoozeAfterWater({ water: null }, '2026-12-27')).toBeNull();
 });
