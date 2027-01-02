@@ -9,7 +9,7 @@ import { buildCandidates, catalogFor, matchName, norm, speciesKey } from './lib/
 import { identify, MAX_PHOTOS, ORGANS } from './lib/plantnet.js';
 import { processPhoto, PhotoError } from './lib/photo.js';
 import { BULK_MAX, CHECK, WAIT, isPending, runBulk, groupItems, targetOf, entryTarget, nicknames } from './lib/bulk.js';
-import { exportBackup, serializeBackup, parseBackup, importBackup, backupFileName, reencodeBackupPhotos, MAX_FILE_CHARS } from './lib/backup.js';
+import { exportBackupFiles, parseBackup, combineParsed, importBackup, backupFileName, reencodeBackupPhotos, MAX_FILE_CHARS } from './lib/backup.js';
 import { buildIcs } from './lib/ics.js';
 import { html, raw, icon } from './ui/html.js';
 import { buildKoIndex, lookupKo, searchKo } from './lib/konames.js';
@@ -1512,48 +1512,58 @@ function download(blob, name) {
 }
 async function doExport() {
   const startedAt = new Date().toISOString();
-  let blob;
+  let blobs;
   try {
-    const b = await exportBackup(st.db, { includePhotos: st.settings.backupPhotos !== false, appVersion: APP_VERSION, catalogVersion: catalogData.catalogVersion });
-    blob = new Blob([serializeBackup(b)], { type: 'application/json' });
+    const texts = await exportBackupFiles(st.db, { includePhotos: st.settings.backupPhotos !== false, appVersion: APP_VERSION, catalogVersion: catalogData.catalogVersion });
+    blobs = texts.map((t) => new Blob([t], { type: 'application/json' }));
   } catch (e) { // 메모리가 모자라 파일을 만들지 못함: 백업한 날을 적지 않음
     console.error(e);
     openDialog(html`<h2>${T.B12}</h2><p>${T.B12s}</p><div class="acts"><button class="btn btn-primary" data-act="close-overlay">확인</button></div>`);
     return;
   }
-  const name = backupFileName();
-  if (blob.size >= MAX_FILE_CHARS) { // 다시 불러올 수 없는 크기의 파일은 만들지 않음
+  const base = backupFileName();
+  // 사진이 많으면 여러 파일(…-1of3.json)로 나뉨. 불러올 때 모두 함께 고르면 됨
+  const names = blobs.map((_, i) => (blobs.length > 1 ? base.replace(/\.json$/, `-${i + 1}of${blobs.length}.json`) : base));
+  if (blobs.some((x) => x.size >= MAX_FILE_CHARS)) { // 다시 불러올 수 없는 크기의 파일은 만들지 않음
     openDialog(html`<h2>한 파일에 담기엔 많은 사진</h2><p>‘${T.B04t}’를 끄고 다시 만들어 주세요. 식물과 기록은 모두 담겨요.</p><div class="acts"><button class="btn btn-primary" data-act="close-overlay">확인</button></div>`);
     return;
   }
-  const file = typeof File === 'function' ? new File([blob], name, { type: 'application/json' }) : null;
+  const files = typeof File === 'function' ? blobs.map((x, i) => new File([x], names[i], { type: 'application/json' })) : null;
   let shared = false;
   let canceled = false;
   let failed = false;
-  if (file && navigator.canShare?.({ files: [file] }) && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
+  if (files && navigator.canShare?.({ files }) && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
     // 공유 화면이 취소가 아닌 까닭으로 열리지 못하면(준비가 오래 걸린 경우 등) 저장됐다고 적지 않고 다시 누르게 함
-    try { await navigator.share({ files: [file] }); shared = true; } catch (e) { canceled = e?.name === 'AbortError'; failed = !canceled; }
+    try { await navigator.share({ files }); shared = true; } catch (e) { canceled = e?.name === 'AbortError'; failed = !canceled; }
   }
   if (!canceled && !failed) { // 저장하지 않고 닫았으면 백업한 날을 적지 않음
-    if (!shared) download(blob, name);
+    if (!shared) for (const [i, x] of blobs.entries()) { download(x, names[i]); if (i < blobs.length - 1) await new Promise((r) => setTimeout(r, 400)); }
     await st.db.setSetting('lastBackupAt', startedAt);
   }
   await loadAll();
   render();
-  toast(canceled ? '백업 파일을 저장하지 않고 닫았어요' : failed ? T.B05fail : shared ? T.B05 : T.B05dl);
+  toast(canceled ? '백업 파일을 저장하지 않고 닫았어요' : failed ? T.B05fail : blobs.length > 1 ? T.B05n(blobs.length) : shared ? T.B05 : T.B05dl);
 }
-async function onImportFile(file) {
-  if (!file) return;
-  if (file.size > 200 * 1024 * 1024) { toast(T.B09); return; }
-  let text;
-  try { text = await file.text(); } catch (e) { console.error(e); toast(T.B09); return; }
-  const parsed = parseBackup(text, { catalogIds: CAT_IDS });
+async function onImportFile(files) {
+  files = [...(files || [])].slice(0, 50);
+  if (!files.length) return;
+  if (files.some((f) => f.size > 200 * 1024 * 1024)) { toast(T.B09); return; }
+  const list = [];
+  let parsed = null;
+  for (const file of files) { // 나눠 담긴 백업은 파일을 하나씩 읽어 합침
+    let text;
+    try { text = await file.text(); } catch (e) { console.error(e); toast(T.B09); return; }
+    parsed = parseBackup(text, { catalogIds: CAT_IDS });
+    if (!parsed.ok) break;
+    list.push(parsed);
+  }
+  if (parsed.ok) parsed = combineParsed(list);
   if (!parsed.ok) {
     openDialog(html`<h2>${parsed.error === 'newer' ? T.B10 : T.B09}</h2><div class="acts"><button class="btn btn-primary" data-act="close-overlay">확인</button></div>`);
     return;
   }
   st.dialog = { parsed };
-  openDialog(html`<h2>${T.B06t}</h2><p>${T.B06(parsed.counts)}</p><div class="acts col"><button class="btn btn-primary" data-act="import-merge">${T.B06merge}</button><button class="btn btn-line" data-act="import-replace">${T.B06replace}</button><button class="btn btn-line" data-act="close-overlay">취소</button></div>`);
+  openDialog(html`<h2>${T.B06t}</h2><p>${T.B06(parsed.counts)}</p>${parsed.missing ? html`<p class="warn">${T.B06miss(parsed.missing)}</p>` : ''}<div class="acts col"><button class="btn btn-primary" data-act="import-merge">${T.B06merge}</button><button class="btn btn-line" data-act="import-replace">${T.B06replace}</button><button class="btn btn-line" data-act="close-overlay">취소</button></div>`);
 }
 /** 자동 이름에 '무리'가 붙던 때(0.5.0 이전)의 백업인지 */
 const olderThan05 = (v) => { const [a, b] = String(v).split('.').map(Number); return !(a > 0 || b >= 5); };
@@ -1950,7 +1960,7 @@ const SHELL = html`
   <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
   <div class="dialog" id="dialog" role="alertdialog" aria-modal="true"></div>
   <input type="file" id="picker" accept="image/*" multiple hidden>
-  <input type="file" id="importInput" accept=".json,application/json" hidden>`;
+  <input type="file" id="importInput" accept=".json,application/json" multiple hidden>`;
 
 /** 새 버전이 받아졌을 때 바로 다시 열어도 되는지(입력·등록하던 것이 없을 때만) */
 export function canReload() {
@@ -1979,7 +1989,7 @@ export async function start({ preview = false } = {}) {
     new Promise((res) => { res(fn(arg, el, ev)); }).catch((e) => { console.error(e); toast('잠시 후 다시 시도해 주세요'); }).finally(() => running.delete(key));
   });
   picker().addEventListener('change', (e) => onPicked([...e.target.files]));
-  $('#importInput').addEventListener('change', (e) => onImportFile(e.target.files[0]));
+  $('#importInput').addEventListener('change', (e) => onImportFile(e.target.files));
   document.addEventListener('input', (e) => {
     if (e.target.id === 'catSearch') { st.catQ = e.target.value.slice(0, 40); $('#catList').innerHTML = String(catalogItems()); }
   });
