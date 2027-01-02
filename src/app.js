@@ -720,7 +720,7 @@ V.settings = () => {
     <div class="set-row"><div><div class="k">${T.BS07}</div><div class="s">${T.BS07s}</div></div></div>
     <div class="set-row"><div><div class="k">도감 출처 (${catalogData.catalogVersion} 판)</div>${catalogData.sourcesIndex.map((src) => html`<div class="s">${src.title} — ${src.publisher}</div>`)}</div></div>
     <div class="set-row"><div><div class="k">글꼴</div><div class="s">원티드 산스(Wanted Sans) — SIL 오픈 폰트 라이선스 1.1${st.preview ? '' : html` (<a href="./fonts/LICENSE-WantedSans-OFL.txt">라이선스 원문</a>)`}</div></div></div>
-    <div class="set-row"><div><div class="k">이 앱이 밖으로 보내는 것</div><div class="s">[이름 찾기]를 누를 때 고른 사진만 Pl@ntNet으로 보내요. 그 밖의 기록·사진은 이 기기 밖으로 나가지 않아요. 광고·분석 도구는 쓰지 않아요.</div></div></div>
+    <div class="set-row"><div><div class="k">이 앱이 밖으로 보내는 것</div><div class="s">[이름 찾기]를 누를 때 고른 사진만 Pl@ntNet으로 보내요. 그 밖의 기록·사진은 이 기기 밖으로 나가지 않아요. 품종 [사진 보기]와 출처 링크는 누를 때만 바깥 사이트(네이버 검색, 자료 원문)를 열어요. 광고·분석 도구는 쓰지 않아요.</div></div></div>
     <div class="set-row"><div><div class="k">앱 버전</div><div class="s">${APP_VERSION}</div></div></div>
   </div>`;
 };
