@@ -51,7 +51,7 @@ describe('E4 다음 확인일', () => {
     expect(computeWater({ plant: P(), records: recs, entry: monstera, today: '2026-12-12' }).base).toBe('2026-12-08');
   });
   it.each([
-    ['2026-02-28', 7, '2026-03-07'], // 겨울 주기(L의 계절)
+    ['2026-02-28', 7, '2026-03-07'], // 겨울 주기
     ['2026-03-01', 3, '2026-03-04'],
     ['2028-02-29', 7, '2028-03-07'], // 윤일
     ['2026-05-31', 3, '2026-06-03'],
@@ -59,13 +59,23 @@ describe('E4 다음 확인일', () => {
     ['2026-11-30', 3, '2026-12-03'],
     ['2026-12-01', 7, '2026-12-08'],
   ])('계절 경계: 물 준 날 %s → 주기 %i일, 다음 %s', (L, I, N) => {
-    const r = computeWater({ plant: P(), records: [W(L)], entry: monstera, today: '2026-01-01' });
+    const r = computeWater({ plant: P(), records: [W(L)], entry: monstera, today: L });
     expect(r.interval).toBe(I);
     expect(r.due).toBe(N);
   });
+  it('계절이 바뀐 뒤에는 오늘의 계절 주기로 계산(화면에 보이는 주기와 같게)', () => {
+    const feb = computeWater({ plant: P(), records: [W('2027-02-25')], entry: monstera, today: '2027-02-28' });
+    const mar = computeWater({ plant: P(), records: [W('2027-02-25')], entry: monstera, today: '2027-03-01' });
+    expect(feb.season).toBe('winter');
+    expect(mar.season).toBe('spring');
+    expect(mar.interval).toBe(monstera.water.spring.intervalDays[0]);
+    expect(mar.due).toBe(addDays('2027-02-25', mar.interval));
+    const p = P({ water: { override: { mode: 'season', spring: 3, summer: null, autumn: null, winter: null }, snoozeUntil: null } });
+    expect(computeWater({ plant: p, records: [W('2027-02-25')], entry: monstera, today: '2027-03-01' })).toMatchObject({ interval: 3, due: '2027-02-28', isDue: true });
+  });
   it('윤년 2월: 2028-02-27 + 7 = 03-05, 평년 2027-02-27 + 7 = 03-06', () => {
-    expect(computeWater({ plant: P(), records: [W('2028-02-27')], entry: monstera, today: '2028-01-01' }).due).toBe('2028-03-05');
-    expect(computeWater({ plant: P(), records: [W('2027-02-27')], entry: monstera, today: '2027-01-01' }).due).toBe('2027-03-06');
+    expect(computeWater({ plant: P(), records: [W('2028-02-27')], entry: monstera, today: '2028-02-27' }).due).toBe('2028-03-05');
+    expect(computeWater({ plant: P(), records: [W('2027-02-27')], entry: monstera, today: '2027-02-27' }).due).toBe('2027-03-06');
   });
   it('사용자 조정 all 모드', () => {
     const p = P({ water: { override: { mode: 'all', days: 10 }, snoozeUntil: null } });
@@ -94,7 +104,7 @@ describe('E4 다음 확인일', () => {
   it('도감 없음 + season 조정: 지정 계절만 사용자 값, 나머지 7', () => {
     const p = P({ catalogId: null, water: { override: { mode: 'season', spring: null, summer: null, autumn: null, winter: 4 }, snoozeUntil: null } });
     expect(computeWater({ plant: p, records: [W('2026-12-01')], entry: null, today: '2026-12-12' }).interval).toBe(4);
-    expect(computeWater({ plant: p, records: [W('2026-06-01')], entry: null, today: '2026-12-12' }).interval).toBe(7);
+    expect(computeWater({ plant: p, records: [W('2026-06-01')], entry: null, today: '2026-06-05' }).interval).toBe(7);
   });
 });
 

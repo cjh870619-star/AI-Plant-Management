@@ -199,10 +199,26 @@ export async function importBackup(db, data, mode = 'merge') {
   const incoming = new Set(data.photos.map((p) => p.id));
   const records = data.records.map((r) => (existingRecords.has(r.id) ? fillRecord(existingRecords.get(r.id), r, incoming) : r)).filter(Boolean);
   const photos = data.photos.filter((p) => mode === 'replace' || !existingPhotos.has(p.id) || plants.some((pl) => pl.photoId === p.id));
+  // 바꾸기: 백업에 사진이 빠져 있어도(사진 없이 만든 백업) 이 기기에 같은 사진이 있으면 그 사진은 지우지 않음
+  const devicePhotos = mode === 'replace' ? new Set(await db.keys('photos')) : existingPhotos;
+  const hasPhoto = (id) => incoming.has(id) || devicePhotos.has(id);
+  const wanted = new Set([...data.plants, ...data.records].map((x) => x.photoId).filter(Boolean));
+  const plantIds = new Set([...data.plants.map((p) => p.id), ...existing.keys()]);
+  // 없는 사진을 가리키는 값은 비우고, 식물이 없는 기록은 가져오지 않음
+  const clean = (x) => {
+    if (!x.photoId || hasPhoto(x.photoId)) return x;
+    const { photoId, ...rest } = x;
+    return 'nickname' in x ? { ...rest, photoId: null } : rest;
+  };
+  const plantsOut = plants.map(clean);
+  const recordsOut = records.filter((r) => plantIds.has(r.plantId)).map(clean);
   await db.tx(['plants', 'records', 'photos', 'settings'], (s) => {
-    if (mode === 'replace') { s.plants.clear(); s.records.clear(); s.photos.clear(); }
-    for (const p of plants) s.plants.put(p);
-    for (const r of records) s.records.put(r);
+    if (mode === 'replace') {
+      s.plants.clear(); s.records.clear();
+      for (const id of devicePhotos) if (!wanted.has(id) || incoming.has(id)) s.photos.delete(id);
+    }
+    for (const p of plantsOut) s.plants.put(p);
+    for (const r of recordsOut) s.records.put(r);
     for (const p of photos) s.photos.put(p);
     if (data.settings?.calendarTime) s.settings.put({ key: 'calendarTime', value: data.settings.calendarTime });
     s.settings.put({ key: 'lastChangeAt', value: new Date().toISOString() });

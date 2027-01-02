@@ -726,11 +726,12 @@ V.settings = () => {
 };
 
 // ---------------------------------------------------------------- 라우터·렌더
+const safeDecode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 function route() {
   const h = location.hash.replace(/^#/, '') || '/today';
   const [path] = h.split('?');
   const parts = path.split('/').filter(Boolean);
-  return { name: parts[0] || 'today', arg: parts.slice(1).join('/') ? decodeURIComponent(parts.slice(1).join('/')) : null, query: h.split('?')[1] || '' };
+  return { name: parts[0] || 'today', arg: parts.slice(1).join('/') ? safeDecode(parts.slice(1).join('/')) : null, query: h.split('?')[1] || '' };
 }
 const TAB_OF = { today: 'today', plants: 'plants', plant: 'plants', add: 'plants', check: 'plants', settings: 'plants', find: 'find', bulk: 'find', catalog: 'catalog' };
 
@@ -1334,13 +1335,15 @@ function nextUnknownNumber() {
   }
   return max + 1;
 }
-async function savePhotoFrom(item) {
+const photoFailed = () => { const f = !!st.photoSaveFailed; st.photoSaveFailed = false; return f; };
+async function savePhotoFrom(item, { quiet = false } = {}) {
   const id = uid();
   try {
     await st.db.put('photos', { id, mime: 'image/jpeg', main: await item.main.arrayBuffer(), thumb: await item.thumb.arrayBuffer() });
     return id;
   } catch (e) {
-    if (e?.name === 'QuotaExceededError') toast(T.B11);
+    if (quiet) st.photoSaveFailed = true; // 등록 알림에 덮이지 않게 등록이 끝난 뒤 알림
+    else if (e?.name === 'QuotaExceededError') toast(T.B11);
     return null;
   }
 }
@@ -1361,14 +1364,14 @@ async function register(spec, { withPhoto = true } = {}) {
     const newName = spec.varietyKo || (e ? e.nameKo : spec.koName || spec.scientificName);
     const auto = isAutoNick(target.nickname, [target.varietyKo, entryOf(target)?.nameKo, target.koName]);
     const nickname = auto && newName ? nicknames(newName, 1, st.plants.filter((p) => p.id !== target.id).map((p) => p.nickname))[0] : target.nickname;
-    const photoId = target.photoId || (f.forPlantId === target.id && f.items[0] ? await savePhotoFrom(f.items[0]) : null);
+    const photoId = (target.photoId && st.photoIds.has(target.photoId) ? target.photoId : null) || (f.forPlantId === target.id && f.items[0] ? await savePhotoFrom(f.items[0], { quiet: true }) : null);
     const updated = { ...target, nickname, photoId, catalogId: e?.id || null, scientificName: e?.scientificName || spec.scientificName || null, nameStatus: e ? 'confirmed' : 'not_in_catalog', koName: e ? null : spec.koName || null, varietyKo: spec.varietyKo || null, commonNameRef: spec.commonNameRef || null, idHistory: [...hist, ...(target.idHistory || [])].slice(0, 5) };
     await st.db.savePlant(updated);
     clearFind();
     st.renameTarget = null;
     await loadAll();
     await go(`#/plant/${updated.id}`, { replace: true });
-    toast(T.U06);
+    toast(photoFailed() ? T.B11reg : T.U06);
     const o = updated.water?.override;
     if (e && o && e.id !== target.catalogId) {
       const season = seasonOf(today());
@@ -1382,7 +1385,7 @@ async function register(spec, { withPhoto = true } = {}) {
     }
     return;
   }
-  const photoId = withPhoto && f.items[0] ? await savePhotoFrom(f.items[0]) : null;
+  const photoId = withPhoto && f.items[0] ? await savePhotoFrom(f.items[0], { quiet: true }) : null;
   const nickname = (spec.varietyKo ? spec.varietyKo : e ? e.nameKo : spec.nameStatus === 'unknown' ? T.U02(nextUnknownNumber()) : spec.koName || spec.scientificName || T.U02(nextUnknownNumber())).slice(0, 30);
   const plant = {
     id: uid(), nickname, nameStatus: spec.nameStatus, catalogId: e?.id || null,
@@ -1396,7 +1399,7 @@ async function register(spec, { withPhoto = true } = {}) {
   if (withPhoto) clearFind();
   await loadAll();
   await go(`#/plant/${plant.id}`, { replace: route().name === 'find' });
-  toast(T.F09(eul(nickname)));
+  toast(photoFailed() ? T.B11reg : T.F09(eul(nickname)));
   if (activePlants().length >= BACKUP_FROM && !st.settings.lastBackupAt && !st.settings.backupPromptShown) {
     await setSetting('backupPromptShown', true);
     confirmDialog(T.B02(activePlants().length), '', T.B02yes, T.B02no, () => go('#/settings'));
@@ -1464,6 +1467,7 @@ async function lastWatered(id, daysAgo) {
 async function waterAll(list = dueList().map((x) => x.plant)) {
   const done = [];
   for (const plant of list) {
+    if (wateredOn(plant.id, today())) continue;
     const act = applyWatered(plant, today(), uid);
     await st.db.addRecord(act.record, act.plant);
     done.push({ act, before: plant });
@@ -1520,21 +1524,25 @@ async function doExport() {
   const file = typeof File === 'function' ? new File([blob], name, { type: 'application/json' }) : null;
   let shared = false;
   let canceled = false;
+  let failed = false;
   if (file && navigator.canShare?.({ files: [file] }) && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
-    try { await navigator.share({ files: [file] }); shared = true; } catch (e) { canceled = e?.name === 'AbortError'; }
+    // 공유 화면이 취소가 아닌 까닭으로 열리지 못하면(준비가 오래 걸린 경우 등) 저장됐다고 적지 않고 다시 누르게 함
+    try { await navigator.share({ files: [file] }); shared = true; } catch (e) { canceled = e?.name === 'AbortError'; failed = !canceled; }
   }
-  if (!canceled) { // 저장하지 않고 닫았으면 백업한 날을 적지 않음
+  if (!canceled && !failed) { // 저장하지 않고 닫았으면 백업한 날을 적지 않음
     if (!shared) download(blob, name);
     await st.db.setSetting('lastBackupAt', startedAt);
   }
   await loadAll();
   render();
-  toast(canceled ? '백업 파일을 저장하지 않고 닫았어요' : T.B05);
+  toast(canceled ? '백업 파일을 저장하지 않고 닫았어요' : failed ? T.B05fail : shared ? T.B05 : T.B05dl);
 }
 async function onImportFile(file) {
   if (!file) return;
   if (file.size > 200 * 1024 * 1024) { toast(T.B09); return; }
-  const parsed = parseBackup(await file.text(), { catalogIds: CAT_IDS });
+  let text;
+  try { text = await file.text(); } catch (e) { console.error(e); toast(T.B09); return; }
+  const parsed = parseBackup(text, { catalogIds: CAT_IDS });
   if (!parsed.ok) {
     openDialog(html`<h2>${parsed.error === 'newer' ? T.B10 : T.B09}</h2><div class="acts"><button class="btn btn-primary" data-act="close-overlay">확인</button></div>`);
     return;
@@ -1903,7 +1911,7 @@ const A = {
 };
 // 저장·등록 단추: 처리가 끝나기 전에 또 눌러도 한 번만. 누른 직후 같은 자리에 올라온 다른 단추(다음 식물 등)도 잠깐 받지 않음
 const ONCE = new Set(['water', 'wet', 'water-all', 'last-water', 'care-done', 'care-skip', 'take-suggest', 'keep-cycle', 'save-record', 'save-edit', 'save-cycle', 'reset-cycle',
-  'reg-cand', 'reg-sci', 'reg-catalog', 'reg-name', 'reg-free', 'reg-variety', 'choose-catalog', 'link-catalog', 'register-unknown', 'register-unknown-photo', 'pick-name', 'import-merge']);
+  'reg-cand', 'reg-sci', 'reg-catalog', 'reg-name', 'reg-free', 'reg-variety', 'choose-catalog', 'link-catalog', 'register-unknown', 'register-unknown-photo', 'pick-name', 'import-merge', 'export', 'ics']);
 const TAP_MS = 400; // 두 번 누르기는 보통 0.3초 안
 const TAP_PX = 30;
 const running = new Set();
