@@ -56,7 +56,8 @@ export function cluesFor({ plant, records, entry, today }) {
   else if (gap !== null && entry && gap < w.interval && w.source === 'catalog') out.overwater = { text: `최근 평균 ${gap}일마다 물을 줬어요. 도감 기준은 ${w.interval}일이에요.`, strong: true };
   if (late >= LATE) out.underwater = { text: `마지막으로 물 준 지 ${diffDays(today, w.base)}일 됐어요.`, strong: true };
   const fed = recent('fertilizer');
-  if (fed.length) out.salts = { text: `최근 ${RECENT}일 동안 비료를 ${fed.length}번 줬어요.`, strong: true };
+  // 한 번 준 것은 보통의 비료 주기라 단서로 보지 않음
+  if (fed.length >= 2) out.salts = { text: `최근 ${RECENT}일 동안 비료를 ${fed.length}번 줬어요.`, strong: true };
   const repot = recent('repot').at(-1);
   if (repot) out.moved = { text: `분갈이한 지 ${diffDays(today, repot)}일 됐어요.`, strong: true };
   if (!entry) return out;

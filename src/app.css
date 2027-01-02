@@ -27,11 +27,11 @@ body { min-height: 100vh; min-height: 100dvh; }
 .cand .name.sci { overflow-wrap: anywhere; }
 .memo-box { margin: 12px 16px 0; padding: 12px 16px; border-radius: var(--r-m); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size:calc(15px*var(--fs)); line-height: 1.5; white-space: pre-wrap; }
 .tl .d { display: flex; align-items: center; gap: 2px; }
-.rec-del { width: 36px; height: 44px; display: grid; place-items: center; color: var(--ink-3); margin-right: -8px; }
+.rec-del { width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink-3); margin-right: -12px; }
 .rec-del .ic { width: 16px; height: 16px; }
 .chip-row { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 .feat-list { margin: 10px 0 0 18px; font-size:calc(15px*var(--fs)); line-height: 1.5; color: var(--ink-2); }
-.src a { color: var(--indigo-text); }
+.src a { color: var(--indigo-text); display: inline-block; padding: 11px 0; margin: -11px 0; }
 .src-list { margin: 6px 0 0 18px; }
 input.box { font: inherit; font-size:calc(16px*var(--fs)); color: var(--ink); background: transparent; border: 0; }
 .time-in { margin-left: auto; font: inherit; font-size:calc(16px*var(--fs)); color: var(--ink); background: var(--sunken); border: 0; border-radius: 10px; padding: 8px 10px; min-height: 44px; }
@@ -56,7 +56,7 @@ html.demo .view { padding-top: calc(env(safe-area-inset-top, 0px) + 34px); }
   .care { margin-top: 8px; }
   .care .care-row { padding: 5px 0; }
   .care .care-row .v { line-height: 1.38; }
-  .dock .notice, .dock .notice .link { font-size:calc(14px*var(--fs)); line-height: 1.45; }
+  .dock .notice, .dock .notice .link { font-size:calc(15px*var(--fs)); line-height: 1.45; }
   .dock .notice { padding: 10px 12px; }
 }
 /* 재작업: 같은 무리 안내(QA 중4), 독성 없음 상자(QA 하) */
@@ -83,7 +83,7 @@ html.scrolled .nav { box-shadow: 0 1px 0 var(--line); }
 .empty .friend { margin: 0 auto 10px; }
 .toast.cheer { background: var(--surface); color: var(--ink); border-radius: 22px; padding: 8px 8px 8px 12px; gap: 12px; box-shadow: var(--shadow-2), 0 0 0 1px var(--line); }
 .toast.cheer p b { display: block; font-size:calc(16px*var(--fs)); line-height: 1.35; letter-spacing: -.02em; overflow-wrap: anywhere; text-wrap: balance; }
-.toast.cheer p span { display: block; text-wrap: balance; font-size:calc(14px*var(--fs)); line-height: 1.45; color: var(--ink-2); margin-top: 2px; }
+.toast.cheer p span { display: block; text-wrap: balance; font-size:calc(15px*var(--fs)); line-height: 1.45; color: var(--ink-2); margin-top: 2px; }
 .toast.cheer button { color: var(--indigo-text); flex: none; white-space: nowrap; }
 .toast.cheer.on .friend, .all-done .friend { animation: friend-hop .55s .12s ease-out; transform-origin: 50% 95%; }
 .loading .loading-msg .friend { animation: friend-sway 1.2s ease-in-out infinite; transform-origin: 50% 95%; }
@@ -95,7 +95,7 @@ html.scrolled .nav { box-shadow: 0 1px 0 var(--line); }
 .nx:last-child { border-bottom: 0; }
 .nx .arch { width: 36px; height: 48px; border-radius: 10px; }
 .nx .arch.none span { display: none; }
-.nx .n { font-size:calc(16px*var(--fs)); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nx .n { font-size:calc(16px*var(--fs)); font-weight: 700; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; word-break: keep-all; overflow-wrap: anywhere; }
 .nx .d { font-size:calc(15px*var(--fs)); color: var(--ink-2); }
 .nx .ic { color: var(--ink-3); }
 .lastwater { margin: 16px 16px 0; padding: 10px 12px 12px; }
@@ -125,7 +125,7 @@ html.scrolled .nav { box-shadow: 0 1px 0 var(--line); }
 .growth .shot { display: block; width: 100%; text-align: left; }
 .growth .pic { display: block; aspect-ratio: 3 / 4; border-radius: var(--r-m); overflow: hidden; background: var(--sunken); }
 .growth .pic img, .growth .strip img, .tl .dot.pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.growth .cap { display: block; margin-top: 6px; font-size:calc(14px*var(--fs)); color: var(--ink-2); }
+.growth .cap { display: block; margin-top: 6px; font-size:calc(15px*var(--fs)); color: var(--ink-2); }
 .growth .cap b { color: var(--ink); }
 .growth .days { margin-top: 10px; font-weight: 700; color: var(--ink); }
 .growth .strip { display: flex; gap: 8px; margin: 14px -16px 0; padding: 0 16px 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -167,7 +167,7 @@ html.scrolled .nav { box-shadow: 0 1px 0 var(--line); }
 .cp .t span { font-size:calc(15px*var(--fs)); font-weight: 500; color: var(--ink-2); }
 .cp.due .t span { font-weight: 700; color: var(--indigo-text); }
 .cp p { margin-top: 2px; font-size:calc(15px*var(--fs)); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
-.cp .l { font-size:calc(14px*var(--fs)); }
+.cp .l { font-size:calc(15px*var(--fs)); }
 
 /* ---------- 글자 크게 ---------- */
 :root[data-text="large"] { --fs: 1.2; }

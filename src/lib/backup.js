@@ -131,7 +131,8 @@ function cleanPlant(p, catalogIds) {
       must(h && ISO.test(h.at) && isStr(h.topScientificName, 1, 120) && typeof h.score === 'number' && h.score >= 0 && h.score <= 1, 'hist');
       return { at: h.at, topScientificName: h.topScientificName, score: h.score, engineVersion: optStr(h.engineVersion, 40) ?? '' };
     }),
-    createdAt: p.createdAt, updatedAt: p.updatedAt, archived: p.archived,
+    // 앞날로 적힌 수정 시각은 지금으로 당김(합치기에서 늘 이기는 것을 막음)
+    createdAt: p.createdAt, updatedAt: Date.parse(p.updatedAt) > Date.now() + 86400000 ? new Date().toISOString() : p.updatedAt, archived: p.archived,
   };
 }
 function cleanRecord(r) {

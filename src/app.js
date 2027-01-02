@@ -148,7 +148,7 @@ const kindLine = (p) => {
   const e = entryOf(p);
   const name = p.varietyKo || (e ? e.nameKo : p.nameStatus === 'not_in_catalog' ? (p.koName || p.scientificName) : T.U03t);
   if (name === p.nickname) return p.location || ''; // 애칭이 국명과 같으면 겹쳐 쓰지 않음
-  return p.location ? `${name} — ${p.location}` : name;
+  return p.location ? `${name} · ${p.location}` : name;
 };
 function lensBody() {
   return html`<div class="body">
@@ -492,7 +492,7 @@ function dockFind() {
   }
   const rem = st.settings.lastRemaining;
   return html`<div class="${f.loading ? 'loading' : ''}">
-    <div class="notice"><b>${T.F05b}</b> ${T.F05} <button class="link" data-act="go" data-arg="#/settings?about">자세히</button></div>
+    <div class="notice"><b>${T.F05b}</b> ${T.F05s} <button class="link" data-act="go" data-arg="#/settings?about">자세히</button></div>
     <button class="btn btn-primary btn-block id-btn" data-act="identify">${icon('i-search')}${T.F06}</button>
     <div class="loading-msg" role="status">${friend('find', 46)}${T.F07}</div>
     ${Number.isInteger(rem) && rem < 50 && !mock ? html`<p class="remain">${T.E05(rem)}</p>` : ''}</div>`;
@@ -598,7 +598,7 @@ V.result = () => {
 V.add = () => html`
   ${nav('내 식물', '', '', T.G02t)}
   <div class="pad" style="padding-top:8px"><h1 class="h-display" style="font-size:calc(28px*var(--fs))">${T.G02t}</h1><p class="muted" style="margin-top:6px;font-size:calc(16px*var(--fs));line-height:1.5">${T.G02}</p></div>
-  <button class="card opt main" data-act="find-start"><span class="oi">${icon('i-camera')}</span><span><span class="t" style="display:block">사진으로 이름 찾기</span><span class="s" style="display:block">사진을 고르면 이름 후보를 보여 드려요</span></span>${icon('i-next')}</button>
+  <button class="card opt main" data-act="find-start"><span class="oi">${icon('i-camera')}</span><span><span class="t" style="display:block">${T.F01t}</span><span class="s" style="display:block">${T.F01s}</span></span>${icon('i-next')}</button>
   <button class="card opt" data-act="bulk-start"><span class="oi">${icon('i-plants')}</span><span><span class="t" style="display:block">${T.BK.opt}</span><span class="s" style="display:block">${T.BK.optS}</span></span>${icon('i-next')}</button>
   <button class="card opt" data-act="go" data-arg="#/catalog"><span class="oi">${icon('i-book')}</span><span><span class="t" style="display:block">도감에서 고르기</span><span class="s" style="display:block">이름을 알면 검색해서 바로 등록해요</span></span>${icon('i-next')}</button>
   <button class="card opt" data-act="register-unknown"><span class="oi">${icon('i-leaf')}</span><span><span class="t" style="display:block">${T.U01t}</span><span class="s" style="display:block">${T.U01s}</span></span>${icon('i-next')}</button>
@@ -638,7 +638,7 @@ V.catalog = () => html`
   <label class="search">${icon('i-search')}<input type="search" id="catSearch" value="${st.catQ}" placeholder="${T.G03}" aria-label="도감 검색" autocomplete="off"></label>
   <div class="filters" role="tablist">${FILTERS.map(([k, label]) => html`<button role="tab" aria-selected="${st.catF === k}" class="${st.catF === k ? 'on' : ''}" data-act="filter" data-arg="${k}">${label}</button>`)}</div>
   <div class="cat-list" id="catList">${catalogItems()}</div>
-  <p class="src">관리 정보 출처: 농촌진흥청 농사로 외. 항목마다 출처·확인일을 적었어요.</p>`;
+  <p class="src">관리 정보 출처: 농촌진흥청 농사로, 영국 왕립원예협회(RHS) 등. 항목마다 출처·확인일을 적었어요.</p>`;
 
 V.dex = (id) => {
   const e = id ? CAT_BY_ID.get(id) : null;
@@ -718,7 +718,7 @@ V.settings = () => {
   <p class="set-label">출처·정보</p>
   <div class="card set-group">
     <div class="set-row"><div><div class="k">${T.BS07}</div><div class="s">${T.BS07s}</div></div></div>
-    <div class="set-row"><div><div class="k">도감 출처 (${catalogData.catalogVersion} 판)</div>${catalogData.sourcesIndex.map((src) => html`<div class="s">${src.title} — ${src.publisher}</div>`)}</div></div>
+    <div class="set-row"><div><div class="k">도감 출처 (${catalogData.catalogVersion} 판)</div>${catalogData.sourcesIndex.map((src) => html`<div class="s">${src.title} · ${src.publisher}</div>`)}<div class="s" style="margin-top:6px">반려동물 독성 ‘없음’은 미국 동물학대방지협회(ASPCA) 자료로 확인한 종에만 적고, ‘있음’은 대학·기관 자료만 있어도 적어요.</div></div></div>
     <div class="set-row"><div><div class="k">글꼴</div><div class="s">원티드 산스(Wanted Sans) — SIL 오픈 폰트 라이선스 1.1${st.preview ? '' : html` (<a href="./fonts/LICENSE-WantedSans-OFL.txt">라이선스 원문</a>)`}</div></div></div>
     <div class="set-row"><div><div class="k">이 앱이 밖으로 보내는 것</div><div class="s">[이름 찾기]를 누를 때 고른 사진만 Pl@ntNet으로 보내요. 그 밖의 기록·사진은 이 기기 밖으로 나가지 않아요. 품종 [사진 보기]와 출처 링크는 누를 때만 바깥 사이트(네이버 검색, 자료 원문)를 열어요. 광고·분석 도구는 쓰지 않아요.</div></div></div>
     <div class="set-row"><div><div class="k">앱 버전</div><div class="s">${APP_VERSION}</div></div></div>
@@ -2030,6 +2030,14 @@ export async function start({ preview = false } = {}) {
   addEventListener('scroll', markScrolled, { passive: true });
   addEventListener('resize', syncDockPadding);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+  // 켜 둔 채 자정을 넘기면 오늘 화면을 새 날짜로 다시 그림(창이 열려 있거나 글을 적는 중이면 다음 확인 때)
+  let shownDay = today();
+  setInterval(() => {
+    if (today() === shownDay || document.hidden) return;
+    if ($('#scrim')?.classList.contains('on') || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) return;
+    shownDay = today();
+    render();
+  }, 60000);
   // 저장소 열기·읽기가 실패해도 복구 화면(백업·설정)으로(보안 S2)
   try {
     st.db = await openDb();

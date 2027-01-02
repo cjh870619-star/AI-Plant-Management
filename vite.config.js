@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { readdirSync, statSync } from 'node:fs';
+import { readdirSync, statSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { createHash } from 'node:crypto';
 
@@ -16,7 +16,11 @@ function serviceWorker() {
     generateBundle(_, bundle) {
       const publicFiles = listFiles('public').map((p) => relative('public', p).split('\\').join('/'));
       const files = ['./', ...Object.keys(bundle), ...publicFiles].filter((f) => !f.endsWith('.map') && !/^fonts\/LICENSE/.test(f));
-      const version = createHash('sha256').update(files.join('|') + Object.values(bundle).map((b) => b.code || b.source?.length || '').join('|')).digest('hex').slice(0, 12);
+      // 캐시 이름은 묶음 파일과 public 파일의 내용으로 정함(아이콘·글꼴만 바뀌어도 새 캐시가 되게)
+      const h = createHash('sha256').update(files.join('|'));
+      for (const b of Object.values(bundle)) h.update(b.code ?? b.source ?? '');
+      for (const p of listFiles('public')) h.update(readFileSync(p));
+      const version = h.digest('hex').slice(0, 12);
       const code = `// 식물 노트 서비스워커 — 빌드 때 자동 생성(vite.config.js)
 const CACHE = 'plant-note-${version}';
 const ASSETS = ${JSON.stringify(files.map((f) => (f === './' ? f : `./${f}`)))};
