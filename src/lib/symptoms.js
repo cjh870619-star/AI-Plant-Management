@@ -12,7 +12,7 @@ const RECENT = 30; // 최근으로 보는 날수 [가정]
 const LATE = 3; // 확인할 날이 이만큼 지났으면 '물이 늦었다'고 봄 [가정]
 
 export const CAUSES = {
-  overwater: { t: '물이 많았을 때', check: '흙 속까지 손가락을 넣어 보세요. 며칠째 축축하거나 냄새가 나면 과습이에요.', act: '흙이 마를 때까지 물을 멈추고, 받침에 고인 물은 버려요. 줄기 밑이 무르면 화분에서 꺼내 썩은 뿌리를 잘라 내요.' },
+  overwater: { t: '물이 많았을 때', check: '흙 속까지 손가락을 넣어 보세요. 며칠째 축축하거나 냄새가 나면 과습일 수 있어요.', act: '흙이 마를 때까지 물을 멈추고, 받침에 고인 물은 버려요. 줄기 밑이 무르면 화분에서 꺼내 썩은 뿌리를 잘라 내요.' },
   underwater: { t: '물이 모자랐을 때', check: '화분이 가볍고 흙이 속까지 말라 있는지 보세요.', act: '화분 밑으로 물이 나올 만큼 흠뻑 한 번 줘요. 조금씩 자주 주는 것은 피해요.' },
   lowlight: { t: '빛이 모자랄 때', check: '한낮에 그 자리에서 책을 읽기 어두우면 식물에게도 어두워요.', act: '창가 쪽으로 며칠에 걸쳐 조금씩 옮겨요.' },
   stronglight: { t: '햇빛이 셀 때', check: '창 쪽 잎에만 바랜 자국이나 마른 자국이 있는지 보세요.', act: '얇은 커튼을 치거나 창에서 조금 떼어 놓아요.' },
@@ -24,18 +24,18 @@ export const CAUSES = {
   moved: { t: '자리나 화분이 바뀌었을 때', check: '최근에 들여왔거나, 자리를 옮겼거나, 분갈이를 했는지 떠올려 보세요.', act: '자리를 다시 바꾸지 말고 지켜봐요. 새잎이 괜찮으면 적응하는 중이에요.' },
   bugs: { t: '벌레가 생겼을 때', check: '잎 뒷면과 줄기 사이를 밝은 곳에서 보세요. 작은 점, 솜 같은 덩어리, 거미줄, 끈적임이 단서예요.', act: '다른 식물과 떼어 놓고, 젖은 천으로 잎 앞뒤를 닦거나 물로 씻어 내요. 솜 같은 벌레는 알코올 묻힌 면봉으로 떼어 내요.' },
   gnats: { t: '작은 날파리가 날 때', check: '흙 위를 맴도는 작은 날파리인지 보세요. 축축한 흙을 좋아해요.', act: '겉흙이 충분히 마른 뒤에 물을 줘요. 노란 끈끈이로 어른벌레를 줄일 수 있어요. 식물이 크게 상하는 일은 드물어요.' },
-  disease: { t: '균이 번질 때', check: '반점이 날마다 커지거나 옆 잎으로 번지는지 보세요. 집 안에서는 드문 편이에요.', act: '번진 잎을 잘라 버리고, 잎에 물이 닿지 않게 흙에만 줘요.' },
+  disease: { t: '병일 수 있을 때', check: '반점이 날마다 커지거나 옆 잎으로 번지는지 보세요. 집 안에서는 드문 편이에요.', act: '번진 잎을 잘라 버리고, 잎에 물이 닿지 않게 흙에만 줘요.' },
 };
 
 export const SYMPTOMS = [
-  { id: 'yellow', t: '잎이 노래져요', causes: ['overwater', 'lowlight', 'hungry', 'underwater', 'bugs', 'potbound'] },
-  { id: 'tips', t: '잎 끝이나 가장자리가 갈색이에요', causes: ['underwater', 'overwater', 'dryair', 'salts', 'stronglight'] },
-  { id: 'wilt', t: '축 처졌어요', causes: ['underwater', 'overwater', 'stronglight', 'potbound'] },
-  { id: 'drop', t: '잎이 떨어져요', causes: ['overwater', 'moved', 'cold', 'lowlight', 'underwater', 'bugs'] },
-  { id: 'spots', t: '잎에 반점이 생겼어요', causes: ['stronglight', 'cold', 'overwater', 'disease', 'bugs'] },
-  { id: 'leggy', t: '줄기만 길게 자라요', causes: ['lowlight'] },
-  { id: 'soft', t: '줄기 밑이 물렁해요', causes: ['overwater'] },
-  { id: 'bugs', t: '벌레가 있거나 잎이 끈적여요', causes: ['bugs', 'gnats'] },
+  { id: 'yellow', t: '노래지는 잎', causes: ['overwater', 'lowlight', 'hungry', 'underwater', 'bugs', 'potbound'] },
+  { id: 'tips', t: '갈색이 된 잎 끝·가장자리', causes: ['underwater', 'overwater', 'dryair', 'salts', 'stronglight'] },
+  { id: 'wilt', t: '축 처진 잎', causes: ['underwater', 'overwater', 'stronglight', 'potbound'] },
+  { id: 'drop', t: '떨어지는 잎', causes: ['overwater', 'moved', 'cold', 'lowlight', 'underwater', 'bugs'] },
+  { id: 'spots', t: '잎에 생긴 반점', causes: ['stronglight', 'cold', 'overwater', 'disease', 'bugs'] },
+  { id: 'leggy', t: '길게만 자라는 줄기', causes: ['lowlight'] },
+  { id: 'soft', t: '물렁한 줄기 밑', causes: ['overwater'] },
+  { id: 'bugs', t: '벌레나 끈적이는 잎', causes: ['bugs', 'gnats'] },
 ];
 export const symptomOf = (id) => SYMPTOMS.find((s) => s.id === id) || null;
 
@@ -56,7 +56,8 @@ export function cluesFor({ plant, records, entry, today }) {
   else if (gap !== null && entry && gap < w.interval && w.source === 'catalog') out.overwater = { text: `최근 평균 ${gap}일마다 물을 줬어요. 도감 기준은 ${w.interval}일이에요.`, strong: true };
   if (late >= LATE) out.underwater = { text: `마지막으로 물 준 지 ${diffDays(today, w.base)}일 됐어요.`, strong: true };
   const fed = recent('fertilizer');
-  if (fed.length) out.salts = { text: `최근 ${RECENT}일 동안 비료를 ${fed.length}번 줬어요.`, strong: true };
+  // 한 번 준 것은 보통의 비료 주기라 단서로 보지 않음
+  if (fed.length >= 2) out.salts = { text: `최근 ${RECENT}일 동안 비료를 ${fed.length}번 줬어요.`, strong: true };
   const repot = recent('repot').at(-1);
   if (repot) out.moved = { text: `분갈이한 지 ${diffDays(today, repot)}일 됐어요.`, strong: true };
   if (!entry) return out;

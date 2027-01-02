@@ -30,8 +30,24 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+  # 화면 시험: 키 없이 따로 빌드해서 돌린다(실제 이름 찾기 호출 없음). 실패하면 배포하지 않는다
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --workers=2 --fully-parallel --trace off
   deploy:
-    needs: build
+    needs: [build, e2e]
     runs-on: ubuntu-latest
     permissions:
       pages: write

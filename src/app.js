@@ -9,7 +9,7 @@ import { buildCandidates, catalogFor, matchName, norm, speciesKey } from './lib/
 import { identify, MAX_PHOTOS, ORGANS } from './lib/plantnet.js';
 import { processPhoto, PhotoError } from './lib/photo.js';
 import { BULK_MAX, CHECK, WAIT, isPending, runBulk, groupItems, targetOf, entryTarget, nicknames } from './lib/bulk.js';
-import { exportBackup, serializeBackup, parseBackup, importBackup, backupFileName, reencodeBackupPhotos, MAX_FILE_CHARS } from './lib/backup.js';
+import { exportBackupFiles, parseBackup, combineParsed, importBackup, backupFileName, reencodeBackupPhotos, MAX_FILE_CHARS } from './lib/backup.js';
 import { buildIcs } from './lib/ics.js';
 import { html, raw, icon } from './ui/html.js';
 import { buildKoIndex, lookupKo, searchKo } from './lib/konames.js';
@@ -148,7 +148,7 @@ const kindLine = (p) => {
   const e = entryOf(p);
   const name = p.varietyKo || (e ? e.nameKo : p.nameStatus === 'not_in_catalog' ? (p.koName || p.scientificName) : T.U03t);
   if (name === p.nickname) return p.location || ''; // 애칭이 국명과 같으면 겹쳐 쓰지 않음
-  return p.location ? `${name} — ${p.location}` : name;
+  return p.location ? `${name} · ${p.location}` : name;
 };
 function lensBody() {
   return html`<div class="body">
@@ -283,7 +283,7 @@ V.today = () => {
   const s = st.settings;
   const never = !s.lastBackupAt && plants.length >= BACKUP_FROM;
   const band = never || (s.lastBackupAt && Date.now() - Date.parse(s.lastBackupAt) > 30 * 86400000 && (s.lastChangeAt || '') > s.lastBackupAt)
-    ? html`<div class="band" role="note">${icon('i-info')}<div><p><b>${never ? T.B01newB : T.B01b}</b> ${never ? T.B01new : T.B01}</p><button class="btn btn-primary" data-act="go" data-arg="#/settings">${T.B01btn}</button></div></div>` : '';
+    ? html`<div class="band" role="note">${icon('i-info')}<div><p><b>${never ? T.B01newB : T.B01b}</b> ${never ? T.B01new : T.B01}</p><button class="btn btn-line" data-act="go" data-arg="#/settings">${T.B01btn}</button></div></div>` : '';
   // 식물이 있으면 돌볼 식물이 먼저, 이름 찾기는 그 아래 한 줄로(하단 탭에도 있음). 처음 쓰는 사람에게는 맨 위에 크게
   const finder = html`<button class="finder ${plants.length ? 'slim' : ''}" data-act="find-start">
     <span><span class="t">${T.F01t}</span><span class="s" style="display:block">${T.F01s}</span></span>
@@ -371,7 +371,7 @@ const sourceLine = (e) => {
 
 V.plant = (id) => {
   const p = id ? st.plants.find((x) => x.id === id) : null;
-  if (!p) return html`${nav('뒤로')}<div class="empty"><div class="h-display">식물을 찾을 수 없어요</div></div>`;
+  if (!p) return html`${nav('뒤로')}<div class="empty"><div class="h-display">찾을 수 없는 식물</div><p>지웠거나 다른 기기에서 등록한 식물일 수 있어요.</p><button class="btn btn-soft" data-act="go" data-arg="#/plants">내 식물 보기</button></div>`;
   const e = entryOf(p);
   const now = e ? null : catalogFor(p, CAT);
   const w = waterOf(p);
@@ -406,7 +406,7 @@ V.plant = (id) => {
   </div>`}
   ${e ? html`<div class="card care" aria-label="관리법 요약" data-testid="care-summary">${careRows(e, season)}</div>${w.base && w.isDue ? html`<button class="btn btn-soft wet-row" data-act="wet" data-arg="${p.id}">아직 젖어 있어요</button>` : ''}`
     : p.nameStatus === 'unknown' ? html`<div class="unknown-banner"><div class="t">${T.U03t}</div><p>${T.U03}</p>
-      <div class="acts"><button class="btn btn-primary" data-act="find-for" data-arg="${p.id}">${icon('i-camera')}${T.U03btn}</button></div>
+      <div class="acts"><button class="btn btn-soft" data-act="find-for" data-arg="${p.id}">${icon('i-camera')}${T.U03btn}</button></div>
       ${lensClosed('margin:12px 0 0')}</div>`
       : now ? html`<div class="unknown-banner" data-testid="now-in-catalog"><div class="t">${T.K08}</div><p>${T.K08s(now.nameKo)}</p>
       <div class="acts"><button class="btn btn-primary" data-act="link-catalog" data-arg="${p.id}">${T.K08btn}</button></div></div>`
@@ -436,7 +436,7 @@ V.plant = (id) => {
 /** 증상별 안내: 증상을 고르면 물·비료 기록과 견줘 먼저 볼 것부터 */
 V.check = (id, query) => {
   const p = id ? st.plants.find((x) => x.id === id) : null;
-  if (!p) return html`${nav('뒤로')}<div class="empty"><div class="h-display">식물을 찾을 수 없어요</div></div>`;
+  if (!p) return html`${nav('뒤로')}<div class="empty"><div class="h-display">찾을 수 없는 식물</div><p>지웠거나 다른 기기에서 등록한 식물일 수 있어요.</p><button class="btn btn-soft" data-act="go" data-arg="#/plants">내 식물 보기</button></div>`;
   const d = diagnose(query, { plant: p, records: st.records[p.id], entry: entryOf(p), today: today() });
   const src = html`<div class="src"><p>${T.SY06}</p><ul class="src-list">${SYMPTOM_SOURCES.map((s) => html`<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.short}, ${s.title}</a> (${s.checkedAt})</li>`)}</ul></div>`;
   if (!d) {
@@ -492,7 +492,7 @@ function dockFind() {
   }
   const rem = st.settings.lastRemaining;
   return html`<div class="${f.loading ? 'loading' : ''}">
-    <div class="notice"><b>${T.F05b}</b> ${T.F05} <button class="link" data-act="go" data-arg="#/settings?about">자세히</button></div>
+    <div class="notice"><b>${T.F05b}</b> ${T.F05s} <button class="link" data-act="go" data-arg="#/settings?about">자세히</button></div>
     <button class="btn btn-primary btn-block id-btn" data-act="identify">${icon('i-search')}${T.F06}</button>
     <div class="loading-msg" role="status">${friend('find', 46)}${T.F07}</div>
     ${Number.isInteger(rem) && rem < 50 && !mock ? html`<p class="remain">${T.E05(rem)}</p>` : ''}</div>`;
@@ -577,7 +577,7 @@ V.result = () => {
   if (!out) return html`${head}<div class="empty">${friend('find', 104)}<div class="h-display">${T.F01t}</div><button class="btn btn-primary" style="margin-top:12px" data-act="find-start">${icon('i-camera')}사진 고르기</button></div>`;
   if (!out.ok) {
     const e = T.E[out.kind] || T.E.server;
-    return html`${head}<section class="card err" data-testid="error-${out.kind}"><div class="em">${icon(e.ic)}</div><h1 class="h-display">${e.t}</h1><p>${e.p}</p>
+    return html`${head}<section class="card err" data-testid="error-${out.kind}"><div class="em">${icon(e.ic)}</div><h1 class="h-display">${e.h}</h1><p>${e.t}. ${e.p}</p>
       ${e.tips ? html`<ul>${e.tips.map((t) => html`<li>${icon('i-check')}${t}</li>`)}</ul>` : ''}
       <div class="acts">${e.retry ? html`<button class="btn btn-primary" data-act="identify">${T.retry}</button>` : ''}${e.repick ? html`<button class="btn btn-primary" data-act="find-start">${icon('i-camera')}${T.repick}</button>` : ''}
       ${e.noUnknown ? '' : html`<button class="btn ${e.retry || e.repick ? 'btn-line' : 'btn-primary'}" data-act="register-unknown-photo">${T.regUnknown}</button>`}</div>
@@ -598,7 +598,7 @@ V.result = () => {
 V.add = () => html`
   ${nav('내 식물', '', '', T.G02t)}
   <div class="pad" style="padding-top:8px"><h1 class="h-display" style="font-size:calc(28px*var(--fs))">${T.G02t}</h1><p class="muted" style="margin-top:6px;font-size:calc(16px*var(--fs));line-height:1.5">${T.G02}</p></div>
-  <button class="card opt main" data-act="find-start"><span class="oi">${icon('i-camera')}</span><span><span class="t" style="display:block">사진으로 이름 찾기</span><span class="s" style="display:block">사진을 고르면 이름 후보를 보여 드려요</span></span>${icon('i-next')}</button>
+  <button class="card opt main" data-act="find-start"><span class="oi">${icon('i-camera')}</span><span><span class="t" style="display:block">${T.F01t}</span><span class="s" style="display:block">${T.F01s}</span></span>${icon('i-next')}</button>
   <button class="card opt" data-act="bulk-start"><span class="oi">${icon('i-plants')}</span><span><span class="t" style="display:block">${T.BK.opt}</span><span class="s" style="display:block">${T.BK.optS}</span></span>${icon('i-next')}</button>
   <button class="card opt" data-act="go" data-arg="#/catalog"><span class="oi">${icon('i-book')}</span><span><span class="t" style="display:block">도감에서 고르기</span><span class="s" style="display:block">이름을 알면 검색해서 바로 등록해요</span></span>${icon('i-next')}</button>
   <button class="card opt" data-act="register-unknown"><span class="oi">${icon('i-leaf')}</span><span><span class="t" style="display:block">${T.U01t}</span><span class="s" style="display:block">${T.U01s}</span></span>${icon('i-next')}</button>
@@ -638,7 +638,7 @@ V.catalog = () => html`
   <label class="search">${icon('i-search')}<input type="search" id="catSearch" value="${st.catQ}" placeholder="${T.G03}" aria-label="도감 검색" autocomplete="off"></label>
   <div class="filters" role="tablist">${FILTERS.map(([k, label]) => html`<button role="tab" aria-selected="${st.catF === k}" class="${st.catF === k ? 'on' : ''}" data-act="filter" data-arg="${k}">${label}</button>`)}</div>
   <div class="cat-list" id="catList">${catalogItems()}</div>
-  <p class="src">관리 정보 출처: 농촌진흥청 농사로 외. 항목마다 출처·확인일을 적었어요.</p>`;
+  <p class="src">관리 정보 출처: 농촌진흥청 농사로, 영국 왕립원예협회(RHS) 등. 항목마다 출처·확인일을 적었어요.</p>`;
 
 V.dex = (id) => {
   const e = id ? CAT_BY_ID.get(id) : null;
@@ -718,19 +718,20 @@ V.settings = () => {
   <p class="set-label">출처·정보</p>
   <div class="card set-group">
     <div class="set-row"><div><div class="k">${T.BS07}</div><div class="s">${T.BS07s}</div></div></div>
-    <div class="set-row"><div><div class="k">도감 출처 (${catalogData.catalogVersion} 판)</div>${catalogData.sourcesIndex.map((src) => html`<div class="s">${src.title} — ${src.publisher}</div>`)}</div></div>
+    <div class="set-row"><div><div class="k">도감 출처 (${catalogData.catalogVersion} 판)</div>${catalogData.sourcesIndex.map((src) => html`<div class="s">${src.title} · ${src.publisher}</div>`)}<div class="s" style="margin-top:6px">반려동물 독성 ‘없음’은 미국 동물학대방지협회(ASPCA) 자료로 확인한 종에만 적고, ‘있음’은 대학·기관 자료만 있어도 적어요.</div></div></div>
     <div class="set-row"><div><div class="k">글꼴</div><div class="s">원티드 산스(Wanted Sans) — SIL 오픈 폰트 라이선스 1.1${st.preview ? '' : html` (<a href="./fonts/LICENSE-WantedSans-OFL.txt">라이선스 원문</a>)`}</div></div></div>
-    <div class="set-row"><div><div class="k">이 앱이 밖으로 보내는 것</div><div class="s">[이름 찾기]를 누를 때 고른 사진만 Pl@ntNet으로 보내요. 그 밖의 기록·사진은 이 기기 밖으로 나가지 않아요. 광고·분석 도구는 쓰지 않아요.</div></div></div>
+    <div class="set-row"><div><div class="k">이 앱이 밖으로 보내는 것</div><div class="s">[이름 찾기]를 누를 때 고른 사진만 Pl@ntNet으로 보내요. 그 밖의 기록·사진은 이 기기 밖으로 나가지 않아요. 품종 [사진 보기]와 출처 링크는 누를 때만 바깥 사이트(네이버 검색, 자료 원문)를 열어요. 광고·분석 도구는 쓰지 않아요.</div></div></div>
     <div class="set-row"><div><div class="k">앱 버전</div><div class="s">${APP_VERSION}</div></div></div>
   </div>`;
 };
 
 // ---------------------------------------------------------------- 라우터·렌더
+const safeDecode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 function route() {
   const h = location.hash.replace(/^#/, '') || '/today';
   const [path] = h.split('?');
   const parts = path.split('/').filter(Boolean);
-  return { name: parts[0] || 'today', arg: parts.slice(1).join('/') ? decodeURIComponent(parts.slice(1).join('/')) : null, query: h.split('?')[1] || '' };
+  return { name: parts[0] || 'today', arg: parts.slice(1).join('/') ? safeDecode(parts.slice(1).join('/')) : null, query: h.split('?')[1] || '' };
 }
 const TAB_OF = { today: 'today', plants: 'plants', plant: 'plants', add: 'plants', check: 'plants', settings: 'plants', find: 'find', bulk: 'find', catalog: 'catalog' };
 
@@ -822,10 +823,14 @@ async function refreshUsage() {
 }
 
 /** 화면 이동. 열려 있던 시트의 뒤로 가기 자리를 치운 뒤 옮기고, 새 화면이 그려지면 끝난다 */
+const scrollMem = new Map();
+let movingForward = false;
 async function go(hash, { replace = false } = {}) {
   await popping;
   if (location.hash === hash) { render(); return; }
   st.navDepth += 1;
+  scrollMem.set(location.hash || '#/today', scrollY); // 뒤로 돌아오면 보던 자리로
+  movingForward = true;
   const drawn = new Promise((res) => { addEventListener('hashchange', () => res(), { once: true }); setTimeout(res, 1000); });
   if (replace) location.replace(hash); else location.hash = hash;
   await drawn;
@@ -1334,13 +1339,15 @@ function nextUnknownNumber() {
   }
   return max + 1;
 }
-async function savePhotoFrom(item) {
+const photoFailed = () => { const f = !!st.photoSaveFailed; st.photoSaveFailed = false; return f; };
+async function savePhotoFrom(item, { quiet = false } = {}) {
   const id = uid();
   try {
     await st.db.put('photos', { id, mime: 'image/jpeg', main: await item.main.arrayBuffer(), thumb: await item.thumb.arrayBuffer() });
     return id;
   } catch (e) {
-    if (e?.name === 'QuotaExceededError') toast(T.B11);
+    if (quiet) st.photoSaveFailed = true; // 등록 알림에 덮이지 않게 등록이 끝난 뒤 알림
+    else if (e?.name === 'QuotaExceededError') toast(T.B11);
     return null;
   }
 }
@@ -1361,14 +1368,14 @@ async function register(spec, { withPhoto = true } = {}) {
     const newName = spec.varietyKo || (e ? e.nameKo : spec.koName || spec.scientificName);
     const auto = isAutoNick(target.nickname, [target.varietyKo, entryOf(target)?.nameKo, target.koName]);
     const nickname = auto && newName ? nicknames(newName, 1, st.plants.filter((p) => p.id !== target.id).map((p) => p.nickname))[0] : target.nickname;
-    const photoId = target.photoId || (f.forPlantId === target.id && f.items[0] ? await savePhotoFrom(f.items[0]) : null);
+    const photoId = (target.photoId && st.photoIds.has(target.photoId) ? target.photoId : null) || (f.forPlantId === target.id && f.items[0] ? await savePhotoFrom(f.items[0], { quiet: true }) : null);
     const updated = { ...target, nickname, photoId, catalogId: e?.id || null, scientificName: e?.scientificName || spec.scientificName || null, nameStatus: e ? 'confirmed' : 'not_in_catalog', koName: e ? null : spec.koName || null, varietyKo: spec.varietyKo || null, commonNameRef: spec.commonNameRef || null, idHistory: [...hist, ...(target.idHistory || [])].slice(0, 5) };
     await st.db.savePlant(updated);
     clearFind();
     st.renameTarget = null;
     await loadAll();
     await go(`#/plant/${updated.id}`, { replace: true });
-    toast(T.U06);
+    toast(photoFailed() ? T.B11reg : T.U06);
     const o = updated.water?.override;
     if (e && o && e.id !== target.catalogId) {
       const season = seasonOf(today());
@@ -1382,7 +1389,7 @@ async function register(spec, { withPhoto = true } = {}) {
     }
     return;
   }
-  const photoId = withPhoto && f.items[0] ? await savePhotoFrom(f.items[0]) : null;
+  const photoId = withPhoto && f.items[0] ? await savePhotoFrom(f.items[0], { quiet: true }) : null;
   const nickname = (spec.varietyKo ? spec.varietyKo : e ? e.nameKo : spec.nameStatus === 'unknown' ? T.U02(nextUnknownNumber()) : spec.koName || spec.scientificName || T.U02(nextUnknownNumber())).slice(0, 30);
   const plant = {
     id: uid(), nickname, nameStatus: spec.nameStatus, catalogId: e?.id || null,
@@ -1396,7 +1403,7 @@ async function register(spec, { withPhoto = true } = {}) {
   if (withPhoto) clearFind();
   await loadAll();
   await go(`#/plant/${plant.id}`, { replace: route().name === 'find' });
-  toast(T.F09(eul(nickname)));
+  toast(photoFailed() ? T.B11reg : T.F09(eul(nickname)));
   if (activePlants().length >= BACKUP_FROM && !st.settings.lastBackupAt && !st.settings.backupPromptShown) {
     await setSetting('backupPromptShown', true);
     confirmDialog(T.B02(activePlants().length), '', T.B02yes, T.B02no, () => go('#/settings'));
@@ -1464,6 +1471,8 @@ async function lastWatered(id, daysAgo) {
 async function waterAll(list = dueList().map((x) => x.plant)) {
   const done = [];
   for (const plant of list) {
+    // 방금 누른 '물 줬어요'가 아직 화면에 반영되기 전일 수 있어 저장된 기록으로 확인
+    if ((await st.db.recordsFor(plant.id)).some((r) => r.type === 'water' && r.date === today())) continue;
     const act = applyWatered(plant, today(), uid);
     await st.db.addRecord(act.record, act.plant);
     done.push({ act, before: plant });
@@ -1503,44 +1512,58 @@ function download(blob, name) {
 }
 async function doExport() {
   const startedAt = new Date().toISOString();
-  let blob;
+  let blobs;
   try {
-    const b = await exportBackup(st.db, { includePhotos: st.settings.backupPhotos !== false, appVersion: APP_VERSION, catalogVersion: catalogData.catalogVersion });
-    blob = new Blob([serializeBackup(b)], { type: 'application/json' });
+    const texts = await exportBackupFiles(st.db, { includePhotos: st.settings.backupPhotos !== false, appVersion: APP_VERSION, catalogVersion: catalogData.catalogVersion });
+    blobs = texts.map((t) => new Blob([t], { type: 'application/json' }));
   } catch (e) { // 메모리가 모자라 파일을 만들지 못함: 백업한 날을 적지 않음
     console.error(e);
     openDialog(html`<h2>${T.B12}</h2><p>${T.B12s}</p><div class="acts"><button class="btn btn-primary" data-act="close-overlay">확인</button></div>`);
     return;
   }
-  const name = backupFileName();
-  if (blob.size >= MAX_FILE_CHARS) { // 다시 불러올 수 없는 크기의 파일은 만들지 않음
-    openDialog(html`<h2>사진이 많아 한 파일에 담을 수 없어요</h2><p>‘${T.B04t}’를 끄고 다시 만들어 주세요. 식물과 기록은 모두 담겨요.</p><div class="acts"><button class="btn btn-primary" data-act="close-overlay">확인</button></div>`);
+  const base = backupFileName();
+  // 사진이 많으면 여러 파일(…-1of3.json)로 나뉨. 불러올 때 모두 함께 고르면 됨
+  const names = blobs.map((_, i) => (blobs.length > 1 ? base.replace(/\.json$/, `-${i + 1}of${blobs.length}.json`) : base));
+  if (blobs.some((x) => x.size >= MAX_FILE_CHARS)) { // 다시 불러올 수 없는 크기의 파일은 만들지 않음
+    openDialog(html`<h2>한 파일에 담기엔 많은 사진</h2><p>‘${T.B04t}’를 끄고 다시 만들어 주세요. 식물과 기록은 모두 담겨요.</p><div class="acts"><button class="btn btn-primary" data-act="close-overlay">확인</button></div>`);
     return;
   }
-  const file = typeof File === 'function' ? new File([blob], name, { type: 'application/json' }) : null;
+  const files = typeof File === 'function' ? blobs.map((x, i) => new File([x], names[i], { type: 'application/json' })) : null;
   let shared = false;
   let canceled = false;
-  if (file && navigator.canShare?.({ files: [file] }) && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
-    try { await navigator.share({ files: [file] }); shared = true; } catch (e) { canceled = e?.name === 'AbortError'; }
+  let failed = false;
+  if (files && navigator.canShare?.({ files }) && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    // 공유 화면이 취소가 아닌 까닭으로 열리지 못하면(준비가 오래 걸린 경우 등) 저장됐다고 적지 않고 다시 누르게 함
+    try { await navigator.share({ files }); shared = true; } catch (e) { canceled = e?.name === 'AbortError'; failed = !canceled; }
   }
-  if (!canceled) { // 저장하지 않고 닫았으면 백업한 날을 적지 않음
-    if (!shared) download(blob, name);
+  if (!canceled && !failed) { // 저장하지 않고 닫았으면 백업한 날을 적지 않음
+    if (!shared) for (const [i, x] of blobs.entries()) { download(x, names[i]); if (i < blobs.length - 1) await new Promise((r) => setTimeout(r, 400)); }
     await st.db.setSetting('lastBackupAt', startedAt);
   }
   await loadAll();
   render();
-  toast(canceled ? '백업 파일을 저장하지 않고 닫았어요' : T.B05);
+  toast(canceled ? '백업 파일을 저장하지 않고 닫았어요' : failed ? T.B05fail : blobs.length > 1 ? T.B05n(blobs.length) : shared ? T.B05 : T.B05dl);
 }
-async function onImportFile(file) {
-  if (!file) return;
-  if (file.size > 200 * 1024 * 1024) { toast(T.B09); return; }
-  const parsed = parseBackup(await file.text(), { catalogIds: CAT_IDS });
+async function onImportFile(files) {
+  files = [...(files || [])].slice(0, 50);
+  if (!files.length) return;
+  if (files.some((f) => f.size > 200 * 1024 * 1024)) { toast(T.B09); return; }
+  const list = [];
+  let parsed = null;
+  for (const file of files) { // 나눠 담긴 백업은 파일을 하나씩 읽어 합침
+    let text;
+    try { text = await file.text(); } catch (e) { console.error(e); toast(T.B09); return; }
+    parsed = parseBackup(text, { catalogIds: CAT_IDS });
+    if (!parsed.ok) break;
+    list.push(parsed);
+  }
+  if (parsed.ok) parsed = combineParsed(list);
   if (!parsed.ok) {
     openDialog(html`<h2>${parsed.error === 'newer' ? T.B10 : T.B09}</h2><div class="acts"><button class="btn btn-primary" data-act="close-overlay">확인</button></div>`);
     return;
   }
   st.dialog = { parsed };
-  openDialog(html`<h2>${T.B06t}</h2><p>${T.B06(parsed.counts)}</p><div class="acts col"><button class="btn btn-primary" data-act="import-merge">${T.B06merge}</button><button class="btn btn-line" data-act="import-replace">${T.B06replace}</button><button class="btn btn-line" data-act="close-overlay">취소</button></div>`);
+  openDialog(html`<h2>${T.B06t}</h2><p>${T.B06(parsed.counts)}</p>${parsed.missing ? html`<p class="warn">${T.B06miss(parsed.missing)}</p>` : ''}<div class="acts col"><button class="btn btn-primary" data-act="import-merge">${T.B06merge}</button><button class="btn btn-line" data-act="import-replace">${T.B06replace}</button><button class="btn btn-line" data-act="close-overlay">취소</button></div>`);
 }
 /** 자동 이름에 '무리'가 붙던 때(0.5.0 이전)의 백업인지 */
 const olderThan05 = (v) => { const [a, b] = String(v).split('.').map(Number); return !(a > 0 || b >= 5); };
@@ -1903,7 +1926,7 @@ const A = {
 };
 // 저장·등록 단추: 처리가 끝나기 전에 또 눌러도 한 번만. 누른 직후 같은 자리에 올라온 다른 단추(다음 식물 등)도 잠깐 받지 않음
 const ONCE = new Set(['water', 'wet', 'water-all', 'last-water', 'care-done', 'care-skip', 'take-suggest', 'keep-cycle', 'save-record', 'save-edit', 'save-cycle', 'reset-cycle',
-  'reg-cand', 'reg-sci', 'reg-catalog', 'reg-name', 'reg-free', 'reg-variety', 'choose-catalog', 'link-catalog', 'register-unknown', 'register-unknown-photo', 'pick-name', 'import-merge']);
+  'reg-cand', 'reg-sci', 'reg-catalog', 'reg-name', 'reg-free', 'reg-variety', 'choose-catalog', 'link-catalog', 'register-unknown', 'register-unknown-photo', 'pick-name', 'import-merge', 'export', 'ics']);
 const TAP_MS = 400; // 두 번 누르기는 보통 0.3초 안
 const TAP_PX = 30;
 const running = new Set();
@@ -1937,7 +1960,7 @@ const SHELL = html`
   <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
   <div class="dialog" id="dialog" role="alertdialog" aria-modal="true"></div>
   <input type="file" id="picker" accept="image/*" multiple hidden>
-  <input type="file" id="importInput" accept=".json,application/json" hidden>`;
+  <input type="file" id="importInput" accept=".json,application/json" multiple hidden>`;
 
 /** 새 버전이 받아졌을 때 바로 다시 열어도 되는지(입력·등록하던 것이 없을 때만) */
 export function canReload() {
@@ -1966,7 +1989,7 @@ export async function start({ preview = false } = {}) {
     new Promise((res) => { res(fn(arg, el, ev)); }).catch((e) => { console.error(e); toast('잠시 후 다시 시도해 주세요'); }).finally(() => running.delete(key));
   });
   picker().addEventListener('change', (e) => onPicked([...e.target.files]));
-  $('#importInput').addEventListener('change', (e) => onImportFile(e.target.files[0]));
+  $('#importInput').addEventListener('change', (e) => onImportFile(e.target.files));
   document.addEventListener('input', (e) => {
     if (e.target.id === 'catSearch') { st.catQ = e.target.value.slice(0, 40); $('#catList').innerHTML = String(catalogItems()); }
   });
@@ -1987,13 +2010,16 @@ export async function start({ preview = false } = {}) {
   document.addEventListener('contextmenu', (e) => { const card = e.target.closest('.cand'); if (card) { e.preventDefault(); card.classList.add('show-pct'); } });
 
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); st.installPrompt = e; if (st.db && route().name === 'today' && !$('#scrim').classList.contains('on')) renderKeep(); });
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   addEventListener('popstate', onPopState);
   addEventListener('hashchange', () => { 
     hideOverlays();
     st.allRecs = null;
     if (route().name !== 'catalog') { st.renameTarget = null; st.carryPhoto = false; } // 도감을 벗어나면 이름 정하기를 그만둔 것
     render();
-    scrollTo(0, 0);
+    // 앞으로 갈 때는 맨 위, 뒤로(화면의 뒤로 단추·휴대폰 뒤로 가기) 돌아올 때는 보던 자리
+    scrollTo(0, movingForward ? 0 : scrollMem.get(location.hash || '#/today') || 0);
+    movingForward = false;
     const r = route();
     if (st.leftFlow === r.name) { // 등록을 마치고 뒤로 왔는데 남은 것이 없는 화면이면 그 앞 화면으로
       const empty = r.name === 'find' ? !st.find.items.length && !st.find.outcome : !st.bulk;
@@ -2004,6 +2030,14 @@ export async function start({ preview = false } = {}) {
   addEventListener('scroll', markScrolled, { passive: true });
   addEventListener('resize', syncDockPadding);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+  // 켜 둔 채 자정을 넘기면 오늘 화면을 새 날짜로 다시 그림(창이 열려 있거나 글을 적는 중이면 다음 확인 때)
+  let shownDay = today();
+  setInterval(() => {
+    if (today() === shownDay || document.hidden) return;
+    if ($('#scrim')?.classList.contains('on') || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) return;
+    shownDay = today();
+    render();
+  }, 60000);
   // 저장소 열기·읽기가 실패해도 복구 화면(백업·설정)으로(보안 S2)
   try {
     st.db = await openDb();

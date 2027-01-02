@@ -52,8 +52,9 @@ test('백업 파일을 만들지 못하면 알리고, 백업한 날로 적지 �
   await page.goto(APP + '#/settings');
   await page.evaluate(() => { const o = JSON.stringify; window.__o = o; JSON.stringify = (v, ...a) => { if (v?.format) throw new RangeError('Invalid string length'); return o(v, ...a); }; });
   await page.locator('[data-act=export]').click();
-  await expect(page.locator('#dialog')).toContainText('백업 파일을 만들지 못했어요');
+  await expect(page.locator('#dialog')).toContainText('백업 파일 만들기 실패');
   expect((await readStore(page, 'settings')).some((s) => s.key === 'lastBackupAt')).toBe(false);
+  await page.waitForTimeout(500); // 누른 직후 같은 자리에 올라온 단추는 0.4초 동안 받지 않음(두 번 누르기 방지)
   await page.locator('#dialog [data-act=close-overlay]').click();
   await expect(page.getByTestId('last-backup')).toHaveText('아직 없어요');
   await page.evaluate(() => { JSON.stringify = window.__o; });

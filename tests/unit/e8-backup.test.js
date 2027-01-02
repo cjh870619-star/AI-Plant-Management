@@ -2,7 +2,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { IDBFactory } from 'fake-indexeddb';
 import { openDb } from '../../src/lib/db.js';
-import { exportBackup, serializeBackup, parseBackup, importBackup, backupFileName, bufToDataUrl, dataUrlToBuf } from '../../src/lib/backup.js';
+import { exportBackup, serializeBackup, parseBackup, importBackup, backupFileName, exportBackupFiles, combineParsed, bufToDataUrl, dataUrlToBuf } from '../../src/lib/backup.js';
 
 let db, t;
 const now = () => new Date(t);
@@ -72,11 +72,59 @@ describe('E8 백업 파일', () => {
   });
   it('합치기: 두 쪽에 다 있는 기록은 백업에만 있는 메모·사진을 채우고, 이 기기에서 적은 것은 지킴', async () => {
     const r = (id, over) => ({ id, plantId: 'p', type: 'note', date: '2026-12-01', note: '', createdAt: '2026-12-01T00:00:00.000Z', ...over });
+    await db.put('plants', { id: 'p', nickname: '가', updatedAt: '2026-12-01T00:00:00.000Z' });
+    await db.put('photos', { id: 'mine', mime: 'image/jpeg', main: new ArrayBuffer(4), thumb: new ArrayBuffer(4) });
     for (const x of [r('a', { note: '첫째' }), r('b', { note: '여기서 고침' }), r('c', { photoId: 'mine' })]) await db.put('records', x);
     const ph = (id) => ({ id, mime: 'image/jpeg', main: new ArrayBuffer(4), thumb: new ArrayBuffer(4) });
     await importBackup(db, { plants: [], photos: [ph('p1'), ph('p2')], records: [r('a', { note: '첫째\n둘째', photoId: 'p1' }), r('b', { note: '옛 메모' }), r('c', { photoId: 'p2' })] }, 'merge');
     const got = Object.fromEntries((await db.getAll('records')).map((x) => [x.id, [x.note, x.photoId || null]]));
     expect(got).toMatchObject({ a: ['첫째\n둘째', 'p1'], b: ['여기서 고침', null], c: ['', 'mine'] });
+  });
+  it('바꾸기: 사진 없이 만든 백업이어도 이 기기에 있는 같은 사진은 지우지 않고, 쓰이지 않는 사진만 지움', async () => {
+    await seed();
+    const b = JSON.parse(serializeBackup(await exportBackup(db, { includePhotos: false, now })));
+    await db.put('photos', { id: 'extra', mime: 'image/jpeg', main: new ArrayBuffer(4), thumb: new ArrayBuffer(4) });
+    await importBackup(db, b, 'replace');
+    expect((await db.keys('photos')).sort()).toEqual(['ph0', 'ph1', 'ph2', 'ph3', 'ph4']);
+    expect((await db.get('plants', 'p0')).photoId).toBe('ph0');
+  });
+  it('가져오기: 없는 사진을 가리키는 값은 비우고, 식물이 없는 기록은 가져오지 않음', async () => {
+    await seed();
+    const b = JSON.parse(serializeBackup(await exportBackup(db, { includePhotos: false, now })));
+    b.records.push({ id: 'orphan', plantId: 'nope', type: 'note', date: '2026-12-01', note: '', createdAt: '2026-12-01T00:00:00.000Z' });
+    await db.clearAll();
+    await importBackup(db, b, 'replace');
+    expect((await db.getAll('plants')).every((p) => p.photoId === null)).toBe(true);
+    expect(await db.get('records', 'orphan')).toBeUndefined();
+  });
+  it('사진이 많으면 여러 파일로 나누고, 함께 불러오면 모두 돌아옴', async () => {
+    await seed();
+    await db.setSetting('careSkip', { p0: { repot: '2027-06-01' } });
+    await db.setSetting('textSize', 'large');
+    const texts = await exportBackupFiles(db, { includePhotos: true, now, partChars: 1000 });
+    expect(texts.length).toBeGreaterThan(1);
+    const parsed = texts.map((t) => parseBackup(t));
+    expect(parsed.every((p) => p.ok)).toBe(true);
+    expect(parsed[0].part).toMatchObject({ index: 1, of: texts.length });
+    expect(parsed[1].data.plants).toEqual([]);
+    const all = combineParsed([...parsed].reverse()); // 고른 순서와 상관없이
+    expect(all.counts).toEqual({ plants: 5, records: 20, photos: 5 });
+    expect(all.missing).toBe(0);
+    expect(combineParsed(parsed.slice(0, 1)).missing).toBe(texts.length - 1);
+    const other = await openDb({ name: 'split', idb: new IDBFactory(), now });
+    await importBackup(other, all.data, 'replace');
+    expect((await other.keys('photos')).length).toBe(5);
+    expect(await other.getSetting('careSkip')).toEqual({ p0: { repot: '2027-06-01' } });
+    expect(await other.getSetting('textSize')).toBe('large');
+  });
+  it('사진이 적으면 한 파일이고 나눔 표시가 없음. 이상한 설정값은 받지 않음', async () => {
+    await seed();
+    const texts = await exportBackupFiles(db, { includePhotos: true, now });
+    expect(texts.length).toBe(1);
+    const b = JSON.parse(texts[0]);
+    expect(b.part).toBeUndefined();
+    b.settings = { calendarTime: '07:30', textSize: '<b>', careSkip: { '__proto__x!': { repot: '2027-01-01' }, p0: { repot: 'bad', fertilizer: '2027-02-01' } }, cycleKept: { p1: { season: 'spring', days: 999 } } };
+    expect(parseBackup(JSON.stringify(b)).data.settings).toEqual({ calendarTime: '07:30', careSkip: { p0: { fertilizer: '2027-02-01' } }, cycleKept: {} });
   });
   it('사진 제외 내보내기', async () => {
     await seed();

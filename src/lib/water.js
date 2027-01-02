@@ -33,7 +33,7 @@ export function lastWaterDate(records) {
 export function computeWater({ plant, records, entry, today }) {
   const L = lastWaterDate(records);
   const registered = plant.createdAt ? kstDateOf(plant.createdAt) : today;
-  const season = seasonOf(L || today);
+  const season = seasonOf(today); // 화면에 보이는 주기(오늘의 계절)와 같은 값으로 계산
   const { days, source } = intervalFor(plant, entry, season);
   let due = L ? addDays(L, days) : registered;
   const snooze = plant.water?.snoozeUntil;

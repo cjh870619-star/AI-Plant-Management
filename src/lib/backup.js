@@ -4,6 +4,9 @@ import { kstIsoString, kstParts, isYmd } from './dates.js';
 export const FORMAT = 'plant-note-backup';
 export const FORMAT_VERSION = 1;
 export const MAX_FILE_CHARS = 200 * 1024 * 1024;
+export const PART_CHARS = 40 * 1024 * 1024; // 사진이 이보다 많으면 여러 파일로 나눔(한 파일에 사진 100장 안팎)
+export const MAX_PLANTS = 5000;
+export const MAX_RECORDS = 200000;
 
 export function bufToDataUrl(buf, mime) {
   const b = new Uint8Array(buf);
@@ -28,8 +31,9 @@ export function backupFileName(now = new Date()) {
 
 /** 백업 내용만 만든다. '마지막 백업' 날짜는 파일이 실제로 만들어진 뒤 부른 쪽에서 적는다 */
 export async function exportBackup(db, { includePhotos = true, now = () => new Date(), appVersion = '0.1.0', catalogVersion = '' } = {}) {
-  const [plants, records, photosRaw, calendarTime] = await Promise.all([
+  const [plants, records, photosRaw, calendarTime, calendarRepeat, textSize, careSkip, cycleKept] = await Promise.all([
     db.getAll('plants'), db.getAll('records'), includePhotos ? db.getAll('photos') : [], db.getSetting('calendarTime', '08:00'),
+    db.getSetting('calendarRepeat'), db.getSetting('textSize'), db.getSetting('careSkip'), db.getSetting('cycleKept'),
   ]);
   const photos = photosRaw.map((p) => ({ id: p.id, mime: p.mime, main: bufToDataUrl(p.main, p.mime), thumb: bufToDataUrl(p.thumb, 'image/jpeg') }));
   const t = now();
@@ -38,8 +42,33 @@ export async function exportBackup(db, { includePhotos = true, now = () => new D
     includesPhotos: includePhotos,
     counts: { plants: plants.length, records: records.length, photos: photos.length },
     plants, records, photos,
-    settings: { calendarTime, lastBackupAt: t.toISOString() },
+    settings: { calendarTime, lastBackupAt: t.toISOString(), ...(calendarRepeat ? { calendarRepeat } : {}), ...(textSize ? { textSize } : {}), ...(careSkip ? { careSkip } : {}), ...(cycleKept ? { cycleKept } : {}) },
   };
+}
+const photoChars = (p) => Math.ceil((p.main.byteLength + p.thumb.byteLength) * 4 / 3) + 200;
+/**
+ * 백업 파일들(JSON 문자열 배열)을 만든다. 사진이 많으면 여러 파일로 나눈다.
+ * 첫 파일에 식물·기록·설정과 사진 첫 묶음, 나머지 파일에는 사진만 담는다. 사진은 묶음마다 바꿔 담아 메모리를 아낀다.
+ */
+export async function exportBackupFiles(db, { includePhotos = true, partChars = PART_CHARS, ...opt } = {}) {
+  const base = await exportBackup(db, { ...opt, includePhotos: false });
+  if (!includePhotos) return [serializeBackup(base)];
+  const raw = await db.getAll('photos');
+  const groups = [[]];
+  let size = 0;
+  for (const p of raw) {
+    const c = photoChars(p);
+    if (size + c > partChars && groups.at(-1).length) { groups.push([]); size = 0; }
+    groups.at(-1).push(p);
+    size += c;
+  }
+  const setId = base.exportedAt;
+  const conv = (g) => g.map((p) => ({ id: p.id, mime: p.mime, main: bufToDataUrl(p.main, p.mime), thumb: bufToDataUrl(p.thumb, 'image/jpeg') }));
+  return groups.map((g, i) => {
+    const part = groups.length > 1 ? { part: { index: i + 1, of: groups.length, setId } } : {};
+    const head = { ...base, includesPhotos: true, counts: { ...base.counts, photos: raw.length }, ...part };
+    return serializeBackup(i === 0 ? { ...head, photos: conv(g) } : { ...head, plants: [], records: [], settings: {}, photos: conv(g) });
+  });
 }
 export const serializeBackup = (b) => JSON.stringify(b);
 
@@ -102,7 +131,8 @@ function cleanPlant(p, catalogIds) {
       must(h && ISO.test(h.at) && isStr(h.topScientificName, 1, 120) && typeof h.score === 'number' && h.score >= 0 && h.score <= 1, 'hist');
       return { at: h.at, topScientificName: h.topScientificName, score: h.score, engineVersion: optStr(h.engineVersion, 40) ?? '' };
     }),
-    createdAt: p.createdAt, updatedAt: p.updatedAt, archived: p.archived,
+    // 앞날로 적힌 수정 시각은 지금으로 당김(합치기에서 늘 이기는 것을 막음)
+    createdAt: p.createdAt, updatedAt: Date.parse(p.updatedAt) > Date.now() + 86400000 ? new Date().toISOString() : p.updatedAt, archived: p.archived,
   };
 }
 function cleanRecord(r) {
@@ -154,6 +184,36 @@ export async function reencodeBackupPhotos(data, reencode) {
   const records = data.records.map((r) => (r.photoId && dropped.has(r.photoId) ? { ...r, photoId: null } : r));
   return { ...data, plants, records, photos };
 }
+/** 설정: 아는 항목만, 값의 모양을 확인해 받음 */
+function cleanSettings(s) {
+  const out = {};
+  if (!s || typeof s !== 'object') return out;
+  if (/^\d{2}:\d{2}$/.test(s.calendarTime ?? '')) out.calendarTime = s.calendarTime;
+  if (['daily', 'every2', 'monThu'].includes(s.calendarRepeat)) out.calendarRepeat = s.calendarRepeat;
+  if (['normal', 'large'].includes(s.textSize)) out.textSize = s.textSize;
+  const byPlant = (v, clean) => {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+    const o = {};
+    for (const [id, x] of Object.entries(v).slice(0, MAX_PLANTS)) { const c = ID.test(id) && x && typeof x === 'object' ? clean(x) : null; if (c) o[id] = c; }
+    return o;
+  };
+  const skip = byPlant(s.careSkip, (x) => { const o = {}; for (const k of ['fertilizer', 'repot']) if (isYmd(x[k])) o[k] = x[k]; return Object.keys(o).length ? o : null; });
+  if (skip) out.careSkip = skip;
+  const kept = byPlant(s.cycleKept, (x) => (['spring', 'summer', 'autumn', 'winter'].includes(x.season) && intIn(x.days, 1, 60) ? { season: x.season, days: x.days } : null));
+  if (kept) out.cycleKept = kept;
+  return out;
+}
+/** 여러 파일로 나눈 백업을 하나로 합침. 같은 사진·식물이 겹치면 앞 파일 것을 씀 */
+export function combineParsed(list) {
+  const main = list.find((p) => p.data.plants.length || p.data.records.length) || list[0];
+  const seen = { plants: new Set(), records: new Set(), photos: new Set() };
+  const data = { plants: [], records: [], photos: [], settings: main.data.settings };
+  for (const p of [main, ...list.filter((x) => x !== main)]) for (const k of ['plants', 'records', 'photos']) for (const x of p.data[k]) if (!seen[k].has(x.id)) { seen[k].add(x.id); data[k].push(x); }
+  const sets = new Map();
+  for (const p of list) if (p.part) sets.set(p.part.setId, { of: p.part.of, have: (sets.get(p.part.setId)?.have || new Set()).add(p.part.index) });
+  const missing = [...sets.values()].reduce((n, s) => n + (s.of - s.have.size), 0);
+  return { ok: true, part: null, missing, appVersion: main.appVersion, data, counts: { plants: data.plants.length, records: data.records.length, photos: data.photos.length } };
+}
 const uniq = (arr) => new Set(arr.map((x) => x.id)).size === arr.length;
 
 /**
@@ -174,9 +234,10 @@ export function parseBackup(text, { catalogIds } = {}) {
     const records = b.records.map(cleanRecord);
     const photos = (b.photos ?? []).map(cleanPhoto);
     must(uniq(plants) && uniq(records) && uniq(photos), 'dup id');
-    const settings = {};
-    if (b.settings && /^\d{2}:\d{2}$/.test(b.settings.calendarTime ?? '')) settings.calendarTime = b.settings.calendarTime;
-    return { ok: true, appVersion: isStr(b.appVersion, 1, 20) ? b.appVersion : '', data: { plants, records, photos, settings }, counts: { plants: plants.length, records: records.length, photos: photos.length } };
+    must(b.plants.length <= MAX_PLANTS && b.records.length <= MAX_RECORDS, 'too many');
+    const settings = cleanSettings(b.settings);
+    const part = b.part && intIn(b.part.index, 1, 999) && intIn(b.part.of, b.part.index, 999) && isStr(b.part.setId, 1, 40) ? { index: b.part.index, of: b.part.of, setId: b.part.setId } : null;
+    return { ok: true, part, appVersion: isStr(b.appVersion, 1, 20) ? b.appVersion : '', data: { plants, records, photos, settings }, counts: { plants: plants.length, records: records.length, photos: photos.length } };
   } catch (e) {
     if (e instanceof Bad) return { ok: false, error: 'corrupt' };
     return { ok: false, error: 'corrupt' };
@@ -199,12 +260,33 @@ export async function importBackup(db, data, mode = 'merge') {
   const incoming = new Set(data.photos.map((p) => p.id));
   const records = data.records.map((r) => (existingRecords.has(r.id) ? fillRecord(existingRecords.get(r.id), r, incoming) : r)).filter(Boolean);
   const photos = data.photos.filter((p) => mode === 'replace' || !existingPhotos.has(p.id) || plants.some((pl) => pl.photoId === p.id));
+  // 바꾸기: 백업에 사진이 빠져 있어도(사진 없이 만든 백업) 이 기기에 같은 사진이 있으면 그 사진은 지우지 않음
+  const devicePhotos = mode === 'replace' ? new Set(await db.keys('photos')) : existingPhotos;
+  const hasPhoto = (id) => incoming.has(id) || devicePhotos.has(id);
+  const wanted = new Set([...data.plants, ...data.records].map((x) => x.photoId).filter(Boolean));
+  const plantIds = new Set([...data.plants.map((p) => p.id), ...existing.keys()]);
+  // 없는 사진을 가리키는 값은 비우고, 식물이 없는 기록은 가져오지 않음
+  const clean = (x) => {
+    if (!x.photoId || hasPhoto(x.photoId)) return x;
+    const { photoId, ...rest } = x;
+    return 'nickname' in x ? { ...rest, photoId: null } : rest;
+  };
+  const plantsOut = plants.map(clean);
+  const recordsOut = records.filter((r) => plantIds.has(r.plantId)).map(clean);
+  const current = { careSkip: await db.getSetting('careSkip'), cycleKept: await db.getSetting('cycleKept') };
   await db.tx(['plants', 'records', 'photos', 'settings'], (s) => {
-    if (mode === 'replace') { s.plants.clear(); s.records.clear(); s.photos.clear(); }
-    for (const p of plants) s.plants.put(p);
-    for (const r of records) s.records.put(r);
+    if (mode === 'replace') {
+      s.plants.clear(); s.records.clear();
+      for (const id of devicePhotos) if (!wanted.has(id) || incoming.has(id)) s.photos.delete(id);
+    }
+    for (const p of plantsOut) s.plants.put(p);
+    for (const r of recordsOut) s.records.put(r);
     for (const p of photos) s.photos.put(p);
-    if (data.settings?.calendarTime) s.settings.put({ key: 'calendarTime', value: data.settings.calendarTime });
+    const set = data.settings || {};
+    if (set.calendarTime) s.settings.put({ key: 'calendarTime', value: set.calendarTime });
+    // 화면 설정은 바꾸기일 때만 옮기고, 식물별 '넘기기'·'주기 그대로 두기'는 이 기기 것을 지키며 합침
+    if (mode === 'replace') for (const k of ['calendarRepeat', 'textSize']) if (set[k]) s.settings.put({ key: k, value: set[k] });
+    for (const k of ['careSkip', 'cycleKept']) if (set[k]) s.settings.put({ key: k, value: mode === 'replace' ? set[k] : { ...set[k], ...(current[k] || {}) } });
     s.settings.put({ key: 'lastChangeAt', value: new Date().toISOString() });
   });
   return { plants: data.plants.length, records: data.records.length, photos: data.photos.length };
