@@ -189,7 +189,7 @@ test.describe('흐름 ③ 내 식물 관리법 보기', () => {
 });
 
 test.describe('이름 찾기 오류·설정 없음(2-6)', () => {
-  for (const [mock, title] of [['notfound', '사진에서 식물을 찾지 못했어요'], ['limit', '오늘 이름 찾기 횟수를 다 썼어요'], ['timeout', '응답이 늦어요'], ['unavailable', '지금은 이름 찾기를 쓸 수 없어요'], ['server', '잠시 후 다시 시도해 주세요']]) {
+  for (const [mock, title] of [['notfound', '식물을 찾지 못한 사진'], ['limit', '오늘 이름 찾기 횟수 끝'], ['timeout', '응답 지연'], ['unavailable', '이름 찾기 일시 중단'], ['server', '잠시 후 다시 시도']]) {
     test(`시연 오류 ${mock}`, async ({ page }) => {
       await seed(page, {}, DEV + `?mock=${mock}`);
       const [ch] = await Promise.all([page.waitForEvent('filechooser'), page.locator('.finder').click()]);
@@ -208,7 +208,7 @@ test.describe('이름 찾기 오류·설정 없음(2-6)', () => {
     await ch.setFiles([PHOTO]);
     await context.setOffline(true);
     await page.locator('.id-btn').click();
-    await expect(page.getByRole('heading', { name: '인터넷이 연결되지 않아 이름을 찾을 수 없어요' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '인터넷 연결 없음' })).toBeVisible();
     await expect(page.locator('.lens .lh')).toHaveText('휴대폰으로도 찾아볼 수 있어요');
     await context.setOffline(false);
   });
@@ -227,7 +227,7 @@ test.describe('이름 찾기 오류·설정 없음(2-6)', () => {
     await seed(page, { settings: DEMO });
     const [ch] = await Promise.all([page.waitForEvent('filechooser'), page.locator('.finder').click()]);
     await ch.setFiles([FIX + 'not-image.jpg']);
-    await expect(page.getByRole('heading', { name: '이 사진은 읽을 수 없어요' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '읽을 수 없는 사진' })).toBeVisible();
   });
   test('한 식물에 사진을 더해 5장을 넘으면 → 앞 5장만, 안내 문구', async ({ page }) => {
     await seed(page, { settings: DEMO });

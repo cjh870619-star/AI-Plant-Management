@@ -54,17 +54,17 @@ test('증상별 안내: 기록과 맞는 원인이 맨 위, 메모로 남기고 
   await seed(page, { plants: [plant({ id: 'p1' })], records: [rec('p1', 20)] });
   await page.goto(APP + '#/plant/p1');
   await page.getByRole('button', { name: /잎이나 줄기가 이상할 때/ }).click();
-  await page.getByRole('button', { name: '잎이 노래져요' }).click();
+  await page.getByRole('button', { name: '노래지는 잎' }).click();
   const first = page.locator('.cause').first();
   await expect(first).toHaveAttribute('data-cause', 'underwater');
   await expect(first).toContainText('마지막으로 물 준 지 20일 됐어요');
   await page.getByRole('button', { name: '이 증상 기록해 두기' }).click();
-  await expect(page.locator('#recMemo')).toHaveValue('잎이 노래져요');
+  await expect(page.locator('#recMemo')).toHaveValue('노래지는 잎');
   await page.getByRole('button', { name: '저장', exact: true }).click();
   await page.locator('.nav .back').click();
-  await expect(page.getByRole('heading', { name: '어떤 모습인가요?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '증상 고르기' })).toBeVisible();
   await page.locator('.nav .back').click();
-  await expect(page.locator('.timeline')).toContainText('잎이 노래져요');
+  await expect(page.locator('.timeline')).toContainText('노래지는 잎');
 });
 
 test('위치별 보기: 거르고, 한꺼번에 물 주고, 되돌리기', async ({ page }) => {

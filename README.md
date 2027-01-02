@@ -1,4 +1,4 @@
-# 식물 노트 (시험판 0.6.1)
+# 식물 노트 (시험판 0.6.2)
 
 내 식물의 이름·관리법·물 준 기록을 **이 기기 안에만** 저장하는 웹앱(PWA)입니다. 아이폰 사파리에서 '홈 화면에 추가'해서 앱처럼 씁니다.
 
@@ -27,7 +27,6 @@
 ## 2. 설치·실행
 
 ```bash
-cd app
 npm install          # 처음 한 번
 npm run dev          # 개발 서버 → 브라우저에서 http://localhost:5173 열기
 ```
@@ -144,7 +143,7 @@ npm run test:all     # 단위 → 빌드 → 종단 전부
 7. `main` 브랜치에 올리거나 **Actions** 탭 → **deploy** → **Run workflow**를 누르면 키가 들어간 앱이 배포됩니다(5장).
 
 - 키가 없으면 앱은 '설정이 아직 안 됐어요'를 보여 줍니다. 배포 후 이 문구가 나오면 시크릿 이름이 정확히 `PLANTNET_API_KEY`인지 확인하세요.
-- **내 컴퓨터에서 시험할 때만:** `app/.env.local` 파일을 만들고 `VITE_PLANTNET_API_KEY=복사한키` 한 줄을 적은 뒤 `npm run dev`를 실행합니다. 이 파일은 `.gitignore`로 빠지므로 저장소에 올라가지 않습니다. 시험 뒤 파일을 지우세요.
+- **내 컴퓨터에서 시험할 때만:** `.env.local` 파일을 만들고 `VITE_PLANTNET_API_KEY=복사한키` 한 줄을 적은 뒤 `npm run dev`를 실행합니다. 이 파일은 `.gitignore`로 빠지므로 저장소에 올라가지 않습니다. 시험 뒤 파일을 지우세요.
 - 빌드할 때 키가 있어도 `preview/index.html`(단일 미리보기 파일)에는 키를 넣지 않습니다.
 
 ### 4-5. (선택) 한국어 이름 지원 확인
@@ -224,19 +223,19 @@ npm run test:all     # 단위 → 빌드 → 종단 전부
 - Pl@ntNet은 판별에 쓴 사진을 저장하거나 학습에 쓰지 않는다고 밝히고 있습니다(Pl@ntNet 요금·조건 문서).
 - 식물·기록·사진은 이 기기의 브라우저 저장소에만 있습니다. 앱을 지우거나 사파리 방문 기록·웹사이트 데이터를 지우면 함께 사라집니다. **설정 → 백업 파일 만들기**로 파일을 받아 두세요.
 - 캘린더 일정(.ics)은 기기 안에서 파일로 만들어 내려받기만 합니다. 어디에도 보내지 않습니다.
-- 도감 상세의 출처 링크(농사로·POWO·ASPCA 등)는 사용자가 눌렀을 때만 사파리로 열립니다.
+- 도감 상세의 출처 링크(농사로·POWO·ASPCA 등)와 품종 [사진 보기](네이버 이미지 검색)는 사용자가 눌렀을 때만 사파리로 열립니다. 사진은 나가지 않습니다.
 
 ## 7. 폴더 구조
 
 ```
-app/
+(저장소 맨 위)
 ├─ index.html               앱 첫 문서(CSP·아이콘·manifest)
 ├─ src/
 │  ├─ config.js             Pl@ntNet 언어 설정(키는 빌드 때 환경 변수로만 들어옴)
 │  ├─ main.js, app.js       시작점, 화면 전체
 │  ├─ lib/                  db(E1) catalog-check(E2) match(E3) water(E4) photo(E5) plantnet(E6) backup(E8) ics(E9) dates
 │  ├─ ui/                   html 이스케이프 템플릿, 문구(copy.js), 아이콘 묶음
-│  ├─ data/                 도감 plants.json(=12_plants.json), 스키마
+│  ├─ data/                 도감 plants.json, 품종 이름 varieties.json, 한국어 이름 ko-names.json, 스키마
 │  ├─ fixtures/             시연 모드 예시 응답
 │  └─ assets/fonts/         글꼴(부분집합)
 ├─ public/                  manifest, 아이콘, 글꼴 라이선스

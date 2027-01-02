@@ -283,7 +283,7 @@ V.today = () => {
   const s = st.settings;
   const never = !s.lastBackupAt && plants.length >= BACKUP_FROM;
   const band = never || (s.lastBackupAt && Date.now() - Date.parse(s.lastBackupAt) > 30 * 86400000 && (s.lastChangeAt || '') > s.lastBackupAt)
-    ? html`<div class="band" role="note">${icon('i-info')}<div><p><b>${never ? T.B01newB : T.B01b}</b> ${never ? T.B01new : T.B01}</p><button class="btn btn-primary" data-act="go" data-arg="#/settings">${T.B01btn}</button></div></div>` : '';
+    ? html`<div class="band" role="note">${icon('i-info')}<div><p><b>${never ? T.B01newB : T.B01b}</b> ${never ? T.B01new : T.B01}</p><button class="btn btn-line" data-act="go" data-arg="#/settings">${T.B01btn}</button></div></div>` : '';
   // 식물이 있으면 돌볼 식물이 먼저, 이름 찾기는 그 아래 한 줄로(하단 탭에도 있음). 처음 쓰는 사람에게는 맨 위에 크게
   const finder = html`<button class="finder ${plants.length ? 'slim' : ''}" data-act="find-start">
     <span><span class="t">${T.F01t}</span><span class="s" style="display:block">${T.F01s}</span></span>
@@ -371,7 +371,7 @@ const sourceLine = (e) => {
 
 V.plant = (id) => {
   const p = id ? st.plants.find((x) => x.id === id) : null;
-  if (!p) return html`${nav('뒤로')}<div class="empty"><div class="h-display">식물을 찾을 수 없어요</div></div>`;
+  if (!p) return html`${nav('뒤로')}<div class="empty"><div class="h-display">찾을 수 없는 식물</div><p>지웠거나 다른 기기에서 등록한 식물일 수 있어요.</p><button class="btn btn-soft" data-act="go" data-arg="#/plants">내 식물 보기</button></div>`;
   const e = entryOf(p);
   const now = e ? null : catalogFor(p, CAT);
   const w = waterOf(p);
@@ -406,7 +406,7 @@ V.plant = (id) => {
   </div>`}
   ${e ? html`<div class="card care" aria-label="관리법 요약" data-testid="care-summary">${careRows(e, season)}</div>${w.base && w.isDue ? html`<button class="btn btn-soft wet-row" data-act="wet" data-arg="${p.id}">아직 젖어 있어요</button>` : ''}`
     : p.nameStatus === 'unknown' ? html`<div class="unknown-banner"><div class="t">${T.U03t}</div><p>${T.U03}</p>
-      <div class="acts"><button class="btn btn-primary" data-act="find-for" data-arg="${p.id}">${icon('i-camera')}${T.U03btn}</button></div>
+      <div class="acts"><button class="btn btn-soft" data-act="find-for" data-arg="${p.id}">${icon('i-camera')}${T.U03btn}</button></div>
       ${lensClosed('margin:12px 0 0')}</div>`
       : now ? html`<div class="unknown-banner" data-testid="now-in-catalog"><div class="t">${T.K08}</div><p>${T.K08s(now.nameKo)}</p>
       <div class="acts"><button class="btn btn-primary" data-act="link-catalog" data-arg="${p.id}">${T.K08btn}</button></div></div>`
@@ -436,7 +436,7 @@ V.plant = (id) => {
 /** 증상별 안내: 증상을 고르면 물·비료 기록과 견줘 먼저 볼 것부터 */
 V.check = (id, query) => {
   const p = id ? st.plants.find((x) => x.id === id) : null;
-  if (!p) return html`${nav('뒤로')}<div class="empty"><div class="h-display">식물을 찾을 수 없어요</div></div>`;
+  if (!p) return html`${nav('뒤로')}<div class="empty"><div class="h-display">찾을 수 없는 식물</div><p>지웠거나 다른 기기에서 등록한 식물일 수 있어요.</p><button class="btn btn-soft" data-act="go" data-arg="#/plants">내 식물 보기</button></div>`;
   const d = diagnose(query, { plant: p, records: st.records[p.id], entry: entryOf(p), today: today() });
   const src = html`<div class="src"><p>${T.SY06}</p><ul class="src-list">${SYMPTOM_SOURCES.map((s) => html`<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.short}, ${s.title}</a> (${s.checkedAt})</li>`)}</ul></div>`;
   if (!d) {
@@ -577,7 +577,7 @@ V.result = () => {
   if (!out) return html`${head}<div class="empty">${friend('find', 104)}<div class="h-display">${T.F01t}</div><button class="btn btn-primary" style="margin-top:12px" data-act="find-start">${icon('i-camera')}사진 고르기</button></div>`;
   if (!out.ok) {
     const e = T.E[out.kind] || T.E.server;
-    return html`${head}<section class="card err" data-testid="error-${out.kind}"><div class="em">${icon(e.ic)}</div><h1 class="h-display">${e.t}</h1><p>${e.p}</p>
+    return html`${head}<section class="card err" data-testid="error-${out.kind}"><div class="em">${icon(e.ic)}</div><h1 class="h-display">${e.h}</h1><p>${e.t}. ${e.p}</p>
       ${e.tips ? html`<ul>${e.tips.map((t) => html`<li>${icon('i-check')}${t}</li>`)}</ul>` : ''}
       <div class="acts">${e.retry ? html`<button class="btn btn-primary" data-act="identify">${T.retry}</button>` : ''}${e.repick ? html`<button class="btn btn-primary" data-act="find-start">${icon('i-camera')}${T.repick}</button>` : ''}
       ${e.noUnknown ? '' : html`<button class="btn ${e.retry || e.repick ? 'btn-line' : 'btn-primary'}" data-act="register-unknown-photo">${T.regUnknown}</button>`}</div>
@@ -823,10 +823,14 @@ async function refreshUsage() {
 }
 
 /** 화면 이동. 열려 있던 시트의 뒤로 가기 자리를 치운 뒤 옮기고, 새 화면이 그려지면 끝난다 */
+const scrollMem = new Map();
+let movingForward = false;
 async function go(hash, { replace = false } = {}) {
   await popping;
   if (location.hash === hash) { render(); return; }
   st.navDepth += 1;
+  scrollMem.set(location.hash || '#/today', scrollY); // 뒤로 돌아오면 보던 자리로
+  movingForward = true;
   const drawn = new Promise((res) => { addEventListener('hashchange', () => res(), { once: true }); setTimeout(res, 1000); });
   if (replace) location.replace(hash); else location.hash = hash;
   await drawn;
@@ -1467,7 +1471,8 @@ async function lastWatered(id, daysAgo) {
 async function waterAll(list = dueList().map((x) => x.plant)) {
   const done = [];
   for (const plant of list) {
-    if (wateredOn(plant.id, today())) continue;
+    // 방금 누른 '물 줬어요'가 아직 화면에 반영되기 전일 수 있어 저장된 기록으로 확인
+    if ((await st.db.recordsFor(plant.id)).some((r) => r.type === 'water' && r.date === today())) continue;
     const act = applyWatered(plant, today(), uid);
     await st.db.addRecord(act.record, act.plant);
     done.push({ act, before: plant });
@@ -1518,7 +1523,7 @@ async function doExport() {
   }
   const name = backupFileName();
   if (blob.size >= MAX_FILE_CHARS) { // 다시 불러올 수 없는 크기의 파일은 만들지 않음
-    openDialog(html`<h2>사진이 많아 한 파일에 담을 수 없어요</h2><p>‘${T.B04t}’를 끄고 다시 만들어 주세요. 식물과 기록은 모두 담겨요.</p><div class="acts"><button class="btn btn-primary" data-act="close-overlay">확인</button></div>`);
+    openDialog(html`<h2>한 파일에 담기엔 많은 사진</h2><p>‘${T.B04t}’를 끄고 다시 만들어 주세요. 식물과 기록은 모두 담겨요.</p><div class="acts"><button class="btn btn-primary" data-act="close-overlay">확인</button></div>`);
     return;
   }
   const file = typeof File === 'function' ? new File([blob], name, { type: 'application/json' }) : null;
@@ -1995,13 +2000,16 @@ export async function start({ preview = false } = {}) {
   document.addEventListener('contextmenu', (e) => { const card = e.target.closest('.cand'); if (card) { e.preventDefault(); card.classList.add('show-pct'); } });
 
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); st.installPrompt = e; if (st.db && route().name === 'today' && !$('#scrim').classList.contains('on')) renderKeep(); });
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   addEventListener('popstate', onPopState);
   addEventListener('hashchange', () => { 
     hideOverlays();
     st.allRecs = null;
     if (route().name !== 'catalog') { st.renameTarget = null; st.carryPhoto = false; } // 도감을 벗어나면 이름 정하기를 그만둔 것
     render();
-    scrollTo(0, 0);
+    // 앞으로 갈 때는 맨 위, 뒤로(화면의 뒤로 단추·휴대폰 뒤로 가기) 돌아올 때는 보던 자리
+    scrollTo(0, movingForward ? 0 : scrollMem.get(location.hash || '#/today') || 0);
+    movingForward = false;
     const r = route();
     if (st.leftFlow === r.name) { // 등록을 마치고 뒤로 왔는데 남은 것이 없는 화면이면 그 앞 화면으로
       const empty = r.name === 'find' ? !st.find.items.length && !st.find.outcome : !st.bulk;

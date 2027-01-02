@@ -141,7 +141,7 @@ test.describe('보안 S2 — 프로토타입 이름이 든 백업·주소에도 
       expect((await readStore(page, 'plants'))[0]).toMatchObject({ catalogId: null, nameStatus: 'unknown' });
       await page.goto(APP + '#/plant/p1');
       await expect(page.getByRole('heading', { level: 1, name: '조작' })).toBeVisible();
-      await expect(page.locator('.unknown-banner .t')).toHaveText('아직 이름을 몰라요');
+      await expect(page.locator('.unknown-banner .t')).toHaveText('이름 모름');
       expect(errs).toEqual([]);
     });
   }
@@ -163,7 +163,7 @@ test.describe('보안 S2 — 프로토타입 이름이 든 백업·주소에도 
     await expect(page.getByRole('heading', { level: 1, name: '생성자' })).toBeVisible();
     expect(errs).toEqual([]);
   });
-  for (const [h, msg] of [['#/catalog/constructor', '도감에 없는 항목이에요'], ['#/catalog/__proto__', '도감에 없는 항목이에요'], ['#/catalog/toString', '도감에 없는 항목이에요'], ['#/catalog/%3Csvg%3E', '도감에 없는 항목이에요'], ['#/plant/constructor', '식물을 찾을 수 없어요'], ['#/plant/..%2F..', '식물을 찾을 수 없어요']]) {
+  for (const [h, msg] of [['#/catalog/constructor', '도감에 없는 항목이에요'], ['#/catalog/__proto__', '도감에 없는 항목이에요'], ['#/catalog/toString', '도감에 없는 항목이에요'], ['#/catalog/%3Csvg%3E', '도감에 없는 항목이에요'], ['#/plant/constructor', '찾을 수 없는 식물'], ['#/plant/..%2F..', '찾을 수 없는 식물']]) {
     test(`주소 ${h} → '${msg}'`, async ({ page }) => {
       const errs = trackErrors(page);
       await seed(page);
@@ -176,7 +176,7 @@ test.describe('보안 S2 — 프로토타입 이름이 든 백업·주소에도 
     const broken = (id, nick) => { const p = plant({ id, nickname: nick }); delete p.createdAt; return p; }; // 정렬 중 예외를 일부러 냄
     await seed(page, { plants: [broken('b1', '하나'), broken('b2', '둘')] });
     await expect(page.getByTestId('recovery')).toBeVisible();
-    await expect(page.getByTestId('recovery')).toContainText('화면을 여는 중 문제가 생겼어요');
+    await expect(page.getByTestId('recovery')).toContainText('화면 열기 오류');
     await expect(page.locator('.tabbar')).toBeVisible();
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: '백업 파일 만들기' }).click()]);
     const saved = JSON.parse(readFileSync(await dl.path(), 'utf8'));

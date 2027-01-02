@@ -24,18 +24,18 @@ export const CAUSES = {
   moved: { t: '자리나 화분이 바뀌었을 때', check: '최근에 들여왔거나, 자리를 옮겼거나, 분갈이를 했는지 떠올려 보세요.', act: '자리를 다시 바꾸지 말고 지켜봐요. 새잎이 괜찮으면 적응하는 중이에요.' },
   bugs: { t: '벌레가 생겼을 때', check: '잎 뒷면과 줄기 사이를 밝은 곳에서 보세요. 작은 점, 솜 같은 덩어리, 거미줄, 끈적임이 단서예요.', act: '다른 식물과 떼어 놓고, 젖은 천으로 잎 앞뒤를 닦거나 물로 씻어 내요. 솜 같은 벌레는 알코올 묻힌 면봉으로 떼어 내요.' },
   gnats: { t: '작은 날파리가 날 때', check: '흙 위를 맴도는 작은 날파리인지 보세요. 축축한 흙을 좋아해요.', act: '겉흙이 충분히 마른 뒤에 물을 줘요. 노란 끈끈이로 어른벌레를 줄일 수 있어요. 식물이 크게 상하는 일은 드물어요.' },
-  disease: { t: '균이 번질 때', check: '반점이 날마다 커지거나 옆 잎으로 번지는지 보세요. 집 안에서는 드문 편이에요.', act: '번진 잎을 잘라 버리고, 잎에 물이 닿지 않게 흙에만 줘요.' },
+  disease: { t: '병일 수 있을 때', check: '반점이 날마다 커지거나 옆 잎으로 번지는지 보세요. 집 안에서는 드문 편이에요.', act: '번진 잎을 잘라 버리고, 잎에 물이 닿지 않게 흙에만 줘요.' },
 };
 
 export const SYMPTOMS = [
-  { id: 'yellow', t: '잎이 노래져요', causes: ['overwater', 'lowlight', 'hungry', 'underwater', 'bugs', 'potbound'] },
-  { id: 'tips', t: '잎 끝이나 가장자리가 갈색이에요', causes: ['underwater', 'overwater', 'dryair', 'salts', 'stronglight'] },
-  { id: 'wilt', t: '축 처졌어요', causes: ['underwater', 'overwater', 'stronglight', 'potbound'] },
-  { id: 'drop', t: '잎이 떨어져요', causes: ['overwater', 'moved', 'cold', 'lowlight', 'underwater', 'bugs'] },
-  { id: 'spots', t: '잎에 반점이 생겼어요', causes: ['stronglight', 'cold', 'overwater', 'disease', 'bugs'] },
-  { id: 'leggy', t: '줄기만 길게 자라요', causes: ['lowlight'] },
-  { id: 'soft', t: '줄기 밑이 물렁해요', causes: ['overwater'] },
-  { id: 'bugs', t: '벌레가 있거나 잎이 끈적여요', causes: ['bugs', 'gnats'] },
+  { id: 'yellow', t: '노래지는 잎', causes: ['overwater', 'lowlight', 'hungry', 'underwater', 'bugs', 'potbound'] },
+  { id: 'tips', t: '갈색이 된 잎 끝·가장자리', causes: ['underwater', 'overwater', 'dryair', 'salts', 'stronglight'] },
+  { id: 'wilt', t: '축 처진 잎', causes: ['underwater', 'overwater', 'stronglight', 'potbound'] },
+  { id: 'drop', t: '떨어지는 잎', causes: ['overwater', 'moved', 'cold', 'lowlight', 'underwater', 'bugs'] },
+  { id: 'spots', t: '잎에 생긴 반점', causes: ['stronglight', 'cold', 'overwater', 'disease', 'bugs'] },
+  { id: 'leggy', t: '길게만 자라는 줄기', causes: ['lowlight'] },
+  { id: 'soft', t: '물렁한 줄기 밑', causes: ['overwater'] },
+  { id: 'bugs', t: '벌레나 끈적이는 잎', causes: ['bugs', 'gnats'] },
 ];
 export const symptomOf = (id) => SYMPTOMS.find((s) => s.id === id) || null;
 

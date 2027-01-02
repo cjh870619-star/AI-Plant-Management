@@ -27,7 +27,7 @@ test('100장: 꽃기린 50장은 화분 50개로, 필레아 30장은 한 식물�
   const sent = await start(page, [...Array(50).fill(['Euphorbia milii', 0.8]), ...Array(30).fill(['Pilea peperomioides', 0.3]), ...Array(20).fill(['Ficus elastica', 0.1])]);
   expect(sent.n, '누르기 전에는 보내지 않음').toBe(0);
   await page.getByRole('button', { name: '사진 100장 이름 찾기' }).click();
-  await expect(page.getByRole('heading', { name: '2종류로 나눴어요' })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole('heading', { name: '종류별 묶음 2개' })).toBeVisible({ timeout: 60_000 });
   expect(sent.n).toBe(100);
   await expect(group(page, '꽃기린').locator('h2')).toHaveText('꽃기린 50장');
   await expect(group(page, '꽃기린').locator('.bt')).toHaveCount(10);
@@ -53,7 +53,7 @@ test('100장: 꽃기린 50장은 화분 50개로, 필레아 30장은 한 식물�
 test('사진 이름 바꾸기·빼기·묶음 전체 바꾸기, 이미 있는 애칭 다음 번호', async ({ page }) => {
   await start(page, [...Array(4).fill(['Euphorbia milii', 0.8]), ...Array(2).fill(['Ficus elastica', 0.1])], { data: { plants: [plant({ id: 'e1', nickname: '꽃기린', catalogId: 'euphorbia-milii' })] } });
   await page.locator('[data-act=bulk-run]').click();
-  await expect(page.getByRole('heading', { name: '1종류로 나눴어요' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '종류별 묶음 1개' })).toBeVisible();
   // 확인할 사진 하나를 꽃기린으로, 하나는 뺌
   await group(page, '확인이 필요한 사진').locator('.bt').first().click();
   await page.locator('.bulk-opts').getByRole('button', { name: '꽃기린' }).click();
@@ -65,7 +65,7 @@ test('사진 이름 바꾸기·빼기·묶음 전체 바꾸기, 이미 있는 �
   // 꽃기린 하나를 도감의 포인세티아로
   await group(page, '꽃기린').locator('.bt').first().click();
   await page.locator('#bulkDex').selectOption({ label: '포인세티아' });
-  await expect(page.getByRole('heading', { name: '2종류로 나눴어요' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '종류별 묶음 2개' })).toBeVisible();
   await page.getByRole('button', { name: '식물 5개 등록' }).click();
   await expect(page.locator('#toast')).toContainText('식물 5개를 등록했어요');
   expect((await readStore(page, 'plants')).map((p) => p.nickname).sort()).toEqual(['꽃기린', '꽃기린 2', '꽃기린 3', '꽃기린 4', '꽃기린 5', '포인세티아'].sort());
@@ -90,7 +90,7 @@ test('2~5장은 지금처럼 한 식물로, 단추를 누르면 사진마다 다
   await expect(page.locator('.photo-main img')).toBeVisible();
   await page.getByRole('button', { name: '사진마다 다른 식물이에요' }).click();
   await page.getByRole('button', { name: '사진 2장 이름 찾기' }).click();
-  await expect(page.getByRole('heading', { name: '2종류로 나눴어요' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '종류별 묶음 2개' })).toBeVisible();
   await page.locator('.tab[data-tab=today]').click();
   await page.locator('.tab[data-tab=find]').click();
   await page.getByRole('button', { name: '종류별로 확인하기' }).click();
@@ -106,7 +106,7 @@ test('500장: 하루 무료 한도만큼 한 번에 나누고 등록, 다시 열
   const errs = trackErrors(page);
   await start(page, Array.from({ length: 500 }, (_, i) => [i % 2 ? 'Euphorbia milii' : 'Pilea peperomioides', 0.8]));
   await page.getByRole('button', { name: '사진 500장 이름 찾기' }).click();
-  await expect(page.getByRole('heading', { name: '2종류로 나눴어요' })).toBeVisible({ timeout: 120_000 });
+  await expect(page.getByRole('heading', { name: '종류별 묶음 2개' })).toBeVisible({ timeout: 120_000 });
   await page.getByRole('button', { name: '식물 500개 등록' }).click();
   await expect(page.locator('#toast')).toContainText('식물 500개를 등록했어요', { timeout: 30_000 });
   await page.reload();
